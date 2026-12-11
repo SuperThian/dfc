@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "36 semantic events",
+    "5 event photos",
+    "28 archive links",
+    "GSAP 3.14.2 and ScrollTrigger 3.14.2 loaded",
+    "All 36 titles, dates, categories, paragraphs, inline/archive/source URLs and 5 captions/alts match appendix",
+    "Unique IDs",
+    "Original three designs unchanged (SHA-256)",
+    "TXT is identical root snippet without document wrapper",
+    "mobile archive expansion exposes full narrative and photo",
+    "desktop archive expansion exposes full narrative and photo",
+    "Seven viewports: every event and chapter checked for horizontal overflow and clipped text",
+    "All five original photographs, hero and logo loaded",
+    "Dialog opens with input focused",
+    "Duplicate years have separate date/title results",
+    "Combined category + search",
+    "Empty state",
+    "Reset restores 36",
+    "Modal traps keyboard focus",
+    "Escape closes dialog and returns focus",
+    "Filtered result exits archive and focuses deep-linked event",
+    "Active year follows target",
+    "Direct deep link is visible below navigator",
+    "Manual reduced motion removes scoped triggers",
+    "System reduced motion respected",
+    "Resize does not duplicate triggers",
+    {
+      "axe": "journey",
+      "violations": []
+    },
+    {
+      "axe": "finder",
+      "violations": []
+    },
+    {
+      "axe": "archive",
+      "violations": []
+    },
+    "Axe WCAG 2.1 AA: journey, dialog, archive zero violations",
+    "All 36 deep links synchronize active year",
+    "Browser Back restores previous event",
+    "Browser Forward restores next event",
+    "Journey progress reaches 100 at its end",
+    "96px simulated Squarespace fixed header measured and target clear",
+    "Host body/header inline styles unchanged",
+    "Repeated initialization keeps 36 controls and no duplicate triggers",
+    "Removal cleans own triggers and preserves unrelated trigger",
+    "no-js: all 36 narratives remain readable",
+    "cdn-blocked: all 36 narratives remain readable",
+    "images-blocked: all 36 narratives remain readable",
+    "reduced-motion: all 36 narratives remain readable",
+    "wrapped-host: all 36 narratives remain readable",
+    "Mobile touch: open, search, jump",
+    "No implementation JavaScript errors"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "events": 36,
+      "overflow": false,
+      "clippedText": false,
+      "archiveOverflow": false,
+      "wrappedArchiveYears": false
+    }
+  ],
+  "assets": [
+    {
+      "src": "https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/2e559f0d-e595-4cf4-bdd0-b6805d7d3756/CCR%2BClinton%2BAME%2BZion%2BChurch%2Binterior%2B2015.jpg",
+      "loaded": true,
+      "width": 2500,
+      "height": 1667
+    },
+    {
+      "src": "https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/11d758e8-49eb-42ba-97f0-4307665b8dfb/CROPPED+Logo_Color.png?format=1500w",
+      "loaded": true,
+      "width": 1500,
+      "height": 938
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mumbett70.jpg",
+      "loaded": true,
+      "width": 667,
+      "height": 921
+    },
+    {
+      "src": "https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/2e559f0d-e595-4cf4-bdd0-b6805d7d3756/CCR%2BClinton%2BAME%2BZion%2BChurch%2Binterior%2B2015.jpg",
+      "loaded": true,
+      "width": 2500,
+      "height": 1667
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Portrait_of_Shirley_Graham.jpg",
+      "loaded": true,
+      "width": 588,
+      "height": 802
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/12/Motto_web_dubois_original.jpg",
+      "loaded": true,
+      "width": 1131,
+      "height": 1613
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/View_of_Crowd_at_1963_March_on_Washington.jpg",
+      "loaded": true,
+      "width": 588,
+      "height": 458
+    }
+  ],
+  "errors": []
+}

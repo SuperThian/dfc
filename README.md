@@ -1,0 +1,112 @@
+# DFC — Design 2: History in Motion
+
+Implementasi lokal berdasarkan `DFC_History_in_Motion_Implementation_Brief.md`. Bahasa halaman: English. Tidak ada deployment atau perubahan pada file desain sebelumnya.
+
+## File hasil
+
+- `DFC_Timeline_Design2_History_in_Motion.html`: preview lengkap; buka langsung di browser. Koneksi internet diperlukan untuk foto asli dan GSAP, tetapi seluruh teks tetap tersedia offline.
+- `DFC_Timeline_Design2_History_in_Motion.txt`: satu snippet mandiri untuk Squarespace; tidak memiliki doctype, html, head, atau body.
+- `screenshots/index.html`: galeri 14 screenshot desktop 1440×900 dan mobile 390×844; hero, photo, typography, chapter, feature, archive, serta foto event lengkap.
+- `motion-src/`: sumber CSS/JS, generator deterministik, data pembanding hasil ekstraksi appendix, pengujian browser dan laporan JSON.
+
+## Memasang di Squarespace
+
+1. Gunakan halaman draft/test; jangan mengganti Design 1 atau langsung memublikasikan halaman produksi.
+2. Tambahkan **Code Block**, pilih **HTML**, dan matikan **Display Source**.
+3. Salin **seluruh isi TXT** ke Code Block. Satu instance per halaman; jangan menempelkan file preview HTML atau menggandakan root `dfc-history-motion`.
+4. Gunakan section yang cukup lebar. Konten membatasi lebarnya sendiri hingga 1360–1440px; tidak melakukan viewport breakout.
+5. Simpan draft dan uji pada preview di luar editor. Eksekusi JavaScript bergantung pada paket, izin dan konfigurasi Squarespace. Editor dapat menonaktifkan script; konten HTML tetap terbaca. Ketika script berjalan dan kelas `sqs-edit-mode` tersedia, mode arsip ringkas aktif otomatis.
+6. Jika JavaScript inline Code Block diizinkan tetapi loader library dibatasi, tambahkan dua library berikut **berurutan** melalui Footer Code Injection di halaman test, sesuai izin paket:
+
+   ```html
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+   ```
+
+   Loader mendeteksi library yang sudah tersedia. Jangan memuat versi lain bersamaan. Jika script inline Code Block diblokir, pindahkan isi `motion-src/motion.js` ke Footer Code Injection dan ganti hanya baris pengambilan root dengan `const root = document.getElementById('dfc-history-motion');`. Bungkus dengan tag `<script>` dan hapus initializer asli dari Code Block ketika memindahkannya. Pasang sesudah markup root; jangan menjalankan dua initializer sekaligus. Langkah ini hanya berlaku jika paket dan kebijakan situs mengizinkan JavaScript melalui Code Injection. Tanpa izin tersebut, versi HTML tetap menampilkan narasi dan indeks anchor, tetapi pencarian/mode arsip interaktif tidak tersedia.
+7. Verifikasi header, announcement bar, footer, keyboard, mobile, dan lifecycle navigasi aktual di situs draft sebelum menyetujui publikasi.
+
+**Batas verifikasi:** kompatibilitas sudah diperiksa melalui snippet yang terisolasi dan header Squarespace simulasi. Belum diuji di akun/editor/live site Squarespace yang sesungguhnya. Tidak ada klaim bahwa konfigurasi live telah terverifikasi.
+
+## Header dan sticky navigation
+
+Seluruh CSS dibatasi ke `#dfc-history-motion`. Tidak ada CSS global atau perubahan terhadap header/footer/body situs. Body style untuk font fallback dan margin nol hanya ada pada pembungkus preview standalone, bukan TXT.
+
+Script membaca tinggi `#header` atau `.header-announcement-bar-wrapper` bila posisinya fixed/sticky, tanpa mengubah elemennya. Untuk header khusus, ubah nilai pertama dalam CSS snippet:
+
+```css
+#dfc-history-motion { --dfc-header-offset: 96px; }
+```
+
+Nilai default `0px`; nilai yang digunakan adalah maksimum konfigurasi dan tinggi header yang terukur. Scroll margin event memasukkan tinggi navigator. Bila ancestor Squarespace menggunakan overflow/transform yang membatasi sticky, navigator tetap berada dalam document flow dan indeks semua event tetap tersedia di akhir halaman. Jangan mengubah overflow global halaman untuk memaksa sticky. Uji konfigurasi layout section pada draft.
+
+## Perilaku dan progressive enhancement
+
+- 36 article semantic dalam empat chapter; semua paragraf, tanggal, kategori, inline link, atribusi dan 28 archive links berada dalam HTML awal.
+- Hero memakai interior Clinton Church tahun 2015, dengan label dokumentasi kemudian dan tautan sumber. Lima foto event menggunakan `object-fit: contain`; tidak dipotong. Foto hero boleh cover.
+- Event tanpa foto memakai kolom baca terpusat. Foto bergantian kanan/kiri, dengan DOM teks lebih dahulu. March on Washington menjadi feature lebar. Tinggi event mengikuti konten.
+- Native vertical scrolling; tanpa scroll hijacking, spacer/pin, audio, WebGL, atau framework.
+- Navigator menampilkan active year, progress relatif terhadap journey, empat chapter di desktop dan tombol Explore. Panel modal memakai native `<dialog>` untuk focus containment, Escape dan pengembalian fokus.
+- Search meliputi tanggal, judul, tahun, kategori, narasi dan sumber; kata pencarian dapat digabungkan dengan kategori. Hasil tahun berulang dibedakan dengan tanggal dan judul. Filter hanya memfilter daftar hasil, tidak menyembunyikan cerita.
+- Archive view memakai **DOM article yang sama**, dengan tombol untuk membuka narasi lengkap. Jump hasil/deep link kembali ke journey agar target terbuka. Hash stabil `#event-01` sampai `#event-36`; browser Back/Forward didukung.
+- Reduced motion sistem dihormati sejak awal; tombol manual dapat mengurangi motion tambahan. Jika OS meminta reduced motion, tombol menunjukkan status sistem dan tidak dapat meniadakan preferensi OS.
+- GSAP dan ScrollTrigger dipin ke **3.14.2**, dimuat async berurutan. URL keduanya memberikan HTTP 200 pada verifikasi. Keduanya berhasil dimuat dalam tes browser. Rujukan: [repository resmi GSAP](https://github.com/greensock/GSAP) dan [dokumentasi instalasi](https://gsap.com/docs/v3/Installation/).
+- Desktop: hero zoom 1–1.08, parallax foto ±12px, perubahan warna chapter. Reveal foto memakai clip-path, teks masuk ringan, sekali saja. Mobile tidak memakai parallax. Reveal memakai IntersectionObserver/Web Animations sehingga tetap tersedia saat CDN GSAP gagal.
+- Baseline tidak menyembunyikan teks. Tanpa JS: seluruh cerita, caption, sumber dan native event index tetap tersedia. Tanpa CDN: navigasi, pencarian, progress dan active year tetap berjalan. Tanpa gambar: caption/sumber tetap tersedia dan pesan fallback menggantikan foto event.
+- Listener scroll passive dengan requestAnimationFrame. ResizeObserver, resize/orientation, font dan image load memperbarui ukuran. Match-media/context GSAP hanya membersihkan trigger milik blok ini. Penghapusan root membersihkan listener, observer dan animasi; initializer ulang pada root yang sama membersihkan instance sebelumnya.
+
+## Integritas data dan catatan editorial
+
+Data diekstrak dari appendix secara deterministik, tanpa menulis ulang narasi. Jumlah kategori: Church History 10, Du Bois 16, Community 8, Civil Rights 2. Lima foto event dan 28 archive links terjaga; hero memakai ulang foto gereja dengan atribusi terpisah.
+
+Kategori yang tampak tidak lazim **tetap dipertahankan**, misalnya:
+
+- `event-03` pembelian lot Elm Street: Du Bois.
+- `event-06` cornerstone gereja: Community.
+- `event-11` Atlanta Race Riot dan `event-13` presentasi AHA: Church History.
+- `event-20` renovasi gereja dan `event-28` Civil Rights Act: Du Bois.
+- `event-35` Edna Wilks Day: Civil Rights.
+
+Terdapat dua entry berbeda tentang The Crisis pada January dan November 1910, serta dua resignation NAACP pada 1934 dan 1948. Keduanya tetap terpisah sesuai sumber. Nama event-29 menggunakan “Anniversary” pada tanggal tahun wafat; tidak dikoreksi. Ini catatan untuk peninjauan editorial DFC, bukan hasil fact-check baru. Foto beberapa event adalah dokumentasi era kemudian; caption asli menjelaskannya. Hak penggunaan foto dan kebenaran historis tidak diverifikasi ulang. Tautan asli tidak diganti meskipun suatu layanan eksternal dapat berubah atau menolak akses.
+
+Judul chapter merupakan pengelompokan editorial sesuai brief, bukan kategori resmi DFC. Penutup memakai teks Design 1 yang tersedia. Tidak ditambahkan fakta historis atau destination CTA baru.
+
+## Menjalankan ulang
+
+Python 3 (standard library), Node.js dan Chrome diperlukan untuk tooling; website hasil tidak membutuhkan build tool saat digunakan.
+
+```powershell
+python motion-src/build.py
+npm install --no-save --package-lock=false playwright @axe-core/playwright
+node motion-src/test.mjs
+```
+
+Test script menjalankan server HTTP loopback sementara, Chrome headless, dan menutup keduanya setelah selesai. Jalur executable Chrome pada script dapat disesuaikan. `test-results.json` mencatat hasil aktual; screenshot ditulis ke `screenshots/`.
+
+## Pengujian
+
+**Run final: 11 Desember 2026 — ALL TESTS PASSED.** Chrome headless dengan Playwright, melalui HTTP lokal. Laporan mesin: `motion-src/test-results.json`. Screenshot desktop/mobile juga diperiksa secara visual.
+
+| Viewport | Journey: seluruh 36 event dan chapter | Archive: seluruh 36 ringkasan |
+|---|---|---|
+| 320×568 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+| 390×844 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+| 768×1024 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+| 1024×768 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+| 1280×720 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+| 1440×900 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+| 1920×1080 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+
+Hasil fungsional:
+
+- Tepat 36 event, 5 foto event, dan 28 archive links. Semua judul, tanggal, kategori, paragraf, inline/archive/source URLs, caption dan alt cocok dengan appendix. Semua foto asli, hero dan logo berhasil dimuat pada run final.
+- Ketiga file HTML lama identik dengan hash SHA-256 awal; Design 1 tidak berubah. TXT identik dengan root snippet pada preview dan tidak memiliki document wrapper.
+- Search gabungan kategori, hasil tahun berulang, empty state, reset, focus trap, Escape, focus return, ekspansi arsip desktop/mobile dan jump hasil pencarian: lulus.
+- Seluruh 36 deep link menyinkronkan tahun aktif. Browser Back/Forward: lulus. Progress mencapai 100% pada akhir journey.
+- Reduced motion manual/sistem: lulus. Resize tidak menggandakan trigger. Inisialisasi ulang mempertahankan 36 kontrol; penghapusan root membersihkan trigger sendiri dan tidak menghapus trigger milik halaman lain.
+- Header fixed simulasi setinggi 96px: tinggi terukur, target tidak tertutup. Style inline body/header host tidak berubah. Wrapper dengan overflow/transform: seluruh narasi tetap terbaca.
+- JavaScript disabled, GSAP CDN blocked, image failure, serta reduced motion: seluruh 36 narasi tetap terbaca. Indeks tanpa JS dan pesan fallback foto ikut diperiksa.
+- Touch emulation 390×844: Explore → pencarian → jump berhasil.
+- Axe WCAG 2.1 AA pada journey, dialog, dan archive: **0 violations**. Error JavaScript implementasi: **0**.
+
+Pengujian otomatis bukan sertifikasi aksesibilitas. Pengujian pembaca layar dengan manusia, perangkat mobile fisik, Safari/iOS, Firefox, serta Squarespace live tetap membutuhkan verifikasi lanjutan. Link archive dipertahankan dan dicocokkan dengan appendix; seluruh tujuan eksternal tidak diaudit satu per satu.

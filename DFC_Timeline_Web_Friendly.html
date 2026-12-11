@@ -1,0 +1,920 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DFC Historical Chronology — Web Friendly</title><style>body{margin:0;font-family:Arial,sans-serif;background:white}</style></head><body><!-- DFC Historical Timeline — standalone HTML/CSS/JS. Paste into a Squarespace Code Block (HTML; Display Source OFF). No external JS library. All supplied events retained. -->
+<div id="dfc-timeline" class="dfc-tl" aria-label="Historical timeline">
+<style>
+#dfc-timeline{--ink:#272321;--muted:#655b53;--cream:#fff6e9;--line:#e4d8c8;--brick:#ad3c27;--gold:#f5b02e;--dark:#292522;--font:inherit;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.65;font-weight:400;max-width:1200px;width:100%;margin:0 auto;isolation:isolate;}
+#dfc-timeline *{box-sizing:border-box;min-width:0} #dfc-timeline [hidden]{display:none!important}
+#dfc-timeline h2,#dfc-timeline h3,#dfc-timeline p{font-family:inherit;letter-spacing:normal;text-transform:none;margin:0;color:inherit}
+#dfc-timeline button,#dfc-timeline select{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:0;max-width:100%}
+#dfc-timeline button{cursor:pointer;border:0;background:none;padding:0} #dfc-timeline button:disabled{opacity:.38;cursor:default}
+#dfc-timeline :focus-visible{outline:3px solid #c2462a;outline-offset:3px} #dfc-timeline .tl-nav :focus-visible{outline-color:var(--gold);outline-offset:2px}
+#dfc-timeline .tl-shell{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+#dfc-timeline .tl-head{padding:clamp(22px,4vw,44px);background:var(--cream);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#dfc-timeline .tl-kicker{display:block;color:var(--brick);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+#dfc-timeline h2.tl-title{font-weight:700;font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-.025em}
+#dfc-timeline .tl-intro{color:var(--muted);margin-top:9px;font-size:15px}
+#dfc-timeline .tl-range{border-left:3px solid var(--gold);padding:0 0 0 15px;flex:none}
+#dfc-timeline .tl-range strong{font-size:22px;line-height:1.2;display:block;font-weight:700;font-variant-numeric:tabular-nums}
+#dfc-timeline .tl-range small{font-size:12px;color:var(--muted)}
+#dfc-timeline .tl-nav{background:var(--dark);color:#fff;padding:20px clamp(16px,3vw,32px) 16px}
+#dfc-timeline .tl-nav-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+#dfc-timeline .tl-nav-label{font-weight:700;font-size:16px} #dfc-timeline .tl-hint{color:#d4c9bc;font-size:13px;line-height:1.4}
+#dfc-timeline .tl-nav-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#dfc-timeline .tl-jump{font-size:13px;display:flex;align-items:center;gap:8px;color:#e8ded3}
+#dfc-timeline select{background:#39332e;color:#fff;border:1px solid #7f7063;border-radius:6px;padding:8px 10px;min-height:42px;font-size:14px}
+#dfc-timeline .tl-pan{display:grid;place-items:center;border:1px solid #7f7063;border-radius:6px;width:42px;height:42px;font-size:20px;color:#fff}
+#dfc-timeline .tl-pan:hover:not(:disabled){background:#493f36;border-color:var(--gold)}
+#dfc-timeline .tl-ruler{overflow-x:auto;overflow-y:hidden;scrollbar-width:auto;scrollbar-color:#c58d31 #403832;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;padding:6px 3px 14px;}
+#dfc-timeline .tl-ruler::-webkit-scrollbar{height:10px} #dfc-timeline .tl-ruler::-webkit-scrollbar-track{background:#403832;border-radius:8px} #dfc-timeline .tl-ruler::-webkit-scrollbar-thumb{background:#c58d31;border:2px solid #403832;border-radius:8px}
+#dfc-timeline .tl-ruler.drag,#dfc-timeline .tl-ruler.drag *{cursor:grabbing;user-select:none}
+#dfc-timeline .tl-track{display:flex;align-items:stretch;gap:10px;width:max-content;position:relative;padding:19px 0 3px}
+#dfc-timeline .tl-track:before{content:'';position:absolute;top:6px;left:106px;right:106px;height:2px;background:#796550}
+#dfc-timeline .tl-event{flex:0 0 214px;width:214px;position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;background:#38312b;border:1px solid #665749;border-radius:7px;padding:12px 13px;min-height:120px;color:#fff;transition:background .18s,border-color .18s}
+#dfc-timeline .tl-event:before{content:'';position:absolute;top:-19px;left:50%;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;background:#b2a18c;border:2px solid var(--dark);box-shadow:0 0 0 1px #796550}
+#dfc-timeline .tl-event:hover{background:#473b31;border-color:#bf9865} #dfc-timeline .tl-event[aria-current=true]{background:var(--gold);border-color:var(--gold);color:#251f19} #dfc-timeline .tl-event[aria-current=true]:before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+#dfc-timeline .tl-event-date{font-size:12px;font-weight:700;color:#f6c46a;line-height:1.3} #dfc-timeline .tl-event[aria-current=true] .tl-event-date{color:#5b3610}
+#dfc-timeline .tl-event-name{font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#dfc-timeline .tl-scrub{display:flex;align-items:center;gap:12px;margin-top:6px;color:#e3d5c5;font-size:12px} #dfc-timeline .tl-scrub input{display:block;flex:1;width:100%;min-width:40px;accent-color:var(--gold);cursor:ew-resize;margin:0;height:24px} #dfc-timeline .tl-scrub input:disabled{opacity:.4;cursor:default}
+#dfc-timeline .tl-nav-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#d4c9bc;font-size:12px;margin-top:10px}
+#dfc-timeline .tl-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,2vw,24px);padding:16px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:#fffdfa}
+#dfc-timeline .tl-step{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:white;border-radius:6px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:700;white-space:nowrap}
+#dfc-timeline .tl-step:hover:not(:disabled){border-color:var(--brick);color:var(--brick)} #dfc-timeline .tl-next{background:var(--brick);border-color:var(--brick);color:#fff} #dfc-timeline .tl-next:hover:not(:disabled){background:#8c301e;color:#fff}
+#dfc-timeline .tl-progress{max-width:340px;width:100%;justify-self:center;text-align:center} #dfc-timeline .tl-count{font-size:13px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;font-variant-numeric:tabular-nums}
+#dfc-timeline .tl-meter{height:5px;background:#e9dfd2;border-radius:9px;overflow:hidden} #dfc-timeline .tl-meter span{display:block;height:100%;background:var(--brick);border-radius:9px;transition:width .2s ease}
+#dfc-timeline .tl-stage{padding:clamp(16px,3vw,32px);background:#fff}
+#dfc-timeline .tl-slide{display:grid;grid-template-columns:minmax(180px,.74fr) minmax(0,2fr);border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;min-height:270px}
+#dfc-timeline .tl-slide+.tl-slide{margin-top:18px} #dfc-timeline[data-ready=true] .tl-slide{margin-top:0}
+#dfc-timeline .sl-when{background:var(--cream);border-right:1px solid var(--line);padding:clamp(20px,3vw,32px);position:relative;display:flex;flex-direction:column;justify-content:flex-start}
+#dfc-timeline .sl-era{font-size:12px;color:var(--brick);letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+#dfc-timeline .sl-year{font:700 clamp(52px,7vw,88px)/1.06 Georgia,serif;letter-spacing:-.055em;color:var(--ink);margin:12px 0 8px;display:block;font-variant-numeric:lining-nums}
+#dfc-timeline .sl-date{color:var(--muted);font-size:15px;font-weight:700} #dfc-timeline .sl-bar{display:block;width:45px;height:4px;background:var(--gold);margin-top:20px}
+#dfc-timeline .sl-text{padding:clamp(24px,4vw,45px);overflow-wrap:anywhere}
+#dfc-timeline h3.sl-title{font-weight:700;font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.02em;margin-bottom:16px;color:var(--ink)}
+#dfc-timeline .sl-text p{font-size:clamp(16px,1.5vw,18px);line-height:1.75;color:#49403a;max-width:72ch;margin:0 0 15px} #dfc-timeline .sl-text p:last-child{margin-bottom:0}
+#dfc-timeline .sl-text a{color:#a13421;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} #dfc-timeline .sl-text a:hover{color:#792415}
+#dfc-timeline .tl-coda{margin-top:24px;padding:clamp(24px,4vw,42px);background:var(--cream);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:9px;text-align:center}
+#dfc-timeline .tl-coda strong{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.25;display:block;margin-bottom:10px} #dfc-timeline .tl-coda p{max-width:76ch;margin:auto;color:var(--muted);font-size:16px}
+@media(max-width:700px){#dfc-timeline .tl-slide{grid-template-columns:1fr;min-height:0} #dfc-timeline .sl-when{border-right:0;border-bottom:1px solid var(--line);padding:20px} #dfc-timeline .sl-year{font-size:56px;margin:5px 0} #dfc-timeline .sl-bar{margin-top:12px} #dfc-timeline .sl-text{padding:22px 20px} #dfc-timeline .tl-range{border-left:0;border-top:2px solid var(--gold);padding:8px 0 0} #dfc-timeline .tl-event{flex-basis:190px;width:190px} #dfc-timeline .tl-track:before{left:95px;right:95px} #dfc-timeline .tl-step{padding:9px 10px;gap:5px} #dfc-timeline .tl-count{font-size:12px} #dfc-timeline .tl-nav-tools{width:100%} #dfc-timeline .tl-jump{margin-right:auto}}
+@media(max-width:360px){#dfc-timeline .tl-step{font-size:12px;padding:8px} #dfc-timeline .tl-controls{gap:5px;padding:12px 9px} #dfc-timeline .tl-jump{gap:4px} #dfc-timeline .tl-pan{width:36px}}
+@media(prefers-reduced-motion:reduce){#dfc-timeline *,#dfc-timeline *:before{transition:none!important;scroll-behavior:auto!important}}
+
+/* Historical media — optional; keeps the original single-scroll timeline. */
+#dfc-timeline .sl-photo{margin:24px 0 0;width:100%}
+#dfc-timeline .sl-photo a{display:block;background:#e8ddcd;border:1px solid #d9c9b4;border-radius:7px;overflow:hidden;text-decoration:none}
+#dfc-timeline .sl-photo img{display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:#e8ddcd}
+#dfc-timeline .sl-photo figcaption{font-size:12px;line-height:1.5;margin-top:10px;color:var(--muted)}
+#dfc-timeline .sl-photo figcaption small{display:block;font-size:11px;margin-top:5px}
+#dfc-timeline .sl-photo figcaption a{display:inline;background:none;border:0;border-radius:0;color:var(--brick);text-decoration:underline;text-underline-offset:3px}
+#dfc-timeline .sl-photo .sl-photo-fallback{padding:20px;font-size:14px;color:var(--brick);font-weight:700}
+#dfc-timeline .sl-media{margin-top:25px;padding-top:19px;border-top:1px solid var(--line)}
+#dfc-timeline .sl-media-label{display:block;font-size:11px;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;color:var(--brick);font-weight:700;margin-bottom:12px}
+#dfc-timeline .sl-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+#dfc-timeline .sl-media-link{display:flex;align-items:center;gap:12px;padding:13px;background:var(--cream);border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none!important;transition:border-color .18s,background .18s}
+#dfc-timeline .sl-media-link:hover{background:#ffedce;border-color:#c58d31;color:var(--ink)}
+#dfc-timeline .sl-media-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:5px;background:var(--gold);color:var(--dark)}
+#dfc-timeline .sl-media-icon svg{width:20px;height:20px}
+#dfc-timeline .sl-media-copy{flex:1;display:flex;flex-direction:column;gap:3px;line-height:1.35}
+#dfc-timeline .sl-media-type{font-size:10px;color:var(--brick);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#dfc-timeline .sl-media-name{font-size:14px;font-weight:700;color:var(--ink)}
+#dfc-timeline .sl-media-source{font-size:11px;color:var(--muted)}
+#dfc-timeline .sl-media-arrow{flex:none;font-size:18px;color:var(--brick)}
+#dfc-timeline .tl-event-media{font-size:10px;font-weight:700;letter-spacing:.035em;margin-top:auto;opacity:.85;display:flex;align-items:center;gap:5px}
+#dfc-timeline .tl-event-media svg{width:13px;height:13px}
+@media(max-width:700px){#dfc-timeline .sl-photo{max-width:400px;margin-top:18px} #dfc-timeline .sl-media-grid{grid-template-columns:1fr}}
+
+/* DFC site-aligned styling: light cream, golden yellow and terracotta.
+   Inherits Squarespace typography; no changes to content or navigation logic. */
+#dfc-timeline{--ink:#221e1c;--muted:#5a524d;--cream:#fff9ea;--line:#e9dfcf;--brick:#b03f26;--gold:#f5b02e;--dark:#221e1c;--yellow:#fbe7b0;font-family:inherit;font-size:16px;line-height:1.65;font-weight:400;max-width:1200px;}
+#dfc-timeline .tl-shell{border:0;border-radius:0;background:#fff;overflow:visible}
+#dfc-timeline .tl-head{background:#fff;padding:12px 0 26px;border:0;gap:16px}
+#dfc-timeline .tl-kicker{letter-spacing:.09em;font-size:12px;margin-bottom:6px}
+#dfc-timeline h2.tl-title{font-weight:600;letter-spacing:-.025em;font-size:clamp(30px,3.6vw,44px)}
+#dfc-timeline .tl-range{border-left:3px solid var(--gold)}
+#dfc-timeline .tl-nav{background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:22px clamp(14px,3vw,30px) 14px}
+#dfc-timeline .tl-nav-label{font-weight:600;font-size:18px}
+#dfc-timeline .tl-hint,#dfc-timeline .tl-jump,#dfc-timeline .tl-nav-foot,#dfc-timeline .tl-scrub{color:var(--muted)}
+#dfc-timeline select{background:#fff;color:var(--ink);border:1px solid #bdb1a1;border-radius:4px}
+#dfc-timeline .tl-pan{background:#fff;border:1px solid #bdb1a1;border-radius:4px;color:var(--ink)}
+#dfc-timeline .tl-pan:hover:not(:disabled){background:var(--yellow);border-color:var(--brick)}
+#dfc-timeline .tl-nav :focus-visible{outline-color:var(--brick)}
+#dfc-timeline .tl-track:before{background:#dfc58b}
+#dfc-timeline button.tl-event{background:#fff;color:var(--ink);border:1px solid #e0d4bf;border-radius:5px;padding:13px 14px;min-height:118px;box-shadow:none}
+#dfc-timeline .tl-event:before{background:#c9a14e;border:2px solid var(--cream);box-shadow:0 0 0 1px #c9a14e}
+#dfc-timeline button.tl-event:hover{background:#fff2d4;border-color:#c58d31}
+#dfc-timeline button.tl-event[aria-current=true]{background:var(--yellow);border-color:var(--brick);color:var(--ink);box-shadow:inset 0 -3px 0 var(--brick)}
+#dfc-timeline .tl-event[aria-current=true]:before{background:var(--brick);box-shadow:0 0 0 2px var(--brick)}
+#dfc-timeline .tl-event-date,#dfc-timeline .tl-event[aria-current=true] .tl-event-date{color:var(--brick);font-size:13px}
+#dfc-timeline .tl-event-name{font-weight:600;font-size:15px;line-height:1.4}
+#dfc-timeline .tl-event-media{color:var(--muted);opacity:1;font-size:11px;font-weight:500;letter-spacing:0}
+#dfc-timeline .tl-ruler{scrollbar-color:#c58d31 #eadfc6}
+#dfc-timeline .tl-ruler::-webkit-scrollbar-track{background:#eadfc6}
+#dfc-timeline .tl-ruler::-webkit-scrollbar-thumb{background:#c58d31;border-color:#eadfc6}
+#dfc-timeline .tl-scrub input{accent-color:var(--brick)}
+#dfc-timeline .tl-controls{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:16px clamp(14px,3vw,30px)}
+#dfc-timeline .tl-step{border-radius:4px;font-weight:600;border-color:var(--ink)}
+#dfc-timeline .tl-next{background:#c2462a;border-color:#c2462a;color:white}
+#dfc-timeline .tl-next:hover:not(:disabled){background:#a83b23;border-color:#a83b23}
+#dfc-timeline .tl-meter{background:#f0e5cc;height:4px}
+#dfc-timeline .tl-meter span{background:var(--gold)}
+#dfc-timeline .tl-stage{padding:32px 0 0;background:#fff}
+#dfc-timeline .tl-slide{border:0;border-radius:0;overflow:visible;gap:clamp(22px,4vw,46px);min-height:240px;grid-template-columns:minmax(180px,.83fr) minmax(0,2fr)}
+#dfc-timeline .sl-when{background:var(--cream);border:0;border-radius:6px;padding:clamp(20px,3vw,28px);align-self:start}
+#dfc-timeline .sl-era{letter-spacing:.07em}
+#dfc-timeline .sl-year{font-family:inherit;font-weight:600;letter-spacing:-.045em;font-size:clamp(48px,6.4vw,80px)}
+#dfc-timeline .sl-bar{height:3px;background:var(--brick)}
+#dfc-timeline .sl-text{padding:8px 0 14px}
+#dfc-timeline h3.sl-title{font-weight:600;font-size:clamp(25px,3vw,36px);letter-spacing:-.02em}
+#dfc-timeline .sl-text p{font-size:16px;line-height:1.75;color:var(--ink)}
+#dfc-timeline .sl-photo a,#dfc-timeline .sl-photo img{background:#fff;border-radius:4px}
+#dfc-timeline .sl-photo a{border-color:var(--line)}
+#dfc-timeline .sl-media-link{background:#fff;border:1px solid var(--line);border-radius:4px}
+#dfc-timeline .sl-media-link:hover{background:var(--cream);border-color:var(--brick)}
+#dfc-timeline .sl-media-icon{background:var(--yellow);color:var(--brick);border-radius:4px}
+#dfc-timeline .sl-media-name{font-weight:600}
+#dfc-timeline .tl-coda{background:var(--yellow);border:0;border-radius:6px;margin-top:36px;padding:clamp(24px,4vw,40px)}
+#dfc-timeline .tl-coda strong{font-weight:600}
+@media(max-width:700px){#dfc-timeline .tl-head{padding-top:4px}#dfc-timeline .tl-stage{padding-top:24px}#dfc-timeline .tl-slide{grid-template-columns:1fr;gap:20px;min-height:0}#dfc-timeline .sl-when{padding:20px}#dfc-timeline .sl-year{font-size:56px}#dfc-timeline .sl-text{padding:0 0 8px}#dfc-timeline .sl-photo{max-width:100%}#dfc-timeline .tl-coda{margin-top:24px}}
+
+
+/* Adaptive archive media: preserve the image's intrinsic aspect ratio.
+   No fixed height or cropping; the frame follows the actual image. */
+#dfc-timeline .sl-photo{width:100%;max-width:360px;min-width:0;align-self:flex-start}
+#dfc-timeline .sl-photo > a{display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto;line-height:0;background:transparent}
+#dfc-timeline .sl-photo > a > img{display:block;width:100%;max-width:100%;height:auto!important;max-height:none;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center}
+#dfc-timeline .sl-photo figcaption{overflow-wrap:anywhere}
+#dfc-timeline .sl-photo figcaption a{background:transparent;border:0;display:inline;white-space:normal}
+#dfc-timeline .sl-photo .sl-photo-fallback{display:block;line-height:1.5}
+/* Future embedded video: responsive player, not a fixed-pixel frame. */
+#dfc-timeline .sl-photo video{display:block;width:100%;max-width:100%;height:auto}
+#dfc-timeline .sl-photo iframe{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0}
+@media(max-width:700px){#dfc-timeline .sl-photo{max-width:360px;margin-top:18px}}
+
+
+/* Category colors from the supplied TimelineJS spreadsheet. Darker text for readability. */
+#dfc-timeline [data-category="all"]{--cat:#AD3C27;--cat-soft:#FFF9EA;--cat-active:#FBE7B0;--cat-ink:#842D1C}
+#dfc-timeline [data-category="church"]{--cat:#EC6E56;--cat-soft:#FCECE8;--cat-active:#F8D7CE;--cat-ink:#9B3825}
+#dfc-timeline [data-category="dubois"]{--cat:#FFA62B;--cat-soft:#FFF1D9;--cat-active:#FDE2B4;--cat-ink:#875009}
+#dfc-timeline [data-category="community"]{--cat:#4A90A4;--cat-soft:#E9F4F7;--cat-active:#CDE8EE;--cat-ink:#286274}
+#dfc-timeline [data-category="rights"]{--cat:#7B68C8;--cat-soft:#F0EDF9;--cat-active:#DFD7F6;--cat-ink:#514092}
+#dfc-timeline .tl-category-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 12px;padding-top:13px;border-top:1px solid var(--line)}
+#dfc-timeline .tl-category-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:5px}
+#dfc-timeline button.tl-filter{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 11px;border:1px solid #d9ccba;border-radius:5px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;line-height:1.3;text-align:left}
+#dfc-timeline .tl-filter-dot{width:10px;height:10px;border-radius:50%;background:var(--cat);flex:none;box-shadow:0 0 0 1px var(--cat-ink)}
+#dfc-timeline .tl-filter small{font-size:11px;color:var(--cat-ink);font-weight:600}
+#dfc-timeline button.tl-filter:hover,#dfc-timeline button.tl-filter[aria-pressed=true]{background:var(--cat-soft);border-color:var(--cat-ink)}
+#dfc-timeline button.tl-filter[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--cat-ink)}
+#dfc-timeline button.tl-event[data-category]{background:var(--cat-soft);border-color:#d9ccba;border-left:4px solid var(--cat);color:var(--ink);min-height:150px}
+#dfc-timeline button.tl-event[data-category]:hover{background:var(--cat-active);border-color:var(--cat-ink)}
+#dfc-timeline button.tl-event[data-category][aria-current=true]{background:var(--cat-active);border-color:var(--cat-ink);border-left-color:var(--cat-ink);box-shadow:inset 0 -3px 0 var(--cat-ink);color:var(--ink)}
+#dfc-timeline .tl-event[data-category]:before{background:var(--cat);box-shadow:0 0 0 1px var(--cat-ink)}
+#dfc-timeline .tl-event[data-category][aria-current=true]:before{background:var(--cat-ink);box-shadow:0 0 0 2px var(--cat-ink)}
+#dfc-timeline .tl-event[data-category] .tl-event-date{color:var(--cat-ink)}
+#dfc-timeline .tl-event-category{font-size:10px;font-weight:700;color:var(--cat-ink);letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+#dfc-timeline .tl-event-selected{display:none;font-size:11px;color:var(--cat-ink);font-weight:700;line-height:1.3}
+#dfc-timeline .tl-event[aria-current=true] .tl-event-selected{display:block}
+#dfc-timeline .tl-slide[data-category] .sl-era{color:var(--cat-ink)}
+#dfc-timeline .tl-slide[data-category] .sl-bar{background:var(--cat)}
+#dfc-timeline .sl-category{display:inline-flex;align-items:center;gap:7px;width:fit-content;max-width:100%;margin:10px 0 0;padding:5px 9px;background:var(--cat-soft);color:var(--cat-ink);border:1px solid var(--cat);border-radius:4px;font-size:12px;font-weight:700;line-height:1.4}
+@media(max-width:700px){#dfc-timeline .tl-category-label{flex-basis:100%}#dfc-timeline .tl-category-tools{gap:6px}#dfc-timeline button.tl-filter{padding:7px 9px;min-height:40px;font-size:12px}}
+
+/* Motion polish — no fixed heights, scroll hijacking or delayed navigation. */
+#dfc-timeline .tl-stage{overflow-x:clip}
+#dfc-timeline .tl-step{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .18s ease,opacity .2s ease}
+#dfc-timeline .tl-step:active:not(:disabled){transform:scale(.97)}
+#dfc-timeline .tl-meter span{transition:width .36s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){#dfc-timeline .tl-step:active:not(:disabled){transform:none}}
+
+/* Compact editor / no-JavaScript fallback. The checkbox allows access to every record without scripts. */
+#dfc-timeline:not([data-ready="true"]) .tl-stage > .tl-slide ~ .tl-slide { display:none; }
+#dfc-timeline:not([data-ready="true"]) .tl-fallback-toggle:checked ~ .tl-stage > .tl-slide ~ .tl-slide { display:grid; }
+#dfc-timeline .tl-fallback-toggle { margin:16px 8px 0 0; accent-color:#C2462A; vertical-align:middle; }
+#dfc-timeline .tl-fallback-label { font-size:14px; color:var(--muted); cursor:pointer; vertical-align:middle; }
+#dfc-timeline[data-ready="true"] .tl-fallback-toggle,
+#dfc-timeline[data-ready="true"] .tl-fallback-label { display:none!important; }
+
+/* Layout tightening — less empty space, same content and behavior. */
+#dfc-timeline .tl-head{padding:4px 0 20px}
+#dfc-timeline .tl-nav{padding:18px clamp(14px,2.4vw,26px) 12px}
+#dfc-timeline .tl-nav-top{margin-bottom:0}
+#dfc-timeline .tl-category-tools{margin:12px 0 4px;padding-top:12px}
+#dfc-timeline .tl-ruler{padding:4px 3px 10px}
+#dfc-timeline .tl-track{gap:8px;padding-top:17px}
+#dfc-timeline .tl-track:before{top:5px;left:116px;right:116px}
+#dfc-timeline .tl-event:before{top:-17px}
+#dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex:0 0 232px;width:232px;min-height:0;padding:11px 13px;gap:3px}
+#dfc-timeline .tl-event-name{font-size:14.5px;line-height:1.35}
+#dfc-timeline .tl-event-media{padding-top:6px}
+#dfc-timeline .tl-event[aria-current=true] .tl-event-selected{display:none}
+#dfc-timeline .tl-nav-foot{display:flex;align-items:center;gap:12px;margin-top:2px;flex-wrap:nowrap}
+#dfc-timeline .tl-end{flex:none;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+#dfc-timeline .tl-scrub{flex:1;margin:0}
+#dfc-timeline .tl-controls{padding:12px clamp(14px,2.4vw,26px)}
+#dfc-timeline .tl-stage{padding-top:28px}
+#dfc-timeline .tl-slide{grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:clamp(24px,3.5vw,44px);min-height:0}
+#dfc-timeline .sl-when{position:sticky;top:16px;padding:22px}
+#dfc-timeline .sl-year{font-size:clamp(44px,5vw,64px);margin:8px 0 4px}
+#dfc-timeline .sl-bar{margin-top:16px}
+#dfc-timeline .sl-photo{max-width:100%;margin-top:18px}
+#dfc-timeline .sl-text{padding:0}
+#dfc-timeline h3.sl-title{margin-bottom:12px}
+#dfc-timeline .sl-text p{max-width:78ch}
+#dfc-timeline .sl-media{margin-top:20px;padding-top:16px}
+#dfc-timeline .tl-coda{margin-top:32px;padding:clamp(22px,3.5vw,34px)}
+@media(max-width:700px){
+  #dfc-timeline .tl-head{padding-bottom:16px;gap:10px}
+  #dfc-timeline .tl-range{display:flex;align-items:baseline;gap:8px;border:0;padding:0}
+  #dfc-timeline .tl-range strong{font-size:16px}
+  #dfc-timeline .tl-nav{padding:14px 12px 10px}
+  #dfc-timeline .tl-nav-top{gap:10px}
+  #dfc-timeline .tl-category-label{display:none}
+  #dfc-timeline .tl-category-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -12px 2px;padding:10px 12px 2px}
+  #dfc-timeline .tl-category-tools::-webkit-scrollbar{display:none}
+  #dfc-timeline button.tl-filter{flex:none;white-space:nowrap;min-height:38px}
+  #dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex-basis:200px;width:200px}
+  #dfc-timeline .tl-track:before{left:100px;right:100px}
+  #dfc-timeline .tl-controls{padding:10px 12px}
+  #dfc-timeline .tl-stage{padding-top:20px}
+  #dfc-timeline .tl-slide{grid-template-columns:minmax(0,1fr);gap:16px}
+  #dfc-timeline .sl-when{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:14px 16px}
+  #dfc-timeline .sl-era{grid-column:1/-1}
+  #dfc-timeline .sl-year{grid-row:span 2;font-size:44px;margin:4px 0 0}
+  #dfc-timeline .sl-date{font-size:14px;align-self:end}
+  #dfc-timeline .sl-category{margin:4px 0 0;align-self:start}
+  #dfc-timeline .sl-bar{display:none}
+  #dfc-timeline .sl-photo{grid-column:1/-1;max-width:100%;margin-top:14px}
+  #dfc-timeline .sl-photo > a > img{width:auto!important;max-height:280px;margin:0 auto}
+  #dfc-timeline .sl-photo > a{background:#fff}
+  #dfc-timeline .tl-coda{margin-top:24px}
+}
+
+/* Slide layout v2: compact date header on top, text + photo side by side.
+   JS moves .sl-photo out of .sl-when; without JS the earlier layout still applies. */
+#dfc-timeline .tl-slide.is-v2{grid-template-columns:minmax(0,1fr);grid-template-areas:"when" "text";gap:22px 40px;align-items:start}
+#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when when" "text photo"}
+#dfc-timeline .is-v2 .sl-when{grid-area:when;position:static;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center;padding:16px 22px;border-left:4px solid var(--cat,var(--brick))}
+#dfc-timeline .is-v2 .sl-year{grid-row:1/4;font-size:clamp(44px,4.6vw,58px);margin:0;line-height:1}
+#dfc-timeline .is-v2 .sl-era{grid-column:2}
+#dfc-timeline .is-v2 .sl-date{grid-column:2;font-size:15px}
+#dfc-timeline .is-v2 .sl-category{grid-column:2;margin:4px 0 0}
+#dfc-timeline .is-v2 .sl-bar{display:none}
+#dfc-timeline .is-v2 .sl-text{grid-area:text}
+#dfc-timeline .is-v2 .sl-text p{max-width:80ch}
+#dfc-timeline .is-v2 > .sl-photo{grid-area:photo;display:table;width:auto;max-width:340px;margin:0}
+#dfc-timeline .is-v2 > .sl-photo > a{display:block}
+#dfc-timeline .is-v2 > .sl-photo > a > img{width:auto!important;max-width:340px;max-height:420px;margin:0}
+#dfc-timeline .is-v2 > .sl-photo figcaption{display:table-caption;caption-side:bottom}
+@media(max-width:900px){
+  #dfc-timeline .is-v2 > .sl-photo{max-width:260px}
+  #dfc-timeline .is-v2 > .sl-photo > a > img{max-width:260px;max-height:340px}
+}
+@media(max-width:700px){
+  #dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr);grid-template-areas:"when" "text" "photo";gap:16px}
+  #dfc-timeline .is-v2 .sl-when{padding:14px 16px;column-gap:14px}
+  #dfc-timeline .is-v2 .sl-era{grid-column:1/-1;grid-row:auto}
+  #dfc-timeline .is-v2 .sl-year{grid-row:auto / span 2;font-size:42px}
+  #dfc-timeline .is-v2 .sl-date{font-size:14px}
+  #dfc-timeline .is-v2 > .sl-photo{max-width:100%;margin:0 auto}
+  #dfc-timeline .is-v2 > .sl-photo > a > img{max-width:100%;max-height:300px}
+}
+
+/* Readability update — larger typography, responsive navigation and archive labels. */
+#dfc-timeline{font-size:18px;line-height:1.65}
+#dfc-timeline .tl-kicker{font-size:14px}
+#dfc-timeline .tl-kicker:empty{display:none}
+#dfc-timeline h2.tl-title{font-size:clamp(34px,4.3vw,52px)}
+#dfc-timeline .tl-intro{font-size:18px;line-height:1.55}
+#dfc-timeline .tl-range strong{font-size:26px}
+#dfc-timeline .tl-range small{font-size:15px}
+#dfc-timeline .tl-nav-label{font-size:21px}
+#dfc-timeline .tl-hint,#dfc-timeline .tl-jump{font-size:16px}
+#dfc-timeline select{font-size:16px;min-height:44px}
+#dfc-timeline .tl-pan{font-size:25px;width:44px;height:44px;flex:none}
+#dfc-timeline .tl-category-label{font-size:15px}
+#dfc-timeline button.tl-filter{font-size:16px;min-height:44px;padding:9px 12px}
+#dfc-timeline .tl-filter small{font-size:14px}
+#dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex:0 0 264px;width:264px;min-height:0;padding:14px;gap:5px}
+#dfc-timeline .tl-track:before{left:132px;right:132px}
+#dfc-timeline .tl-event-date,#dfc-timeline .tl-event[aria-current=true] .tl-event-date{font-size:15px}
+#dfc-timeline .tl-event-name{font-size:18px;line-height:1.35}
+#dfc-timeline .tl-event-category,#dfc-timeline .tl-event-media,#dfc-timeline .tl-event-selected{font-size:14px;line-height:1.35}
+#dfc-timeline .tl-event-media svg{width:16px;height:16px;flex:none}
+#dfc-timeline .tl-end,#dfc-timeline .tl-scrub,#dfc-timeline .tl-nav-foot{font-size:15px}
+#dfc-timeline .tl-step{font-size:17px;min-height:46px;padding:10px 16px}
+#dfc-timeline .tl-count{font-size:16px;line-height:1.4}
+#dfc-timeline .sl-era{font-size:14px;line-height:1.45}
+#dfc-timeline .sl-year,#dfc-timeline .is-v2 .sl-year{font-size:clamp(52px,5.6vw,72px)}
+#dfc-timeline .sl-date,#dfc-timeline .is-v2 .sl-date{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+#dfc-timeline .sl-category{font-size:15px;line-height:1.4}
+#dfc-timeline h3.sl-title{font-size:clamp(29px,3.5vw,42px);line-height:1.22}
+#dfc-timeline .sl-text p{font-size:clamp(18px,1.8vw,20px);line-height:1.7;max-width:72ch}
+#dfc-timeline .is-v2 .sl-text p{max-width:72ch}
+#dfc-timeline .sl-photo figcaption{font-size:15px;line-height:1.55}
+#dfc-timeline .sl-photo figcaption small{font-size:14px;line-height:1.5}
+#dfc-timeline .sl-photo .sl-photo-fallback{font-size:16px}
+#dfc-timeline .sl-media-label,#dfc-timeline .sl-media-type{font-size:14px;line-height:1.45}
+#dfc-timeline .sl-media-name{font-size:17px;line-height:1.4}
+#dfc-timeline .sl-media-source{font-size:15px;line-height:1.45}
+#dfc-timeline .sl-media-copy{overflow-wrap:anywhere}
+#dfc-timeline .sl-media-icon{flex-basis:40px;height:40px}
+#dfc-timeline .sl-media-icon svg{width:23px;height:23px}
+#dfc-timeline .sl-media-arrow{font-size:21px}
+#dfc-timeline .tl-fallback-label{font-size:16px}
+#dfc-timeline .tl-coda strong{font-size:clamp(26px,3vw,36px)}
+#dfc-timeline .tl-coda p{font-size:18px;line-height:1.65}
+@media(max-width:700px){
+  #dfc-timeline .tl-range{flex-wrap:wrap}
+  #dfc-timeline .tl-range strong{font-size:21px}
+  #dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex-basis:240px;width:240px}
+  #dfc-timeline .tl-track:before{left:120px;right:120px}
+  #dfc-timeline .sl-year,#dfc-timeline .is-v2 .sl-year{font-size:48px}
+  #dfc-timeline .sl-date,#dfc-timeline .is-v2 .sl-date{font-size:17px}
+  #dfc-timeline .tl-category-tools{padding-bottom:6px}
+  #dfc-timeline .tl-step{padding:10px 12px}
+}
+@media(max-width:480px){
+  #dfc-timeline .tl-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"progress progress" "prev next";gap:10px;padding:12px}
+  #dfc-timeline .tl-progress{grid-area:progress;max-width:none}
+  #dfc-timeline .tl-prev{grid-area:prev}
+  #dfc-timeline .tl-next{grid-area:next}
+  #dfc-timeline .tl-step{white-space:normal;text-align:center}
+  #dfc-timeline .tl-nav-tools{gap:6px}
+  #dfc-timeline .tl-jump{gap:5px;flex-wrap:wrap}
+  #dfc-timeline .sl-media-link{gap:9px;padding:11px}
+}
+
+
+/* Wide layout — generous horizontal spacing without reducing readability.
+   Fill the available Squarespace Code Block; no viewport breakout or fixed height. */
+#dfc-timeline{width:100%;max-width:1520px;margin-inline:auto}
+#dfc-timeline .tl-head{padding-bottom:clamp(24px,2.8vw,38px);gap:20px 36px}
+#dfc-timeline .tl-nav{padding:clamp(20px,2.2vw,32px) clamp(20px,2.5vw,38px) 18px}
+#dfc-timeline .tl-nav-top{gap:16px 28px}
+#dfc-timeline .tl-nav-tools{gap:12px}
+#dfc-timeline .tl-category-tools{gap:10px 14px;margin:18px 0 12px;padding-top:18px}
+#dfc-timeline button.tl-filter{padding:10px 14px}
+#dfc-timeline .tl-track{gap:16px;padding-top:20px}
+#dfc-timeline .tl-track:before{left:142px;right:142px;top:5px}
+#dfc-timeline .tl-event:before{top:-20px}
+#dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex:0 0 284px;width:284px;padding:17px 18px;gap:7px}
+#dfc-timeline .tl-ruler{padding-bottom:14px}
+#dfc-timeline .tl-nav-foot{gap:16px;margin-top:6px}
+#dfc-timeline .tl-controls{padding:16px clamp(20px,2.5vw,38px);gap:24px}
+#dfc-timeline .tl-stage{padding-top:clamp(28px,3vw,44px)}
+#dfc-timeline .tl-slide.is-v2{gap:28px clamp(32px,4vw,64px)}
+#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr) minmax(0,32%)}
+#dfc-timeline .is-v2 .sl-when{padding:20px 28px;column-gap:28px}
+#dfc-timeline .is-v2 > .sl-photo{display:block;width:100%;max-width:420px;justify-self:end}
+#dfc-timeline .is-v2 > .sl-photo > a > img{width:auto!important;max-width:100%;max-height:460px;margin-inline:auto}
+#dfc-timeline .is-v2 > .sl-photo figcaption{display:block}
+#dfc-timeline .sl-text p{margin-bottom:18px}
+#dfc-timeline .sl-media{margin-top:26px;padding-top:22px}
+#dfc-timeline .sl-media-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+#dfc-timeline .sl-media-link{padding:16px;gap:14px}
+#dfc-timeline .tl-coda{margin-top:40px;padding:clamp(26px,3.5vw,48px)}
+@media(max-width:900px){
+  #dfc-timeline .tl-slide.is-v2{gap:24px 28px}
+  #dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr) minmax(0,33%)}
+  #dfc-timeline .is-v2 > .sl-photo > a > img{max-height:340px}
+}
+@media(max-width:700px){
+  #dfc-timeline .tl-head{gap:12px;padding-bottom:20px}
+  #dfc-timeline .tl-nav{padding:16px 12px 12px}
+  #dfc-timeline .tl-nav-tools{gap:8px}
+  #dfc-timeline .tl-category-tools{gap:8px;margin:12px -12px 6px;padding:12px 12px 6px}
+  #dfc-timeline button.tl-filter{padding:9px 12px}
+  #dfc-timeline .tl-track{gap:12px}
+  #dfc-timeline .tl-track:before{left:120px;right:120px}
+  #dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex-basis:240px;width:240px;padding:14px;gap:5px}
+  #dfc-timeline .tl-controls{padding:12px;gap:12px}
+  #dfc-timeline .tl-stage{padding-top:24px}
+  #dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr);gap:20px;}
+  #dfc-timeline .is-v2 .sl-when{padding:14px 16px;column-gap:14px}
+  #dfc-timeline .is-v2 > .sl-photo{max-width:420px;justify-self:center}
+  #dfc-timeline .is-v2 > .sl-photo > a > img{max-height:300px}
+  #dfc-timeline .sl-media-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #dfc-timeline .sl-media-link{padding:12px;gap:10px}
+  #dfc-timeline .tl-coda{margin-top:28px}
+}
+
+
+/* Opening slide and unclipped event layout. No fixed viewport height. */
+#dfc-timeline .tl-shell{height:auto;min-height:0;display:block;overflow:visible}
+#dfc-timeline .tl-head{display:grid;grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);align-items:center;gap:clamp(24px,5vw,76px);padding:clamp(20px,4vw,52px) 0;background:#fff;border:0;margin:0}
+#dfc-timeline .tl-opening-logo{display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,28px)}
+#dfc-timeline .tl-opening-logo img{display:block;width:100%;max-width:450px;height:auto;object-fit:contain}
+#dfc-timeline .tl-opening-copy{padding:0;min-width:0}
+#dfc-timeline .tl-opening-range{font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--brick);margin-bottom:12px}
+#dfc-timeline .tl-opening-range span{padding:0 5px;color:var(--muted)}
+#dfc-timeline h2.tl-title{font-size:clamp(34px,4.6vw,60px);line-height:1.08;letter-spacing:-.025em;overflow-wrap:anywhere}
+#dfc-timeline .tl-intro{font-size:clamp(18px,1.6vw,21px);line-height:1.6;margin-top:16px;max-width:64ch}
+#dfc-timeline button.tl-start{display:inline-flex;align-items:center;justify-content:center;gap:22px;margin-top:26px;padding:13px 28px;min-height:50px;font-size:18px}
+#dfc-timeline .tl-controls{border:1px solid var(--line);border-radius:6px;padding:10px clamp(12px,2vw,24px);gap:16px}
+#dfc-timeline .tl-stage{height:auto;max-height:none;min-height:0;overflow:visible;padding:18px 0 22px}
+#dfc-timeline .tl-slide,#dfc-timeline .tl-slide.is-v2{height:auto;max-height:none;min-height:0;overflow:visible;align-items:start;gap:16px clamp(24px,4vw,60px)}
+#dfc-timeline .is-v2 .sl-when{padding:12px 20px;column-gap:20px;height:auto;align-self:start}
+#dfc-timeline .is-v2 .sl-year{font-size:clamp(48px,5vw,68px)}
+#dfc-timeline .sl-text{height:auto;max-height:none;min-height:0;overflow:visible;display:block;padding:0}
+#dfc-timeline h3.sl-title{margin-bottom:12px}
+#dfc-timeline .sl-text p{line-height:1.65;margin-bottom:14px}
+#dfc-timeline .sl-media{margin-top:18px;padding-top:14px}
+#dfc-timeline .is-v2 > .sl-photo{align-self:start;max-width:420px;width:100%;overflow:visible}
+#dfc-timeline .is-v2 > .sl-photo > a{height:auto;overflow:hidden;line-height:0;background:#fff}
+#dfc-timeline .is-v2 > .sl-photo > a > img{display:block;max-width:100%;width:auto!important;height:auto!important;max-height:clamp(240px,39vh,390px);object-fit:contain;margin-inline:auto}
+#dfc-timeline .tl-nav{border-radius:8px;padding:14px clamp(12px,2vw,24px) 12px}
+#dfc-timeline .tl-nav-top{gap:10px 20px}
+#dfc-timeline .tl-category-tools{margin:10px 0 5px;padding-top:10px;gap:8px 10px}
+#dfc-timeline button.tl-filter{padding:8px 12px}
+#dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{padding:12px 14px;gap:4px}
+#dfc-timeline .tl-coda{display:none}
+/* Editor / JS disabled: opening only, with an explicit opt-in to all records. */
+#dfc-timeline:not([data-ready="true"]) .tl-stage{display:none}
+#dfc-timeline:not([data-ready="true"]) .tl-fallback-toggle:checked ~ .tl-stage{display:block}
+@media(max-width:700px){
+ #dfc-timeline .tl-head{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 0 22px;text-align:center}
+ #dfc-timeline .tl-opening-logo{padding:0}
+ #dfc-timeline .tl-opening-logo img{max-width:200px}
+ #dfc-timeline .tl-opening-range{font-size:14px;margin-bottom:8px}
+ #dfc-timeline h2.tl-title{font-size:clamp(30px,7.5vw,44px)}
+ #dfc-timeline .tl-intro{font-size:18px;margin-top:12px}
+ #dfc-timeline button.tl-start{margin-top:18px}
+ #dfc-timeline .tl-stage{padding:16px 0 20px}
+ #dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{gap:16px;grid-template-columns:minmax(0,1fr)}
+ #dfc-timeline .is-v2 .sl-when{padding:12px 14px;column-gap:14px}
+ #dfc-timeline .is-v2 .sl-year{font-size:46px}
+ #dfc-timeline .is-v2 > .sl-photo > a > img{max-height:340px}
+ #dfc-timeline .tl-category-tools{margin:10px -12px 5px;padding:10px 12px 5px}
+}
+
+
+/* Full-width exhibition viewer: Start is the first stop, controls stay in view. */
+#dfc-timeline{max-width:none;width:100%;margin:0 auto;--tl-available:720px;--tl-card:240px}
+@media(min-width:760px){#dfc-timeline{width:calc(100vw - 48px);margin-inline:calc((100% - (100vw - 48px))/2)}}
+#dfc-timeline .tl-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "controls" "nav";gap:0;height:auto;min-height:0}
+#dfc-timeline .tl-head,#dfc-timeline .tl-stage{grid-area:view;min-width:0;min-height:0}
+#dfc-timeline .tl-controls{grid-area:controls;border:1px solid var(--line);border-radius:8px 8px 0 0;padding:8px 16px}
+#dfc-timeline .tl-nav{grid-area:nav;border-top:0;border-radius:0 0 8px 8px;padding:10px 16px 8px}
+#dfc-timeline .tl-head{padding:16px clamp(12px,4vw,60px);gap:clamp(20px,4vw,64px);align-content:center}
+#dfc-timeline .tl-opening-logo img{max-width:420px;max-height:250px;object-fit:contain}
+#dfc-timeline .tl-opening-range{font-size:14px;margin-bottom:8px}
+#dfc-timeline h2.tl-title{font-size:clamp(34px,4vw,58px)}
+#dfc-timeline .tl-intro{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin-top:12px}
+#dfc-timeline button.tl-start{margin-top:18px;min-height:44px;padding:10px 22px}
+#dfc-timeline .tl-stage{padding:8px 0 14px;overflow:visible}
+#dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{gap:12px clamp(24px,3vw,48px)}
+#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr) minmax(220px,30%)}
+#dfc-timeline .is-v2 .sl-when{padding:8px 16px;column-gap:16px}
+#dfc-timeline .is-v2 .sl-year{font-size:clamp(40px,4vw,58px)}
+#dfc-timeline .is-v2 .sl-era{font-size:13px}
+#dfc-timeline .is-v2 .sl-date{font-size:16px}
+#dfc-timeline .is-v2 .sl-category{font-size:13px;margin:2px 0 0;padding:3px 8px}
+#dfc-timeline h3.sl-title{font-size:clamp(27px,2.8vw,40px);margin-bottom:10px}
+#dfc-timeline .sl-text p,#dfc-timeline .is-v2 .sl-text p{font-size:clamp(17px,1.3vw,19px);line-height:1.55;max-width:90ch;margin-bottom:12px}
+#dfc-timeline .sl-media{margin-top:12px;padding-top:10px}
+#dfc-timeline .sl-media-grid{gap:10px}
+#dfc-timeline .sl-media-link{padding:9px 11px}
+#dfc-timeline .sl-media-label{margin-bottom:6px}
+#dfc-timeline .sl-media-name{font-size:16px}
+#dfc-timeline .sl-media-source,#dfc-timeline .sl-media-type{font-size:13px}
+#dfc-timeline .is-v2 > .sl-photo{max-width:100%;display:flex;flex-direction:column;gap:5px;align-self:stretch;margin:0;min-height:0}
+#dfc-timeline .is-v2 > .sl-photo figcaption{display:block;margin:0;font-size:14px;line-height:1.35}
+#dfc-timeline .is-v2 > .sl-photo figcaption small{font-size:13px;line-height:1.35;margin-top:3px}
+#dfc-timeline .tl-nav-top{gap:8px;flex-wrap:wrap;margin:0}
+#dfc-timeline .tl-nav-label{font-size:16px}
+#dfc-timeline .tl-hint{font-size:13px}
+#dfc-timeline .tl-jump,#dfc-timeline select{font-size:14px}
+#dfc-timeline select,#dfc-timeline .tl-pan{min-height:36px;height:36px}
+#dfc-timeline .tl-pan{width:36px}
+#dfc-timeline .tl-category-tools{margin:6px 0 1px;padding-top:6px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#dfc-timeline .tl-category-label{white-space:nowrap;font-size:13px;flex:none}
+#dfc-timeline button.tl-filter{flex:none;font-size:14px;white-space:nowrap;min-height:34px;padding:5px 10px}
+#dfc-timeline .tl-filter small{font-size:12px}
+#dfc-timeline .tl-track{gap:10px;padding-top:15px}
+#dfc-timeline .tl-track:before{left:calc(var(--tl-card)/2);right:calc(var(--tl-card)/2);top:5px}
+#dfc-timeline .tl-event:before{top:-15px}
+#dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{flex:0 0 var(--tl-card);width:var(--tl-card);padding:9px 12px;gap:3px;min-height:0}
+#dfc-timeline .tl-event-name{font-size:16px;line-height:1.25}
+#dfc-timeline .tl-event-date,#dfc-timeline .tl-event[aria-current=true] .tl-event-date{font-size:13px}
+#dfc-timeline .tl-event-category{font-size:12px}
+#dfc-timeline .tl-event-media{display:none}
+#dfc-timeline .tl-ruler{padding:3px 3px 7px}
+#dfc-timeline .tl-ruler::-webkit-scrollbar{height:7px}
+#dfc-timeline .tl-nav-foot{margin-top:2px}
+#dfc-timeline .tl-end{font-size:13px}
+#dfc-timeline .tl-scrub input{height:18px}
+#dfc-timeline .tl-step{min-height:40px;font-size:16px;padding:7px 14px}
+#dfc-timeline .tl-count{font-size:14px;margin-bottom:3px}
+#dfc-timeline .tl-scroll-note{font-size:13px;color:var(--muted);margin:0 0 4px;text-align:right}
+#dfc-timeline[data-ready=true][data-fit=true] .tl-shell{height:var(--tl-available);grid-template-rows:minmax(0,1fr) auto auto}
+#dfc-timeline[data-ready=true][data-fit=true] .tl-head{overflow:auto;align-content:safe center}
+#dfc-timeline[data-ready=true][data-fit=true] .tl-stage{overflow:auto;scrollbar-width:thin;overscroll-behavior-y:contain}
+@media(min-width:760px){
+ #dfc-timeline[data-ready=true][data-fit=true] .tl-stage{overflow:hidden}
+ #dfc-timeline[data-ready=true][data-fit=true] .tl-slide.is-v2{height:100%;grid-template-rows:auto minmax(0,1fr);align-items:stretch;min-height:0}
+ #dfc-timeline[data-ready=true][data-fit=true] .sl-text{overflow:auto;scrollbar-width:thin;overscroll-behavior-y:contain;padding-right:12px;min-height:0}
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo{overflow:auto;scrollbar-width:thin}
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo > a{display:flex;flex:1 0 80px;min-height:0;justify-content:center;align-items:center;overflow:visible;border:0;background:transparent}
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo > a > img{width:100%!important;height:100%!important;max-height:none;max-width:100%;object-fit:contain;margin:0}
+}
+@media(max-width:759px){
+ #dfc-timeline{--tl-card:200px}
+ #dfc-timeline .tl-shell{gap:0}
+ #dfc-timeline .tl-head{grid-template-columns:minmax(0,1fr);padding:14px 8px;gap:12px;text-align:center}
+ #dfc-timeline .tl-opening-logo img{max-width:200px;max-height:130px}
+ #dfc-timeline .tl-opening-logo{padding:0}
+ #dfc-timeline h2.tl-title{font-size:32px}
+ #dfc-timeline .tl-intro{font-size:17px}
+ #dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr);grid-template-areas:"when" "text" "photo"}
+ #dfc-timeline .is-v2 > .sl-photo > a > img{max-height:300px}
+ #dfc-timeline .tl-nav{padding:7px 10px}
+ #dfc-timeline .tl-nav-top{justify-content:space-between;gap:4px}
+ #dfc-timeline .tl-nav-label{font-size:15px}
+ #dfc-timeline .tl-hint,#dfc-timeline .tl-category-label{display:none}
+ #dfc-timeline .tl-nav-tools{width:auto;flex-wrap:nowrap;gap:5px}
+ #dfc-timeline .tl-jump{font-size:0;gap:0}
+ #dfc-timeline .tl-jump select{font-size:14px}
+ #dfc-timeline .tl-category-tools{margin:3px 0 1px;padding-top:4px}
+ #dfc-timeline .tl-controls{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:none;gap:5px;padding:7px 8px}
+ #dfc-timeline .tl-progress,#dfc-timeline .tl-prev,#dfc-timeline .tl-next{grid-area:auto}
+ #dfc-timeline .tl-step{font-size:14px;padding:7px 8px;white-space:nowrap}
+ #dfc-timeline .tl-count{font-size:12px}
+ #dfc-timeline .tl-event-name{font-size:15px}
+ #dfc-timeline .tl-nav-foot{margin-top:0}
+}
+#dfc-timeline:not([data-ready=true]) .tl-shell{display:block;height:auto}
+#dfc-timeline:not([data-ready=true]) .tl-stage{overflow:visible}
+
+
+/* Give the historical record priority over navigation chrome. */
+#dfc-timeline .tl-overflow-hint{display:none;font-size:12px;line-height:1.25;color:var(--brick);font-weight:600;margin-top:3px}
+#dfc-timeline[data-overflow=true] .tl-overflow-hint{display:block}
+#dfc-timeline .tl-controls{padding-block:6px}
+#dfc-timeline .tl-nav .tl-nav-top{min-width:0}
+@media(min-width:1100px){
+ #dfc-timeline .tl-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"filters tools" "rail rail" "foot foot";column-gap:12px;row-gap:2px}
+ #dfc-timeline .tl-nav-top{grid-area:tools;justify-content:end}
+ #dfc-timeline .tl-nav-top > div:first-child{display:none}
+ #dfc-timeline .tl-category-tools{grid-area:filters;border:0;margin:0;padding:0;align-self:center}
+ #dfc-timeline .tl-ruler{grid-area:rail}
+ #dfc-timeline .tl-nav-foot{grid-area:foot}
+ #dfc-timeline[data-ready=true][data-fit=true] .tl-slide.is-v2.has-photo{grid-template-areas:"when photo" "text photo"}
+ #dfc-timeline .is-v2 .sl-when{grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:2px;padding:8px 12px}
+ #dfc-timeline .is-v2 .sl-year{grid-row:1/3;font-size:clamp(42px,3.6vw,55px)}
+ #dfc-timeline .is-v2 .sl-era{grid-row:1;grid-column:2}
+ #dfc-timeline .is-v2 .sl-date{grid-row:2;grid-column:2}
+ #dfc-timeline .is-v2 .sl-category{grid-column:3;grid-row:1/3;align-self:center;margin:0;white-space:normal}
+ #dfc-timeline .is-v2 > .sl-photo figcaption{max-width:100%}
+}
+@media(max-width:759px){
+ #dfc-timeline .is-v2 > .sl-photo{height:auto;align-self:start;display:block}
+ #dfc-timeline .is-v2 > .sl-photo > a > img{width:auto!important;height:auto!important;max-height:260px;max-width:100%;margin:0 auto}
+ #dfc-timeline .is-v2 > .sl-photo figcaption{margin-top:6px}
+}
+
+
+/* Final refinement: modest side gutters and slightly smaller typography.
+   Preserve the Start checkpoint, viewport fitting, and all navigation. */
+#dfc-timeline{font-size:17px}
+@media(min-width:760px){
+ #dfc-timeline{--tl-outer-width:min(1600px,calc(100vw - clamp(64px,7vw,112px)));width:var(--tl-outer-width);margin-inline:calc((100% - var(--tl-outer-width))/2)}
+}
+#dfc-timeline h2.tl-title{font-size:clamp(32px,3.7vw,54px)}
+#dfc-timeline .tl-intro{font-size:clamp(16px,1.4vw,19px)}
+#dfc-timeline h3.sl-title{font-size:clamp(25px,2.6vw,37px)}
+#dfc-timeline .sl-text p,#dfc-timeline .is-v2 .sl-text p{font-size:clamp(16px,1.2vw,18px)}
+#dfc-timeline .is-v2 .sl-year{font-size:clamp(38px,3.7vw,54px)}
+#dfc-timeline .is-v2 .sl-date{font-size:15px}
+#dfc-timeline .sl-media-name{font-size:15px}
+#dfc-timeline .sl-media-label{font-size:13px}
+#dfc-timeline .tl-event-name{font-size:15px}
+#dfc-timeline button.tl-filter{font-size:13px}
+#dfc-timeline .tl-step{font-size:15px}
+#dfc-timeline button.tl-start{font-size:16px}
+@media(max-width:759px){
+ #dfc-timeline h2.tl-title{font-size:30px}
+ #dfc-timeline .tl-intro{font-size:16px}
+ #dfc-timeline .tl-event-name{font-size:14px}
+ #dfc-timeline .tl-step{font-size:14px}
+}
+
+
+/* Web-friendly polish: balanced page gutters, comfortable reading and stable controls. */
+#dfc-timeline{box-sizing:border-box;--tl-top-space:20px;--tl-bottom-space:20px;padding-block:var(--tl-top-space) var(--tl-bottom-space);overflow-x:clip}
+@media(min-width:760px){
+ #dfc-timeline{--tl-outer-width:min(1440px,calc(100vw - clamp(96px,10vw,192px)));width:var(--tl-outer-width);margin-inline:calc((100% - var(--tl-outer-width))/2);--tl-top-space:clamp(22px,2.2vw,36px);--tl-bottom-space:24px}
+}
+#dfc-timeline .tl-stage{padding:0 0 22px;}
+#dfc-timeline .tl-head{padding:clamp(18px,3vw,44px) clamp(12px,4vw,64px);gap:clamp(24px,4vw,64px)}
+#dfc-timeline .tl-intro{max-width:61ch;line-height:1.65}
+#dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{gap:18px clamp(28px,4vw,64px)}
+#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr) minmax(220px,29%)}
+#dfc-timeline .is-v2 .sl-when{padding:12px 18px;column-gap:18px;row-gap:3px}
+#dfc-timeline h3.sl-title{line-height:1.18;margin-bottom:14px}
+#dfc-timeline .sl-text p,#dfc-timeline .is-v2 .sl-text p{max-width:76ch;line-height:1.65;margin-bottom:14px}
+#dfc-timeline .sl-media{max-width:900px;margin-top:20px;padding-top:14px}
+#dfc-timeline .sl-media-label{margin-bottom:9px}
+#dfc-timeline .sl-media-grid{gap:12px}
+#dfc-timeline .sl-media-link{padding:12px 14px;gap:12px}
+#dfc-timeline .is-v2 > .sl-photo{max-width:400px;justify-self:center;gap:9px}
+#dfc-timeline .is-v2 > .sl-photo figcaption{font-size:13px;line-height:1.45}
+#dfc-timeline .is-v2 > .sl-photo figcaption small{font-size:12px;line-height:1.45}
+#dfc-timeline .is-v2 > .sl-photo > a{border:0;background:transparent}
+#dfc-timeline .tl-controls{padding:10px 20px;gap:20px;background:#fffdfa}
+#dfc-timeline .tl-nav{padding:12px 20px 10px;row-gap:5px}
+#dfc-timeline .tl-step{min-height:44px;padding:8px 16px}
+#dfc-timeline .tl-category-tools{gap:8px;padding-bottom:3px}
+#dfc-timeline button.tl-filter{min-height:38px;padding:6px 11px}
+#dfc-timeline .tl-nav-tools{gap:8px}
+#dfc-timeline .tl-pan,#dfc-timeline select{height:40px;min-height:40px}
+#dfc-timeline .tl-pan{width:40px}
+#dfc-timeline .tl-track{gap:14px;padding-top:18px}
+#dfc-timeline .tl-event:before{top:-18px}
+#dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{padding:11px 14px;gap:4px}
+#dfc-timeline .tl-ruler{padding:5px 3px 8px}
+#dfc-timeline .tl-nav-foot{margin-top:3px}
+#dfc-timeline .tl-scrub input{height:20px}
+#dfc-timeline[data-ready=true][data-fit=true] .sl-text{padding-right:8px;scrollbar-gutter:stable}
+@media(min-width:760px){
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo{width:100%;max-width:400px;min-height:0;overflow:auto;scrollbar-gutter:stable}
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo > a{flex:1 0 85px;min-height:85px;position:relative;display:block;overflow:visible}
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo > a > img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;max-height:100%;max-width:100%}
+ #dfc-timeline[data-ready=true][data-fit=true] .is-v2 > .sl-photo figcaption{flex:0 0 auto}
+}
+/* Compact spacing on short desktop/laptop screens, not smaller body text. */
+@media(min-width:760px) and (max-height:800px){
+ #dfc-timeline{--tl-top-space:18px;--tl-bottom-space:16px}
+ #dfc-timeline .tl-stage{padding-bottom:14px}
+ #dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{row-gap:12px}
+ #dfc-timeline .is-v2 .sl-when{padding-block:8px}
+ #dfc-timeline .tl-controls{padding-block:6px}
+ #dfc-timeline .tl-nav{padding-block:8px 7px;row-gap:2px}
+ #dfc-timeline .tl-track{gap:12px;padding-top:16px}
+ #dfc-timeline .tl-event:before{top:-16px}
+ #dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{padding:8px 12px;gap:3px}
+}
+@media(max-width:1099px){
+ #dfc-timeline .tl-nav .tl-nav-top>div:first-child{display:none}
+ #dfc-timeline .tl-nav-top{justify-content:flex-end}
+}
+@media(max-width:759px){
+ #dfc-timeline{--tl-top-space:16px;--tl-bottom-space:16px;padding-inline:4px}
+ #dfc-timeline .tl-head{padding:14px 10px;gap:12px}
+ #dfc-timeline .tl-stage{padding:0 0 14px}
+ #dfc-timeline .tl-slide.is-v2,#dfc-timeline .tl-slide.is-v2.has-photo{grid-template-columns:minmax(0,1fr);gap:16px}
+ #dfc-timeline .is-v2 .sl-when{padding:12px 14px;column-gap:12px}
+ #dfc-timeline .sl-text p,#dfc-timeline .is-v2 .sl-text p{line-height:1.6}
+ #dfc-timeline .sl-media{margin-top:16px}
+ #dfc-timeline .is-v2 > .sl-photo{max-width:100%;width:100%;margin:0 auto}
+ #dfc-timeline .tl-controls{padding:7px 9px;gap:6px}
+ #dfc-timeline .tl-step{min-height:44px;padding:7px 9px}
+ #dfc-timeline .tl-nav{padding:8px 10px}
+ #dfc-timeline .tl-category-tools{gap:7px;margin:4px 0;padding:4px 0}
+ #dfc-timeline button.tl-filter{min-height:40px}
+ #dfc-timeline .tl-pan,#dfc-timeline select{min-height:44px;height:44px}
+ #dfc-timeline .tl-pan{width:44px}
+ #dfc-timeline .tl-track{gap:12px}
+ #dfc-timeline button.tl-event,#dfc-timeline button.tl-event[data-category]{padding:10px 12px}
+ #dfc-timeline[data-ready=true][data-fit=true] .sl-text{padding-right:0;scrollbar-gutter:auto}
+}
+
+
+/* Center layout for events without a photo/media column — reduces empty desktop whitespace. */
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text{
+  max-width:min(920px,100%);
+  margin-inline:auto;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) h3.sl-title{
+  text-align:center;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text p{
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+  max-width:72ch;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media{
+  max-width:min(760px,100%);
+  margin:20px auto 0;
+  text-align:left;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-label{
+  display:block;
+  text-align:center;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-grid{
+  justify-content:center;
+}
+@media(max-width:700px){
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text,
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media{max-width:100%;}
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) h3.sl-title,
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text p,
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-label{text-align:left;}
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-grid{justify-content:stretch;}
+}
+
+/* v3 fix: events without a side image get a centered story-card treatment */
+#dfc-timeline .tl-slide.is-v2:not(.has-photo){
+  align-content:center;
+  justify-items:center;
+  padding-block:clamp(8px,1.5vh,18px);
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text{
+  width:min(860px,100%);
+  margin-inline:auto;
+  padding:clamp(24px,3vw,34px) clamp(22px,2.8vw,34px);
+  background:linear-gradient(180deg,#fffdf8 0%, #fffaf2 100%);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 14px 34px rgba(39,35,33,.05);
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) h3.sl-title{
+  text-align:center;
+  margin-bottom:14px;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text p{
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+  max-width:70ch;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media{
+  margin:20px auto 0;
+  padding-top:16px;
+  max-width:min(720px,100%);
+  border-top:1px solid var(--line);
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-label{
+  display:block;
+  text-align:center;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-grid{
+  justify-content:center;
+}
+#dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-link{
+  background:#fff;
+}
+@media(max-width:900px){
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text{width:min(100%,760px)}
+}
+@media(max-width:700px){
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo){align-content:start;justify-items:stretch;padding-block:0}
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text{
+    width:100%;
+    padding:20px 18px;
+    border-radius:12px;
+    box-shadow:none;
+  }
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) h3.sl-title,
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-text p,
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-label{text-align:left}
+  #dfc-timeline .tl-slide.is-v2:not(.has-photo) .sl-media-grid{justify-content:stretch}
+}
+</style>
+<div class="tl-shell">
+ <header class="tl-head" id="dfc-intro" aria-labelledby="dfc-intro-title">
+  <div class="tl-opening-logo"><img src="https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/11d758e8-49eb-42ba-97f0-4307665b8dfb/CROPPED+Logo_Color.png?format=1500w" alt="The Du Bois Freedom Center" decoding="async" fetchpriority="high"></div>
+  <div class="tl-opening-copy">
+    <div class="tl-opening-range">1829–1994 <span>·</span> 36 historical events</div>
+    <h2 class="tl-title" id="dfc-intro-title" tabindex="-1">Historical Chronology</h2>
+    <p class="tl-intro">A visual record of key moments in the history of W. E. B. Du Bois, the Clinton A.M.E. Zion Church, and the Black community of Great Barrington.</p>
+  </div>
+</header>
+
+ <div class="tl-controls" hidden><button type="button" class="tl-step tl-prev" aria-label="Previous event">← <span>Previous</span></button><div class="tl-progress"><span class="tl-count" aria-live="polite"></span><div class="tl-meter" aria-hidden="true"><span></span></div><span class="tl-overflow-hint">Scroll within the event for the full record ↓</span></div><button type="button" class="tl-step tl-next" aria-label="Next event"><span>Next</span> →</button></div>
+ <input type="checkbox" class="tl-fallback-toggle" id="dfc-fallback-toggle">
+ <label class="tl-fallback-label" for="dfc-fallback-toggle">Interactive preview unavailable — show all 36 events without JavaScript</label>
+ <div class="tl-stage" aria-label="Historical event details">
+<article class="tl-slide" id="dfc-event-1" data-year="1829" data-date="December 28, 1829" aria-labelledby="dfc-title-1" data-category="church"><div class="sl-when"><span class="sl-era">1820s · Historical record</span><span class="sl-year">1829</span><span class="sl-date">December 28, 1829</span><span class="sl-bar" aria-hidden="true"></span><figure class="sl-photo"><a href="https://commons.wikimedia.org/wiki/File:Mumbett70.jpg" target="_blank" rel="noopener noreferrer" aria-label="View image source"><img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Mumbett70.jpg" alt="Portrait of Elizabeth Freeman in her later years; not a depiction of her death." loading="lazy" decoding="async"><span class="sl-photo-fallback" hidden>View image at the original archive ↗</span></a><figcaption>Portrait of Elizabeth Freeman in her later years; not a depiction of her death.<small>Susan Ridley Sedgwick · Massachusetts Historical Society, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Mumbett70.jpg" target="_blank" rel="noopener noreferrer">Image source ↗</a></small></figcaption></figure></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-1">Elizabeth Freeman Passes</h3><p>Elizabeth “Mumbet” Freeman, whose 1781 freedom suit helped end slavery in Massachusetts, died in Stockbridge at age 85. Enslaved in the household of Colonel John Ashley, she secured her freedom through a landmark constitutional case and later served as a midwife, nurse, and respected community figure. Du Bois identified Freeman as his great-grandmother, grounding his intellectual lineage in her enduring struggle for justice.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.amrevmuseum.org/virtualexhibits/when-women-lost-the-vote-a-revolutionary-story/pages/elizabeth-freeman" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Exhibition</span><span class="sl-media-name">Elizabeth Freeman’s story</span><span class="sl-media-source">Museum of the American Revolution</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-2" data-year="1849" data-date="October 9, 1849" aria-labelledby="dfc-title-2" data-category="dubois"><div class="sl-when"><span class="sl-era">1840s · Historical record</span><span class="sl-year">1849</span><span class="sl-date">October 9, 1849</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-2">Louisa M. Burghardt’s Grave</h3><p>Louisa M. Burghardt’s grave became the oldest known resting place of a Du Bois ancestor, marking the deep and enduring roots of Black life in Great Barrington. Her legacy reflects the early presence and perseverance of African American families who built the foundation of the community that shaped W. E. B. Du Bois.</p></div></article>
+<article class="tl-slide" id="dfc-event-3" data-year="1881" data-date="November 1, 1881" aria-labelledby="dfc-title-3" data-category="dubois"><div class="sl-when"><span class="sl-era">1880s · Historical record</span><span class="sl-year">1881</span><span class="sl-date">November 1, 1881</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-3">Elm Street Lot Purchased</h3><p>A $1,500 purchase from Mark and Phoebe Humphrey established a permanent home for faith and community in Great Barrington. The Elm Street site became a center for worship, education, and civic life—laying the foundation for today’s Du Bois Freedom Center.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">The Clinton Church history</span><span class="sl-media-source">Du Bois Freedom Center</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-4" data-year="1882" data-date="December 10, 1882" aria-labelledby="dfc-title-4" data-category="church"><div class="sl-when"><span class="sl-era">1880s · Historical record</span><span class="sl-year">1882</span><span class="sl-date">December 10, 1882</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-4">Rev. J. H. Anderson Arrives</h3><p>Rev. Anderson’s arrival marked a new phase of pastoral leadership and strengthened spiritual life within the Great Barrington community served by Clinton A.M.E. Zion.</p></div></article>
+<article class="tl-slide" id="dfc-event-5" data-year="1883" data-date="December 19, 1883" aria-labelledby="dfc-title-5" data-category="church"><div class="sl-when"><span class="sl-era">1880s · Historical record</span><span class="sl-year">1883</span><span class="sl-date">December 19, 1883</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-5">Du Bois Elected Temporary Secretary at Age 15</h3><p>At just fifteen, Du Bois was elected Temporary Secretary of the Sewing Society when officers were needed to bridge a leadership transition. Biographer David Levering Lewis notes that this early role marked the beginning of Du Bois’s lifelong engagement in organized community life—particularly alongside women who shaped many of the civic spaces that nurtured his development.</p></div></article>
+<article class="tl-slide" id="dfc-event-6" data-year="1886" data-date="October 6, 1886" aria-labelledby="dfc-title-6" data-category="community"><div class="sl-when"><span class="sl-era">1880s · Historical record</span><span class="sl-year">1886</span><span class="sl-date">October 6, 1886</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-6">Clinton A.M.E. Zion Church Cornerstone</h3><p>The cornerstone of the Clinton A.M.E. Zion Church was laid, symbolizing faith, unity, and resilience in the face of racial exclusion. The church became a spiritual and social center for Great Barrington’s Black community—a lasting testament to collective strength and hope.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">Explore the church’s history</span><span class="sl-media-source">Du Bois Freedom Center</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-7" data-year="1887" data-date="January 1887" aria-labelledby="dfc-title-7" data-category="church"><div class="sl-when"><span class="sl-era">1880s · Historical record</span><span class="sl-year">1887</span><span class="sl-date">January 1887</span><span class="sl-bar" aria-hidden="true"></span><figure class="sl-photo"><a href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer" aria-label="View image source"><img src="https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/2e559f0d-e595-4cf4-bdd0-b6805d7d3756/CCR%2BClinton%2BAME%2BZion%2BChurch%2Binterior%2B2015.jpg" alt="Interior of the Clinton A.M.E. Zion Church in 2015; a later view of the historic building." loading="lazy" decoding="async"><span class="sl-photo-fallback" hidden>View image at the original archive ↗</span></a><figcaption>Interior of the Clinton A.M.E. Zion Church in 2015; a later view of the historic building.<small>The Du Bois Freedom Center · contextual photograph. <a href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer">Image source ↗</a></small></figcaption></figure></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-7">Church Nears Completion</h3><p>January 1887 marks the period when the Clinton A.M.E. Zion Church was nearing completion, as reported in the Berkshire Courier. The construction established a permanent church building serving the Black community of Great Barrington, Massachusetts.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">History of Clinton A.M.E. Zion Church</span><span class="sl-media-source">Du Bois Freedom Center</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-8" data-year="1896" data-date="October 1896" aria-labelledby="dfc-title-8" data-category="dubois"><div class="sl-when"><span class="sl-era">1890s · Historical record</span><span class="sl-year">1896</span><span class="sl-date">October 1896</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-8">Railroad Street Fire</h3><p>A devastating fire destroyed Manuel Mason’s Catering Restaurant, a beloved Black-owned business in Great Barrington. Mason’s perseverance and dignity in the aftermath stood as a reflection of the endurance and determination that defined the early Black Berkshires community.</p></div></article>
+<article class="tl-slide" id="dfc-event-9" data-year="1896" data-date="November 11, 1896" aria-labelledby="dfc-title-9" data-category="dubois"><div class="sl-when"><span class="sl-era">1890s · Historical record</span><span class="sl-year">1896</span><span class="sl-date">November 11, 1896</span><span class="sl-bar" aria-hidden="true"></span><figure class="sl-photo"><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Shirley_Graham.jpg" target="_blank" rel="noopener noreferrer" aria-label="View image source"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Portrait_of_Shirley_Graham.jpg" alt="Shirley Graham in 1946, decades after her birth." loading="lazy" decoding="async"><span class="sl-photo-fallback" hidden>View image at the original archive ↗</span></a><figcaption>Shirley Graham in 1946, decades after her birth.<small>Carl Van Vechten · Library of Congress, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Shirley_Graham.jpg" target="_blank" rel="noopener noreferrer">Image source ↗</a></small></figcaption></figure></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-9">Shirley Graham Du Bois Born</h3><p>On November 11, 1896, Shirley Graham Du Bois was born in Indianapolis, Indiana. A gifted artist and intellectual, she studied music at Oberlin College and the Sorbonne in Paris, becoming an accomplished composer and playwright. Her opera <a href="https://www.youtube.com/watch?v=yeP_53aGwBA&amp;ab_channel=Caramoor" target="_blank" rel="noopener noreferrer">Tom-Tom (1932)</a> was among the first by an African American woman to be staged nationally and to feature an all-Black cast, drawing tens of thousands to its Cleveland premiere.</p><p>Over the following decades, she established herself as a novelist, biographer, and cultural worker, publishing widely read books on figures such as Phillis Wheatley, Frederick Douglass, and Paul Robeson that brought Black history to a broader public. In 1951, she married W. E. B. Du Bois, with whom she shared a deep commitment to Pan-Africanism, socialism, and global anti-colonial struggles. Together they lived in Ghana during its early independence years, working alongside Kwame Nkrumah. After W. E. B. Du Bois’s death in 1963, Shirley remained active internationally, spending her later years between Africa, China, and the United States.</p><p>Her legacy extended into academia as well: she became part of the emerging <a href="https://www.umass.edu/diversity/black-presence-project/shirley-graham-du-bois" target="_blank" rel="noopener noreferrer">Afro-American Studies Department at the University of Massachusetts Amherst</a>, where W. E. B. Du Bois’s papers and intellectual influence became foundational to the program. She continued her global advocacy until her death in Beijing in 1977.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.youtube.com/watch?v=yeP_53aGwBA" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Video</span><span class="sl-media-name">Tom-Tom (1932) — performance</span><span class="sl-media-source">Caramoor · YouTube</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://www.loc.gov/item/2004662958/" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">Portrait of Shirley Graham, 1946</span><span class="sl-media-source">Library of Congress</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-10" data-year="1900" data-date="December 21, 1900" aria-labelledby="dfc-title-10" data-category="community"><div class="sl-when"><span class="sl-era">1900s · Historical record</span><span class="sl-year">1900</span><span class="sl-date">December 21, 1900</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-10">Elm Court Parcel Sold to Retire Mortgage</h3><p>Trustees approved the sale of a portion of Elm Court property for $480, enabling the retirement of the church’s mortgage with Great Barrington Savings Bank and securing financial stability for the congregation.</p></div></article>
+<article class="tl-slide" id="dfc-event-11" data-year="1906" data-date="September 22–24, 1906" aria-labelledby="dfc-title-11" data-category="church"><div class="sl-when"><span class="sl-era">1900s · Historical record</span><span class="sl-year">1906</span><span class="sl-date">September 22–24, 1906</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-11">Atlanta Race Riot</h3><p>Over three days in Atlanta, white mobs—spurred by false newspaper reports—attacked Black neighborhoods, killing dozens and devastating businesses. W. E. B. Du Bois narrowly escaped the violence and later captured the trauma in his powerful work “A Litany at Atlanta.” The riot reinforced his belief in organized resistance and exposed the fragility of America’s promises of equality.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://dlg.usg.edu/record/geh_athpc_1044" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">1906 Atlanta Race Massacre — archival collection item</span><span class="sl-media-source">Digital Library of Georgia</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-12" data-year="1909" data-date="December 2, 1909" aria-labelledby="dfc-title-12" data-category="dubois"><div class="sl-when"><span class="sl-era">1900s · Historical record</span><span class="sl-year">1909</span><span class="sl-date">December 2, 1909</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-12">Du Bois Publishes John Brown</h3><p>On the 50th anniversary of John Brown’s execution, W. E. B. Du Bois released his landmark biography John Brown. Du Bois portrayed Brown as a moral revolutionary who confronted slavery as an intolerable evil requiring decisive action—foreshadowing themes that would shape his later scholarship.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.loc.gov/item/09024274/" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Digitized book</span><span class="sl-media-name">John Brown, 1909 edition</span><span class="sl-media-source">Library of Congress</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-13" data-year="1909" data-date="December 27–31, 1909" aria-labelledby="dfc-title-13" data-category="church"><div class="sl-when"><span class="sl-era">1900s · Historical record</span><span class="sl-year">1909</span><span class="sl-date">December 27–31, 1909</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-13">First Black Scholar to Address the AHA</h3><p>Du Bois made history as the first Black scholar to present at the American Historical Association’s annual meeting. His paper, Reconstruction and Its Benefits, challenged dominant racist interpretations of Reconstruction and anticipated the major arguments later developed in Black Reconstruction in America (1935).</p></div></article>
+<article class="tl-slide" id="dfc-event-14" data-year="1910" data-date="January 1910" aria-labelledby="dfc-title-14" data-category="church"><div class="sl-when"><span class="sl-era">1910s · Historical record</span><span class="sl-year">1910</span><span class="sl-date">January 1910</span><span class="sl-bar" aria-hidden="true"></span><figure class="sl-photo"><a href="https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg" target="_blank" rel="noopener noreferrer" aria-label="View image source"><img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Motto_web_dubois_original.jpg" alt="W. E. B. Du Bois, photographed circa 1911, around the early years of The Crisis." loading="lazy" decoding="async"><span class="sl-photo-fallback" hidden>View image at the original archive ↗</span></a><figcaption>W. E. B. Du Bois, photographed circa 1911, around the early years of The Crisis.<small>Addison N. Scurlock · National Portrait Gallery, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg" target="_blank" rel="noopener noreferrer">Image source ↗</a></small></figcaption></figure></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-14">Du Bois Becomes Editor of The Crisis</h3><p>W. E. B. Du Bois began his role as editor of The Crisis, the official magazine of the National Association for the Advancement of Colored People (NAACP). Under his editorship, the publication addressed civil rights, politics, and culture in the United States.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://onlinebooks.library.upenn.edu/webbin/serial?id=crisisnaacp" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Magazine archive</span><span class="sl-media-name">The Crisis — digitized issues</span><span class="sl-media-source">University of Pennsylvania Libraries</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-15" data-year="1910" data-date="November 1910" aria-labelledby="dfc-title-15" data-category="church"><div class="sl-when"><span class="sl-era">1910s · Historical record</span><span class="sl-year">1910</span><span class="sl-date">November 1910</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-15">Du Bois Launches The Crisis</h3><p>In November 1910, W. E. B. Du Bois launched <a href="https://naacp.org/find-resources/history-explained/history-crisis" target="_blank" rel="noopener noreferrer">The Crisis, the official magazine of the NAACP</a>, serving as its editor until 1934. Under his leadership, the magazine became one of the most influential Black publications of the 20th century, combining political commentary, investigative journalism, literature, and art. <a href="https://onlinebooks.library.upenn.edu/webbin/serial?id=crisisnaacp" target="_blank" rel="noopener noreferrer">The Crisis</a> gave voice to issues of racial injustice, promoted civil rights campaigns, and published works by writers such as Langston Hughes, Countee Cullen, and Zora Neale Hurston, making it a central platform of the Harlem Renaissance and the broader struggle for Black equality.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.loc.gov/exhibits/naacp/founding-and-early-years.html" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Magazine archive</span><span class="sl-media-name">First issue of The Crisis</span><span class="sl-media-source">Library of Congress</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://nmaahc.si.edu/explore/stories/the-crisis" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Digital exhibit</span><span class="sl-media-name">The covers of The Crisis</span><span class="sl-media-source">Smithsonian NMAAHC</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-16" data-year="1914" data-date="December 23, 1914" aria-labelledby="dfc-title-16" data-category="community"><div class="sl-when"><span class="sl-era">1910s · Historical record</span><span class="sl-year">1914</span><span class="sl-date">December 23, 1914</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-16">Church Property Conveyed for New Sanctuary</h3><p>Congregants transferred church property to Warren H. Davis in exchange for constructing a new sanctuary and parsonage near Dewey School, signaling community growth and renewed investment in shared worship space.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">Explore the church’s history</span><span class="sl-media-source">Du Bois Freedom Center</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-17" data-year="1934" data-date="January 1934" aria-labelledby="dfc-title-17" data-category="church"><div class="sl-when"><span class="sl-era">1930s · Historical record</span><span class="sl-year">1934</span><span class="sl-date">January 1934</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-17">Du Bois Resigns from the NAACP</h3><p>January 1934 marks the resignation of W. E. B. Du Bois from the NAACP after more than two decades of leadership and involvement, reflecting a transition in his professional and organizational affiliations.</p></div></article>
+<article class="tl-slide" id="dfc-event-18" data-year="1939" data-date="December 11, 1939" aria-labelledby="dfc-title-18" data-category="community"><div class="sl-when"><span class="sl-era">1930s · Historical record</span><span class="sl-year">1939</span><span class="sl-date">December 11, 1939</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-18">Final Parsonage Cost Recorded</h3><p>Financial records confirmed the completed cost of the parsonage at $2,794.41, reflecting decades of sustained effort to support pastoral housing and community infrastructure.</p></div></article>
+<article class="tl-slide" id="dfc-event-19" data-year="1945" data-date="December 23, 1945" aria-labelledby="dfc-title-19" data-category="community"><div class="sl-when"><span class="sl-era">1940s · Historical record</span><span class="sl-year">1945</span><span class="sl-date">December 23, 1945</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-19">Special Meeting Addresses Racial Attitudes</h3><p>Amid shifting postwar social dynamics, a special meeting confronted white attitudes toward Black residents—an early example of community-level dialogue on race and equity in Great Barrington.</p></div></article>
+<article class="tl-slide" id="dfc-event-20" data-year="1947" data-date="January 19, 1947" aria-labelledby="dfc-title-20" data-category="dubois"><div class="sl-when"><span class="sl-era">1940s · Historical record</span><span class="sl-year">1947</span><span class="sl-date">January 19, 1947</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-20">Church Renovations Begin</h3><p>On January 19, 1947, renovation work began to convert the cellar of the Clinton A.M.E. Zion Church into a functional basement, expanding the building’s usable space for congregational and community purposes.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">The Clinton Church history</span><span class="sl-media-source">Du Bois Freedom Center</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-21" data-year="1947" data-date="October 23, 1947" aria-labelledby="dfc-title-21" data-category="dubois"><div class="sl-when"><span class="sl-era">1940s · Historical record</span><span class="sl-year">1947</span><span class="sl-date">October 23, 1947</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-21">“An Appeal to the World”</h3><p>On behalf of the NAACP, W. E. B. Du Bois submitted “An Appeal to the World” to the United Nations, denouncing racial injustice in the United States as a violation of human rights. This landmark action positioned the struggle for racial equality within the global movement for justice and peace.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.loc.gov/exhibits/naacp/world-war-ii-and-the-post-war-years.html#obj11" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Document</span><span class="sl-media-name">An Appeal to the World, 1947</span><span class="sl-media-source">Library of Congress · NAACP Records</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-22" data-year="1948" data-date="October 28, 1948" aria-labelledby="dfc-title-22" data-category="church"><div class="sl-when"><span class="sl-era">1940s · Historical record</span><span class="sl-year">1948</span><span class="sl-date">October 28, 1948</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-22">Du Bois Resigns from the NAACP</h3><p>Du Bois resigned from the NAACP for the second and final time, choosing to devote his energy to Pan-Africanism and global liberation. His decision marked a turning point toward a broader vision of freedom that transcended national boundaries.</p></div></article>
+<article class="tl-slide" id="dfc-event-23" data-year="1948" data-date="November 6, 1948" aria-labelledby="dfc-title-23" data-category="community"><div class="sl-when"><span class="sl-era">1940s · Historical record</span><span class="sl-year">1948</span><span class="sl-date">November 6, 1948</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-23">Jolly Club #12</h3><p>Led by Mrs. Pinkie Brooks, Jolly Club #12 fostered fellowship, service, and joy in post-war Great Barrington—strengthening community bonds and celebrating Black woman leadership.</p></div></article>
+<article class="tl-slide" id="dfc-event-24" data-year="1949" data-date="October 13, 1949" aria-labelledby="dfc-title-24" data-category="community"><div class="sl-when"><span class="sl-era">1940s · Historical record</span><span class="sl-year">1949</span><span class="sl-date">October 13, 1949</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-24">Edna Dixon Hardy’s Wedding</h3><p>Edna Dixon Hardy became the first Black woman in Berkshire County to have her wedding featured in the Berkshire Courier. The publication of her photo and story represented a quiet yet powerful act of recognition and equality during a time of limited Black visibility in local media.</p></div></article>
+<article class="tl-slide" id="dfc-event-25" data-year="1954" data-date="November 4, 1954" aria-labelledby="dfc-title-25" data-category="community"><div class="sl-when"><span class="sl-era">1950s · Historical record</span><span class="sl-year">1954</span><span class="sl-date">November 4, 1954</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-25">Fire Damages Church Basement</h3><p>A fire damaged the church basement and kitchen ($500) in 1954, but the community rebuilt—turning loss into renewal. Faith and solidarity kept the doors open and the mission alive.</p></div></article>
+<article class="tl-slide" id="dfc-event-26" data-year="1954" data-date="December 31, 1954" aria-labelledby="dfc-title-26" data-category="dubois"><div class="sl-when"><span class="sl-era">1950s · Historical record</span><span class="sl-year">1954</span><span class="sl-date">December 31, 1954</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-26">Watch Night Fire Damages Parsonage</h3><p>A second fire during Watch Night services caused significant damage to the basement and parsonage, challenging the congregation yet again as it rebuilt its sacred spaces.</p></div></article>
+<article class="tl-slide" id="dfc-event-27" data-year="1955" data-date="December 4, 1955" aria-labelledby="dfc-title-27" data-category="dubois"><div class="sl-when"><span class="sl-era">1950s · Historical record</span><span class="sl-year">1955</span><span class="sl-date">December 4, 1955</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-27">Offering Supports Montgomery Bus Boycott</h3><p>In a powerful act of solidarity with the growing Civil Rights Movement, the congregation contributed $19.59 to support those resisting segregation during the Montgomery Bus Boycott.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.nps.gov/articles/montgomery-bus-boycott.htm" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Digital exhibit</span><span class="sl-media-name">Montgomery Bus Boycott</span><span class="sl-media-source">National Park Service</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://loc.gov/exhibits/civil-rights-act/civil-rights-era.html" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">Civil rights era exhibition</span><span class="sl-media-source">Library of Congress</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-28" data-year="1957" data-date="September 9, 1957" aria-labelledby="dfc-title-28" data-category="dubois"><div class="sl-when"><span class="sl-era">1950s · Historical record</span><span class="sl-year">1957</span><span class="sl-date">September 9, 1957</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-28">Civil Rights Act Signed</h3><p>President Dwight D. Eisenhower signed the Civil Rights Act of 1957—the first civil rights legislation since Reconstruction. Designed to protect African American voting rights, especially in the segregated South, it created the Civil Rights Division in the Department of Justice and the U.S. Commission on Civil Rights. Though limited in enforcement, it marked a turning point and paved the way for the sweeping civil rights laws of the 1960s.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.govinfo.gov/app/details/COMPS-340" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Document</span><span class="sl-media-name">Civil Rights Act of 1957</span><span class="sl-media-source">U.S. Government Publishing Office</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-29" data-year="1963" data-date="August 27, 1963" aria-labelledby="dfc-title-29" data-category="dubois"><div class="sl-when"><span class="sl-era">1960s · Historical record</span><span class="sl-year">1963</span><span class="sl-date">August 27, 1963</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-29">Anniversary of the Passing of W. E. B. Du Bois</h3><p>August 27 marks the anniversary of the death of Dr. W. E. B. Du Bois, one of the most influential intellectuals and freedom fighters of the 20th century. He died in Accra, Ghana, at the age of 95, where he had spent the final years of his life in exile, invited by President Kwame Nkrumah to work on the <a href="https://www.blackpast.org/african-american-history/w-e-b-dubois-and-making-encyclopedia-africana-1909-1963/" target="_blank" rel="noopener noreferrer">Encyclopedia Africana</a>.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.loc.gov/item/2004662838/" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">Portrait of W. E. B. Du Bois, 1946</span><span class="sl-media-source">Library of Congress</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://www.blackpast.org/african-american-history/w-e-b-dubois-and-making-encyclopedia-africana-1909-1963/" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Article</span><span class="sl-media-name">The making of Encyclopedia Africana</span><span class="sl-media-source">BlackPast</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-30" data-year="1963" data-date="August 28, 1963" aria-labelledby="dfc-title-30" data-category="rights"><div class="sl-when"><span class="sl-era">1960s · Historical record</span><span class="sl-year">1963</span><span class="sl-date">August 28, 1963</span><span class="sl-bar" aria-hidden="true"></span><figure class="sl-photo"><a href="https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg" target="_blank" rel="noopener noreferrer" aria-label="View image source"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/View_of_Crowd_at_1963_March_on_Washington.jpg" alt="Crowd gathered on the National Mall during the March on Washington, August 28, 1963." loading="lazy" decoding="async"><span class="sl-photo-fallback" hidden>View image at the original archive ↗</span></a><figcaption>Crowd gathered on the National Mall during the March on Washington, August 28, 1963.<small>U.S. Information Agency · National Archives, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg" target="_blank" rel="noopener noreferrer">Image source ↗</a></small></figcaption></figure></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-30">March on Washington for Jobs and Freedom</h3><p>His passing occurred on the eve of the historic Civil Rights March on Washington for Jobs and Freedom, at which Roy Wilkins, Executive Secretary of the NAACP, addressed the 250,000 people gathered at the Lincoln Memorial and proclaimed: “<a href="https://www.youtube.com/watch?v=W98BAu5w8AM&amp;ab_channel=MotownRecords" target="_blank" rel="noopener noreferrer">At the dawn of the 20th century, his was the voice that was calling to you to gather here today in this cause.</a>”</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.youtube.com/watch?v=W98BAu5w8AM&amp;t=510s" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Video</span><span class="sl-media-name">March on Washington — original recording link (8:30)</span><span class="sl-media-source">Motown Records · YouTube</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://www.loc.gov/item/2021640337/" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">March on Washington photographs</span><span class="sl-media-source">Library of Congress</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-31" data-year="1963" data-date="August 29–30, 1963" aria-labelledby="dfc-title-31" data-category="dubois"><div class="sl-when"><span class="sl-era">1960s · Historical record</span><span class="sl-year">1963</span><span class="sl-date">August 29–30, 1963</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-31">Du Bois Given a State Funeral in Ghana</h3><p>W. E. B. Du Bois was honored with <a href="https://credo.library.umass.edu/view/full/mums312-i0790" target="_blank" rel="noopener noreferrer">a state funeral in Ghana on August 29 and 30, 1963,</a> just days after his death. The <a href="https://credo.library.umass.edu/view/full/mums312-b277-i029" target="_blank" rel="noopener noreferrer">ceremonies</a> reflected the <a href="https://credo.library.umass.edu/view/full/mums312-b156-i262" target="_blank" rel="noopener noreferrer">high regard in which he was held</a> across Africa and the African diaspora. Ghanaian President Kwame Nkrumah, who had welcomed Du Bois as a citizen and collaborator, <a href="https://credo.library.umass.edu/view/pageturn/mums312-b160-i098/#page/3/mode/1up" target="_blank" rel="noopener noreferrer">delivered a powerful eulogy</a> calling him a “citizen of the world” and a “great African patriot” whose life was devoted to the liberation of oppressed people.</p><p>Dignitaries, scholars, and freedom fighters from across the globe attended the funeral, which was both a political and spiritual affirmation of Du Bois’s lifelong struggle for human rights, Black dignity, and Pan-African unity. His burial in Accra marked a final symbolic homecoming to the African continent. Today, the <a href="https://webduboiscentreaccra.ghana-net.com/" target="_blank" rel="noopener noreferrer">W. E. B. Du Bois Centre for Pan-African Culture</a>, located at his former home and burial site, continues to serve as a place of research, remembrance, and pilgrimage for those carrying forward his legacy.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://credo.library.umass.edu/view/full/mums312-i0790" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">State funeral in Ghana</span><span class="sl-media-source">UMass Amherst · Credo</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://credo.library.umass.edu/view/full/mums312-b277-i029" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Photo archive</span><span class="sl-media-name">Funeral ceremonies</span><span class="sl-media-source">UMass Amherst · Credo</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://credo.library.umass.edu/view/pageturn/mums312-b160-i098/#page/3/mode/1up" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Document</span><span class="sl-media-name">Kwame Nkrumah’s eulogy</span><span class="sl-media-source">UMass Amherst · Credo</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-32" data-year="1969" data-date="October 18, 1969" aria-labelledby="dfc-title-32" data-category="dubois"><div class="sl-when"><span class="sl-era">1960s · Historical record</span><span class="sl-year">1969</span><span class="sl-date">October 18, 1969</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-32">Du Bois Homesite Dedicated</h3><p>The W. E. B. Du Bois Homesite in Great Barrington was dedicated in a ceremony led by Julian Bond and Ossie Davis. Despite local resistance, the dedication honored Du Bois’s legacy and affirmed his enduring importance to American and global history.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.umass.edu/du-bois/homesite" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">Du Bois Boyhood Homesite</span><span class="sl-media-source">UMass Amherst</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a><a class="sl-media-link" href="https://www.nps.gov/places/massachusetts-web-du-bois-boyhood-homesite-great-barrington.htm" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Historic site</span><span class="sl-media-name">National historic landmark</span><span class="sl-media-source">National Park Service</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-33" data-year="1980" data-date="September 19, 1980" aria-labelledby="dfc-title-33" data-category="dubois"><div class="sl-when"><span class="sl-era">1980s · Historical record</span><span class="sl-year">1980</span><span class="sl-date">September 19, 1980</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-33">W. E. B. Du Bois Papers at UMass Opened</h3><p>Seventeen years after Du Bois’s death, the University of Massachusetts Amherst officially opened his papers to the public. Secured through efforts led by Chancellor Randolph Bromery in the 1970s, the collection brought Du Bois’s intellectual legacy to Western Massachusetts. Today, the archive remains a cornerstone for scholars of Black history and thought.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.library.umass.edu/about-w-e-b-du-bois/" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Digital archive</span><span class="sl-media-name">W. E. B. Du Bois Papers</span><span class="sl-media-source">UMass Amherst Libraries</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article>
+<article class="tl-slide" id="dfc-event-34" data-year="1980" data-date="September 28, 1980" aria-labelledby="dfc-title-34" data-category="dubois"><div class="sl-when"><span class="sl-era">1980s · Historical record</span><span class="sl-year">1980</span><span class="sl-date">September 28, 1980</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-34">Du Bois River Garden Dedicated</h3><p>In Great Barrington, the W. E. B. Du Bois River Garden Park was dedicated at the First Congregational Church, with Dr. David Graham Du Bois delivering the keynote. Du Bois often evoked rivers as symbols of justice and freedom—“born by a golden river,” he wrote of the Housatonic near his birthplace. The River Garden honors that vision, linking racial justice with environmental justice.</p></div></article>
+<article class="tl-slide" id="dfc-event-35" data-year="1982" data-date="December 12, 1982" aria-labelledby="dfc-title-35" data-category="rights"><div class="sl-when"><span class="sl-era">1980s · Historical record</span><span class="sl-year">1982</span><span class="sl-date">December 12, 1982</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-35">Edna Wilks Day Established</h3><p>Edna Wilks was honored for more than forty years of service to the church, her recognition becoming an annual December tradition until her passing in 1997.</p></div></article>
+<article class="tl-slide" id="dfc-event-36" data-year="1994" data-date="October 5, 1994" aria-labelledby="dfc-title-36" data-category="dubois"><div class="sl-when"><span class="sl-era">1990s · Historical record</span><span class="sl-year">1994</span><span class="sl-date">October 5, 1994</span><span class="sl-bar" aria-hidden="true"></span></div><div class="sl-text"><h3 class="sl-title" id="dfc-title-36">W. E. B. Du Bois Library Named</h3><p>The University of Massachusetts Amherst renamed its main library the W. E. B. Du Bois Library, commemorating his intellectual legacy and lifelong pursuit of truth. The renaming recognized Du Bois not only as a scholar but as one of the most profound thinkers in American history.</p><aside class="sl-media" aria-label="Related historical media"><span class="sl-media-label">Explore the archive</span><div class="sl-media-grid"><a class="sl-media-link" href="https://www.umass.edu/diversity/black-presence-project/web-du-bois" target="_blank" rel="noopener noreferrer"><span class="sl-media-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h8"/></svg></span><span class="sl-media-copy"><span class="sl-media-type">Digital exhibit</span><span class="sl-media-name">Naming of the Du Bois Library</span><span class="sl-media-source">UMass Amherst</span></span><span class="sl-media-arrow" aria-hidden="true">↗</span></a></div></aside></div></article></div>
+ <nav class="tl-nav" aria-label="Explore historical events" hidden>
+  <div class="tl-nav-top"><div><div class="tl-nav-label">Explore the timeline</div><div class="tl-hint">Swipe or drag sideways to explore, then select an event.</div></div><div class="tl-nav-tools"><label class="tl-jump">Jump to year <select aria-label="Jump to year"></select></label><button type="button" class="tl-pan tl-pan-left" aria-label="Scroll timeline left">‹</button><button type="button" class="tl-pan tl-pan-right" aria-label="Scroll timeline right">›</button></div></div>
+<div class="tl-category-tools" role="group" aria-label="Filter events by category"><span class="tl-category-label">Filter by category</span><button type="button" class="tl-filter" data-category="all" aria-pressed="true"><span class="tl-filter-dot" aria-hidden="true"></span>All events <small>36</small></button><button type="button" class="tl-filter" data-category="church" aria-pressed="false"><span class="tl-filter-dot" aria-hidden="true"></span>Church History <small>10</small></button><button type="button" class="tl-filter" data-category="dubois" aria-pressed="false"><span class="tl-filter-dot" aria-hidden="true"></span>Du Bois <small>16</small></button><button type="button" class="tl-filter" data-category="community" aria-pressed="false"><span class="tl-filter-dot" aria-hidden="true"></span>Community <small>8</small></button><button type="button" class="tl-filter" data-category="rights" aria-pressed="false"><span class="tl-filter-dot" aria-hidden="true"></span>Civil Rights <small>2</small></button></div>
+  <div class="tl-ruler" tabindex="0" aria-label="Scrollable historical events"><div class="tl-track"></div></div>
+  <div class="tl-nav-foot"><span class="tl-end">1829</span><label class="tl-scrub"><input type="range" min="0" max="1000" value="0" aria-label="Scroll timeline position"></label><span class="tl-end">1994</span></div>
+ </nav>
+</div>
+<div class="tl-coda"><strong>Reflect. Remember. Continue the Legacy.</strong><p>These moments remind us that Du Bois’s story—and that of Great Barrington’s Black community—is not just history. It is a living legacy of courage, faith, and imagination that continues to shape our shared pursuit of freedom and equality.</p></div>
+
+<script>
+(function(){
+ const root=document.getElementById('dfc-timeline'); if(!root||root.dataset.ready)return;
+ const q=s=>root.querySelector(s), slides=Array.from(root.querySelectorAll('.tl-slide'));
+ if(!slides.length)return;
+ const nav=q('.tl-nav'), controls=q('.tl-controls'), rail=q('.tl-ruler'), track=q('.tl-track'), jump=q('select'), prev=q('.tl-prev'), next=q('.tl-controls .tl-next'), count=q('.tl-count'), meter=q('.tl-meter span'), left=q('.tl-pan-left'), right=q('.tl-pan-right'), scrub=q('.tl-scrub input');
+ const intro=q('.tl-head'), stage=q('.tl-stage');
+ let active=-1, drag=null, suppressClick=false, visible=slides.map((s,i)=>i);
+ let slideMotion=null;
+ const categories={"church": "Church History", "dubois": "Du Bois", "community": "Community", "rights": "Civil Rights"};
+ const filters=Array.from(root.querySelectorAll(".tl-filter"));
+ const motion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ const startCard=document.createElement("button");startCard.type="button";startCard.className="tl-event";startCard.dataset.index="-1";startCard.dataset.category="all";startCard.setAttribute("aria-controls",intro.id);startCard.innerHTML='<span class="tl-event-category">START · INTRODUCTION</span><span class="tl-event-date">1829–1994</span><span class="tl-event-name">Historical Chronology</span>';track.append(startCard);
+ const cards=slides.map((slide,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='tl-event'; b.dataset.index=i; b.dataset.category=slide.dataset.category; b.setAttribute('aria-controls',slide.id);
+  const date=document.createElement('span');date.className='tl-event-date';date.textContent=slide.dataset.date;
+  const name=document.createElement('span');name.className='tl-event-name';name.textContent=slide.querySelector('h3').textContent;const cat=document.createElement('span');cat.className='tl-event-category';cat.textContent=categories[slide.dataset.category];const selected=document.createElement('span');selected.className='tl-event-selected';selected.textContent='✓ Selected event';selected.setAttribute('aria-hidden','true');b.append(cat,date,name,selected);const pill=document.createElement('span');pill.className='sl-category';pill.innerHTML='<span class="tl-filter-dot" aria-hidden="true"></span>';pill.append(document.createTextNode(categories[slide.dataset.category]));slide.querySelector('.sl-date').after(pill);if(slide.querySelector('.sl-photo,.sl-media')){const tag=document.createElement('span');tag.className='tl-event-media';tag.textContent='◈  Archive & media';b.append(tag);}track.append(b);
+  return b;
+ });
+ function panState(){const max=Math.max(0,rail.scrollWidth-rail.clientWidth);left.disabled=rail.scrollLeft<=2;right.disabled=rail.scrollLeft>=max-2;scrub.disabled=max<=2;scrub.value=max?Math.round(rail.scrollLeft/max*1000):0;}
+ function centerCard(i,behavior){const r=rail.getBoundingClientRect(), b=(i===-1?startCard:cards[i]).getBoundingClientRect();const target=rail.scrollLeft+b.left-r.left+(b.width-r.width)/2;rail.scrollTo({left:Math.max(0,Math.min(target,rail.scrollWidth-rail.clientWidth)),behavior});}
+ function updateYears(){
+  jump.replaceChildren();const startOption=document.createElement("option");startOption.value="-1";startOption.textContent="Start";jump.append(startOption);const years=new Set();visible.forEach(i=>{const year=slides[i].dataset.year;if(years.has(year))return;years.add(year);const op=document.createElement('option');op.value=String(i);op.textContent=year;jump.append(op);});
+  const ends=root.querySelectorAll('.tl-end');ends[0].textContent=slides[visible[0]].dataset.year;ends[1].textContent=slides[visible[visible.length-1]].dataset.year;
+ }
+ function go(i,opts={}){
+  if(i===-1){showIntro(opts);return;}
+  if(!visible.includes(i))return;
+  const previous=active, changed=previous!==i;
+  // Cancel a running transition before navigating again; never lock the controls.
+  if(changed&&slideMotion){slideMotion.cancel();slideMotion=null;}
+  intro.hidden=true;stage.hidden=false;nav.hidden=false;controls.hidden=false;
+  active=i;const pos=visible.indexOf(i);startCard.removeAttribute("aria-current");startCard.tabIndex=-1;
+  slides.forEach((s,k)=>{s.hidden=k!==i;});cards.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.tabIndex=k===i?0:-1;});
+  stage.scrollTop=0;slides[i].querySelector(".sl-text").scrollTop=0;const ph=slides[i].querySelector(".sl-photo");if(ph)ph.scrollTop=0;
+  prev.disabled=false;prev.setAttribute('aria-label',pos===0?'Back to introduction':'Previous event');next.disabled=pos===visible.length-1;count.textContent='Event '+(pos+1)+' of '+visible.length;meter.style.width=((pos+1)/visible.length*100)+'%';
+  const op=Array.from(jump.options).find(o=>Number(o.value)>=0&&slides[Number(o.value)].dataset.year===slides[i].dataset.year);if(op)jump.value=op.value;
+  if(opts.center!==false)centerCard(i,opts.instant?'auto':motion());if(opts.focus)cards[i].focus({preventScroll:true});panState();requestAnimationFrame(checkOverflow);
+  // Animate the incoming record only, not the scroll container or its height.
+  // Next enters from the right; Previous enters from the left.
+  if(changed&&!opts.instant&&motion()==='smooth'&&typeof slides[i].animate==='function'){
+   const direction=i>previous?1:-1;
+   const distance=window.matchMedia('(max-width:700px)').matches?10:22;
+   slideMotion=slides[i].animate([
+    {opacity:0.22,transform:'translateX('+(direction*distance)+'px)'},
+    {opacity:1,transform:'translateX(0)'}
+   ],{duration:360,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+  }
+ }
+ function showIntro(opts={}){
+  const previous=active;if(slideMotion){slideMotion.cancel();slideMotion=null;}
+  active=-1;intro.hidden=false;stage.hidden=true;nav.hidden=false;controls.hidden=false;
+  slides.forEach(s=>s.hidden=true);cards.forEach(b=>{b.removeAttribute('aria-current');b.tabIndex=-1;});
+  startCard.setAttribute('aria-current','true');startCard.tabIndex=0;prev.disabled=true;prev.setAttribute('aria-label','Previous event');next.disabled=false;count.textContent='Start · '+visible.length+' events';meter.style.width='0%';jump.value='-1';
+  intro.scrollTop=0;if(opts.center!==false)centerCard(-1,opts.instant?'auto':motion());if(opts.focus)startCard.focus({preventScroll:true});panState();requestAnimationFrame(checkOverflow);
+  if(previous>=0&&!opts.instant&&motion()==='smooth'&&intro.animate)slideMotion=intro.animate([{opacity:.25,transform:'translateX(-18px)'},{opacity:1,transform:'translateX(0)'}],{duration:360,easing:'cubic-bezier(.22,1,.36,1)'});
+ }
+ function step(n,focus=false){const current=visible.indexOf(active);if(n<0&&current===0){showIntro({focus});return;}const pos=Math.max(0,Math.min(visible.length-1,current+n));go(visible[pos],{focus});}
+ function applyFilter(key){
+  visible=slides.map((s,i)=>i).filter(i=>key==='all'||slides[i].dataset.category===key);
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===key)));
+  cards.forEach((b,i)=>b.hidden=!visible.includes(i));updateYears();go(active===-1?-1:visible.includes(active)?active:visible[0],{instant:true});
+ }
+ filters.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.category)));
+ prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));jump.addEventListener('change',()=>go(Number(jump.value)));
+ left.addEventListener('click',()=>rail.scrollBy({left:-Math.max(180,rail.clientWidth*.75),behavior:motion()}));right.addEventListener('click',()=>rail.scrollBy({left:Math.max(180,rail.clientWidth*.75),behavior:motion()}));rail.addEventListener('scroll',panState,{passive:true});scrub.addEventListener('input',()=>{rail.scrollLeft=Number(scrub.value)/1000*(rail.scrollWidth-rail.clientWidth);});
+ track.addEventListener('click',e=>{if(suppressClick){e.preventDefault();return;}const b=e.target.closest('.tl-event');if(b)go(Number(b.dataset.index));});
+ track.addEventListener('keydown',e=>{if(!e.target.closest('.tl-event'))return;const pos=visible.indexOf(active);const actions={ArrowLeft:pos<=0?-1:visible[pos-1],ArrowRight:visible[Math.min(visible.length-1,pos+1)],Home:-1,End:visible[visible.length-1]};if(!(e.key in actions))return;e.preventDefault();go(actions[e.key],{focus:true});});
+ // Native touch/trackpad scroll. Mouse drag only; no wheel interception, no page scrolling.
+ rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;suppressClick=false;drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft,moved:false};});
+ rail.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)>7){drag.moved=true;rail.classList.add('drag');rail.setPointerCapture(e.pointerId);}if(drag.moved){e.preventDefault();rail.scrollLeft=drag.left-dx;}});
+ function endDrag(e){if(!drag||e.pointerId!==drag.id)return;suppressClick=drag.moved;drag=null;rail.classList.remove('drag');if(rail.hasPointerCapture(e.pointerId))rail.releasePointerCapture(e.pointerId);if(suppressClick)setTimeout(()=>{suppressClick=false;},0);}
+ rail.addEventListener('pointerup',endDrag);rail.addEventListener('pointercancel',endDrag);rail.addEventListener('lostpointercapture',endDrag);rail.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)endDrag(e);});
+ root.querySelectorAll('.sl-photo img').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail();});
+ slides.forEach(s=>{s.classList.add('is-v2');const ph=s.querySelector('.sl-when .sl-photo');if(ph){s.append(ph);s.classList.add('has-photo');}});
+ slides.forEach(s=>{const t=s.querySelector('.sl-text');t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-labelledby',s.getAttribute('aria-labelledby'));});
+ root.dataset.ready='true';
+ function fit(){const view=window.visualViewport;const h=view?view.height:window.innerHeight;const top=Math.max(0,root.getBoundingClientRect().top+(window.scrollY||0));const style=getComputedStyle(root);const inset=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);const available=Math.floor(h-top-inset-4);root.style.setProperty('--tl-available',Math.max(0,available)+'px');root.dataset.fit=String(available>=(window.innerWidth>=760?470:540));requestAnimationFrame(checkOverflow);}
+ fit();updateYears();showIntro({instant:true});
+ window.addEventListener('resize',fit,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',fit,{passive:true});window.addEventListener('load',fit,{once:true});if(document.fonts)document.fonts.ready.then(fit);
+ // A keyboard-accessible reading panel; announce overflow only where present.
+ function checkOverflow(){const t=active>=0?slides[active].querySelector('.sl-text'):intro;const ph=active>=0?slides[active].querySelector('.sl-photo'):null;root.dataset.overflow=String(root.dataset.fit==='true'&&(t.scrollHeight>t.clientHeight+3||(ph&&ph.scrollHeight>ph.clientHeight+3)||(!stage.hidden&&stage.scrollHeight>stage.clientHeight+3)));}
+ const readingObserver='ResizeObserver' in window?new ResizeObserver(entries=>{for(const {target:t} of entries){if(t.clientHeight&&t.scrollHeight>t.clientHeight+2){t.setAttribute('aria-description','Scroll within this reading panel to read the complete record.');if(t.matches('.sl-photo'))t.tabIndex=0;}else{t.removeAttribute('aria-description');if(t.matches('.sl-photo'))t.removeAttribute('tabindex');}}checkOverflow();}):null;
+ if(readingObserver){readingObserver.observe(stage);readingObserver.observe(intro);slides.forEach(s=>{readingObserver.observe(s.querySelector('.sl-text'));const ph=s.querySelector('.sl-photo');if(ph)readingObserver.observe(ph);});}checkOverflow();
+ // Observe only the navigation viewport; never modify slide height or page position.
+ if('ResizeObserver' in window){let w=rail.clientWidth;new ResizeObserver(()=>{const now=rail.clientWidth;if(now!==w){w=now;centerCard(active,'auto');panState();}}).observe(rail);}else window.addEventListener('resize',panState,{passive:true});
+})();
+</script>
+</div>
+</body></html>
