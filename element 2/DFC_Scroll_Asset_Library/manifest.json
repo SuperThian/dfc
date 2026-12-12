@@ -1,0 +1,746 @@
+[
+  {
+    "group": "01_parallax/roots",
+    "name": "01_sky",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/roots/01_sky.svg",
+    "png": "01_parallax/roots/01_sky.png"
+  },
+  {
+    "group": "01_parallax/roots",
+    "name": "02_far_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/roots/02_far_hills.svg",
+    "png": "01_parallax/roots/02_far_hills.png"
+  },
+  {
+    "group": "01_parallax/roots",
+    "name": "03_mid_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/roots/03_mid_hills.svg",
+    "png": "01_parallax/roots/03_mid_hills.png"
+  },
+  {
+    "group": "01_parallax/roots",
+    "name": "04_foreground",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/roots/04_foreground.svg",
+    "png": "01_parallax/roots/04_foreground.png"
+  },
+  {
+    "group": "01_parallax/ideas",
+    "name": "01_sky",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/ideas/01_sky.svg",
+    "png": "01_parallax/ideas/01_sky.png"
+  },
+  {
+    "group": "01_parallax/ideas",
+    "name": "02_far_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/ideas/02_far_hills.svg",
+    "png": "01_parallax/ideas/02_far_hills.png"
+  },
+  {
+    "group": "01_parallax/ideas",
+    "name": "03_mid_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/ideas/03_mid_hills.svg",
+    "png": "01_parallax/ideas/03_mid_hills.png"
+  },
+  {
+    "group": "01_parallax/ideas",
+    "name": "04_foreground",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/ideas/04_foreground.svg",
+    "png": "01_parallax/ideas/04_foreground.png"
+  },
+  {
+    "group": "01_parallax/community",
+    "name": "01_sky",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/community/01_sky.svg",
+    "png": "01_parallax/community/01_sky.png"
+  },
+  {
+    "group": "01_parallax/community",
+    "name": "02_far_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/community/02_far_hills.svg",
+    "png": "01_parallax/community/02_far_hills.png"
+  },
+  {
+    "group": "01_parallax/community",
+    "name": "03_mid_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/community/03_mid_hills.svg",
+    "png": "01_parallax/community/03_mid_hills.png"
+  },
+  {
+    "group": "01_parallax/community",
+    "name": "04_foreground",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/community/04_foreground.svg",
+    "png": "01_parallax/community/04_foreground.png"
+  },
+  {
+    "group": "01_parallax/legacy",
+    "name": "01_sky",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/legacy/01_sky.svg",
+    "png": "01_parallax/legacy/01_sky.png"
+  },
+  {
+    "group": "01_parallax/legacy",
+    "name": "02_far_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/legacy/02_far_hills.svg",
+    "png": "01_parallax/legacy/02_far_hills.png"
+  },
+  {
+    "group": "01_parallax/legacy",
+    "name": "03_mid_hills",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/legacy/03_mid_hills.svg",
+    "png": "01_parallax/legacy/03_mid_hills.png"
+  },
+  {
+    "group": "01_parallax/legacy",
+    "name": "04_foreground",
+    "width": 1920,
+    "height": 540,
+    "svg": "01_parallax/legacy/04_foreground.svg",
+    "png": "01_parallax/legacy/04_foreground.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "school",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/school.svg",
+    "png": "02_buildings/school.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "library",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/library.svg",
+    "png": "02_buildings/library.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "college",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/college.svg",
+    "png": "02_buildings/college.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "meeting_hall",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/meeting_hall.svg",
+    "png": "02_buildings/meeting_hall.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "house",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/house.svg",
+    "png": "02_buildings/house.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "barn",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/barn.svg",
+    "png": "02_buildings/barn.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "market",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/market.svg",
+    "png": "02_buildings/market.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "monument",
+    "width": 400,
+    "height": 310,
+    "svg": "02_buildings/monument.svg",
+    "png": "02_buildings/monument.png"
+  },
+  {
+    "group": "02_buildings",
+    "name": "historical_marker",
+    "width": 280,
+    "height": 330,
+    "svg": "02_buildings/historical_marker.svg",
+    "png": "02_buildings/historical_marker.png"
+  },
+  {
+    "group": "03_props",
+    "name": "printing_press",
+    "width": 400,
+    "height": 260,
+    "svg": "03_props/printing_press.svg",
+    "png": "03_props/printing_press.png"
+  },
+  {
+    "group": "03_props",
+    "name": "newspaper",
+    "width": 290,
+    "height": 320,
+    "svg": "03_props/newspaper.svg",
+    "png": "03_props/newspaper.png"
+  },
+  {
+    "group": "03_props",
+    "name": "pamphlet",
+    "width": 290,
+    "height": 320,
+    "svg": "03_props/pamphlet.svg",
+    "png": "03_props/pamphlet.png"
+  },
+  {
+    "group": "03_props",
+    "name": "bookshelf",
+    "width": 300,
+    "height": 340,
+    "svg": "03_props/bookshelf.svg",
+    "png": "03_props/bookshelf.png"
+  },
+  {
+    "group": "03_props",
+    "name": "study_desk",
+    "width": 350,
+    "height": 260,
+    "svg": "03_props/study_desk.svg",
+    "png": "03_props/study_desk.png"
+  },
+  {
+    "group": "03_props",
+    "name": "shopping_basket",
+    "width": 300,
+    "height": 230,
+    "svg": "03_props/shopping_basket.svg",
+    "png": "03_props/shopping_basket.png"
+  },
+  {
+    "group": "03_props",
+    "name": "work_tools",
+    "width": 300,
+    "height": 270,
+    "svg": "03_props/work_tools.svg",
+    "png": "03_props/work_tools.png"
+  },
+  {
+    "group": "03_props",
+    "name": "park_bench",
+    "width": 360,
+    "height": 240,
+    "svg": "03_props/park_bench.svg",
+    "png": "03_props/park_bench.png"
+  },
+  {
+    "group": "03_props",
+    "name": "microphone",
+    "width": 200,
+    "height": 300,
+    "svg": "03_props/microphone.svg",
+    "png": "03_props/microphone.png"
+  },
+  {
+    "group": "03_props",
+    "name": "podium",
+    "width": 290,
+    "height": 300,
+    "svg": "03_props/podium.svg",
+    "png": "03_props/podium.png"
+  },
+  {
+    "group": "03_props",
+    "name": "ballot_box",
+    "width": 300,
+    "height": 270,
+    "svg": "03_props/ballot_box.svg",
+    "png": "03_props/ballot_box.png"
+  },
+  {
+    "group": "03_props",
+    "name": "gavel",
+    "width": 320,
+    "height": 270,
+    "svg": "03_props/gavel.svg",
+    "png": "03_props/gavel.png"
+  },
+  {
+    "group": "03_props",
+    "name": "crt_television",
+    "width": 320,
+    "height": 260,
+    "svg": "03_props/crt_television.svg",
+    "png": "03_props/crt_television.png"
+  },
+  {
+    "group": "03_props",
+    "name": "camera_1990s",
+    "width": 330,
+    "height": 220,
+    "svg": "03_props/camera_1990s.svg",
+    "png": "03_props/camera_1990s.png"
+  },
+  {
+    "group": "03_props",
+    "name": "car_1990s",
+    "width": 430,
+    "height": 225,
+    "svg": "03_props/car_1990s.svg",
+    "png": "03_props/car_1990s.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "river_bridge",
+    "width": 600,
+    "height": 310,
+    "svg": "04_berkshire/river_bridge.svg",
+    "png": "04_berkshire/river_bridge.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "river_strip",
+    "width": 600,
+    "height": 210,
+    "svg": "04_berkshire/river_strip.svg",
+    "png": "04_berkshire/river_strip.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "tree_summer",
+    "width": 170,
+    "height": 180,
+    "svg": "04_berkshire/tree_summer.svg",
+    "png": "04_berkshire/tree_summer.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "tree_autumn",
+    "width": 170,
+    "height": 180,
+    "svg": "04_berkshire/tree_autumn.svg",
+    "png": "04_berkshire/tree_autumn.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "tree_winter",
+    "width": 170,
+    "height": 180,
+    "svg": "04_berkshire/tree_winter.svg",
+    "png": "04_berkshire/tree_winter.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "shrub",
+    "width": 140,
+    "height": 80,
+    "svg": "04_berkshire/shrub.svg",
+    "png": "04_berkshire/shrub.png"
+  },
+  {
+    "group": "04_berkshire",
+    "name": "stone_wall",
+    "width": 410,
+    "height": 130,
+    "svg": "04_berkshire/stone_wall.svg",
+    "png": "04_berkshire/stone_wall.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "sun_disc",
+    "width": 180,
+    "height": 180,
+    "svg": "05_motion_parts/sun_disc.svg",
+    "png": "05_motion_parts/sun_disc.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "sun_rays",
+    "width": 240,
+    "height": 240,
+    "svg": "05_motion_parts/sun_rays.svg",
+    "png": "05_motion_parts/sun_rays.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "moon",
+    "width": 150,
+    "height": 170,
+    "svg": "05_motion_parts/moon.svg",
+    "png": "05_motion_parts/moon.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "star",
+    "width": 100,
+    "height": 100,
+    "svg": "05_motion_parts/star.svg",
+    "png": "05_motion_parts/star.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "cloud_1",
+    "width": 180,
+    "height": 90,
+    "svg": "05_motion_parts/cloud_1.svg",
+    "png": "05_motion_parts/cloud_1.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "cloud_2",
+    "width": 180,
+    "height": 90,
+    "svg": "05_motion_parts/cloud_2.svg",
+    "png": "05_motion_parts/cloud_2.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "cloud_3",
+    "width": 180,
+    "height": 90,
+    "svg": "05_motion_parts/cloud_3.svg",
+    "png": "05_motion_parts/cloud_3.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "train_body_no_wheels",
+    "width": 410,
+    "height": 195,
+    "svg": "05_motion_parts/train_body_no_wheels.svg",
+    "png": "05_motion_parts/train_body_no_wheels.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "train_wheel",
+    "width": 100,
+    "height": 100,
+    "svg": "05_motion_parts/train_wheel.svg",
+    "png": "05_motion_parts/train_wheel.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "train_smoke",
+    "width": 220,
+    "height": 100,
+    "svg": "05_motion_parts/train_smoke.svg",
+    "png": "05_motion_parts/train_smoke.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "falling_leaf",
+    "width": 110,
+    "height": 100,
+    "svg": "05_motion_parts/falling_leaf.svg",
+    "png": "05_motion_parts/falling_leaf.png"
+  },
+  {
+    "group": "05_motion_parts",
+    "name": "bird",
+    "width": 130,
+    "height": 60,
+    "svg": "05_motion_parts/bird.svg",
+    "png": "05_motion_parts/bird.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "adult_man_standing",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/adult_man_standing.svg",
+    "png": "06_characters/adult_man_standing.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "adult_man_walking",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/adult_man_walking.svg",
+    "png": "06_characters/adult_man_walking.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "adult_woman_standing",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/adult_woman_standing.svg",
+    "png": "06_characters/adult_woman_standing.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "adult_woman_walking",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/adult_woman_walking.svg",
+    "png": "06_characters/adult_woman_walking.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "child_boy",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/child_boy.svg",
+    "png": "06_characters/child_boy.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "child_girl",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/child_girl.svg",
+    "png": "06_characters/child_girl.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "guide_character",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/guide_character.svg",
+    "png": "06_characters/guide_character.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "generic_clergy",
+    "width": 300,
+    "height": 370,
+    "svg": "06_characters/generic_clergy.svg",
+    "png": "06_characters/generic_clergy.png"
+  },
+  {
+    "group": "06_characters",
+    "name": "family_group",
+    "width": 620,
+    "height": 370,
+    "svg": "06_characters/family_group.svg",
+    "png": "06_characters/family_group.png"
+  },
+  {
+    "group": "07_scenes",
+    "name": "classroom",
+    "width": 720,
+    "height": 420,
+    "svg": "07_scenes/classroom.svg",
+    "png": "07_scenes/classroom.png"
+  },
+  {
+    "group": "07_scenes",
+    "name": "community_meeting",
+    "width": 720,
+    "height": 420,
+    "svg": "07_scenes/community_meeting.svg",
+    "png": "07_scenes/community_meeting.png"
+  },
+  {
+    "group": "07_scenes",
+    "name": "market_activity",
+    "width": 720,
+    "height": 420,
+    "svg": "07_scenes/market_activity.svg",
+    "png": "07_scenes/market_activity.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "search",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/search.svg",
+    "png": "08_ui/search.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "filter",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/filter.svg",
+    "png": "08_ui/filter.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "close",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/close.svg",
+    "png": "08_ui/close.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "scroll_down",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/scroll_down.svg",
+    "png": "08_ui/scroll_down.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "external_link",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/external_link.svg",
+    "png": "08_ui/external_link.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "quote",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/quote.svg",
+    "png": "08_ui/quote.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "play",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/play.svg",
+    "png": "08_ui/play.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "pause",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/pause.svg",
+    "png": "08_ui/pause.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "loading_ring",
+    "width": 100,
+    "height": 100,
+    "svg": "08_ui/loading_ring.svg",
+    "png": "08_ui/loading_ring.png"
+  },
+  {
+    "group": "08_ui",
+    "name": "empty_search",
+    "width": 360,
+    "height": 260,
+    "svg": "08_ui/empty_search.svg",
+    "png": "08_ui/empty_search.png"
+  },
+  {
+    "group": "09_dividers",
+    "name": "torn_paper",
+    "width": 800,
+    "height": 120,
+    "svg": "09_dividers/torn_paper.svg",
+    "png": "09_dividers/torn_paper.png"
+  },
+  {
+    "group": "09_dividers",
+    "name": "hill_silhouette",
+    "width": 800,
+    "height": 150,
+    "svg": "09_dividers/hill_silhouette.svg",
+    "png": "09_dividers/hill_silhouette.png"
+  },
+  {
+    "group": "09_dividers",
+    "name": "wave",
+    "width": 800,
+    "height": 120,
+    "svg": "09_dividers/wave.svg",
+    "png": "09_dividers/wave.png"
+  },
+  {
+    "group": "09_dividers",
+    "name": "comic_burst",
+    "width": 180,
+    "height": 180,
+    "svg": "09_dividers/comic_burst.svg",
+    "png": "09_dividers/comic_burst.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "photo_corner",
+    "width": 160,
+    "height": 160,
+    "svg": "10_archive/photo_corner.svg",
+    "png": "10_archive/photo_corner.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "masking_tape",
+    "width": 280,
+    "height": 100,
+    "svg": "10_archive/masking_tape.svg",
+    "png": "10_archive/masking_tape.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "archive_stamp",
+    "width": 200,
+    "height": 200,
+    "svg": "10_archive/archive_stamp.svg",
+    "png": "10_archive/archive_stamp.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "paper_clip",
+    "width": 120,
+    "height": 220,
+    "svg": "10_archive/paper_clip.svg",
+    "png": "10_archive/paper_clip.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "aged_paper",
+    "width": 400,
+    "height": 320,
+    "svg": "10_archive/aged_paper.svg",
+    "png": "10_archive/aged_paper.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "photo_frame",
+    "width": 420,
+    "height": 340,
+    "svg": "10_archive/photo_frame.svg",
+    "png": "10_archive/photo_frame.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "postage_stamp",
+    "width": 200,
+    "height": 220,
+    "svg": "10_archive/postage_stamp.svg",
+    "png": "10_archive/postage_stamp.png"
+  },
+  {
+    "group": "10_archive",
+    "name": "archive_folder",
+    "width": 320,
+    "height": 230,
+    "svg": "10_archive/archive_folder.svg",
+    "png": "10_archive/archive_folder.png"
+  }
+]

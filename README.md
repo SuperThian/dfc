@@ -7,6 +7,9 @@ Implementasi lokal berdasarkan `DFC_History_in_Motion_Implementation_Brief.md`. 
 - `DFC_Timeline_Design2_History_in_Motion.html`: preview lengkap; buka langsung di browser. Koneksi internet diperlukan untuk foto asli dan GSAP, tetapi seluruh teks tetap tersedia offline.
 - `DFC_Timeline_Design2_History_in_Motion.txt`: satu snippet mandiri untuk Squarespace; tidak memiliki doctype, html, head, atau body.
 - `screenshots/index.html`: galeri 14 screenshot desktop 1440×900 dan mobile 390×844; hero, photo, typography, chapter, feature, archive, serta foto event lengkap.
+- `assets/dfc/`: aset ilustrasi SVG (pack kedua `DFC_Scroll_Asset_Library` + SVG tambahan `extra/`). **Wajib diunggah/di-host** agar adegan muncul; lihat bagian Aset di bawah.
+- `DFC_EVENT_ASSET_MAPPING.md`: audit aset kedua pack dan peta 36 event → aset utama/pendukung/animasi/aset yang masih kurang (dibuat otomatis dari `motion-src/scenes.py`).
+- `DFC_EVENT_SPECIFIC_ASSET_REQUIREMENTS.md`: daftar ilustrasi tambahan yang diminta, lengkap dengan prompt produksi dan prioritas.
 - `motion-src/`: sumber CSS/JS, generator deterministik, data pembanding hasil ekstraksi appendix, pengujian browser dan laporan JSON.
 
 ## Memasang di Squarespace
@@ -27,6 +30,18 @@ Implementasi lokal berdasarkan `DFC_History_in_Motion_Implementation_Brief.md`. 
 7. Verifikasi header, announcement bar, footer, keyboard, mobile, dan lifecycle navigasi aktual di situs draft sebelum menyetujui publikasi.
 
 **Batas verifikasi:** kompatibilitas sudah diperiksa melalui snippet yang terisolasi dan header Squarespace simulasi. Belum diuji di akun/editor/live site Squarespace yang sesungguhnya. Tidak ada klaim bahwa konfigurasi live telah terverifikasi.
+
+## Aset ilustrasi (penting untuk Squarespace)
+
+Code Block tidak bisa membawa file, jadi folder `assets/dfc/` harus di-host. Build default memakai path relatif `assets/dfc/` (cocok untuk preview lokal). Untuk Squarespace, build ulang dengan URL dasar tempat file di-host:
+
+```powershell
+$env:DFC_ASSET_BASE = "https://contoh.com/dfc-assets/"; python motion-src/build.py
+```
+
+Seluruh aset adegan adalah **SVG** (tajam di layar high-DPI). Satu-satunya raster di halaman tetap lima foto arsip asli, gambar hero dan logo. PNG kecil dari pack pertama (`asset/`) sengaja **tidak** dipakai: lebar aslinya hanya 38–419 px dan tepinya berhalo. Jika aset gagal dimuat, narasi dan semua fungsi tetap bekerja (ilustrasi bersifat dekoratif, `aria-hidden`).
+
+Aset di `assets/dfc/extra/` digambar internal sebagai pengganti sementara (ditandai *interim* di mapping). Nama file adalah kontrak: ganti dengan karya final bernama sama tanpa mengubah kode.
 
 ## Header dan sticky navigation
 
@@ -51,7 +66,9 @@ Nilai default `0px`; nilai yang digunakan adalah maksimum konfigurasi dan tinggi
 - Archive view memakai **DOM article yang sama**, dengan tombol untuk membuka narasi lengkap. Jump hasil/deep link kembali ke journey agar target terbuka. Hash stabil `#event-01` sampai `#event-36`; browser Back/Forward didukung.
 - Reduced motion sistem dihormati sejak awal; tombol manual dapat mengurangi motion tambahan. Jika OS meminta reduced motion, tombol menunjukkan status sistem dan tidak dapat meniadakan preferensi OS.
 - GSAP dan ScrollTrigger dipin ke **3.14.2**, dimuat async berurutan. URL keduanya memberikan HTTP 200 pada verifikasi. Keduanya berhasil dimuat dalam tes browser. Rujukan: [repository resmi GSAP](https://github.com/greensock/GSAP) dan [dokumentasi instalasi](https://gsap.com/docs/v3/Installation/).
-- Desktop: hero zoom 1–1.08, parallax foto ±12px, perubahan warna chapter. Reveal foto memakai clip-path, teks masuk ringan, sekali saja. Mobile tidak memakai parallax. Reveal memakai IntersectionObserver/Web Animations sehingga tetap tersedia saat CDN GSAP gagal.
+- **Setiap event punya adegan ilustrasi sendiri** (panel komik retro dengan outline navy): 36 komposisi, 8 tata letak (side-r/side-l, collage, object, strip, panorama, scenic, halo di sekeliling foto asli) sehingga tinggi section mengikuti isi. Animasi mengikuti konteks: matahari/bulan melengkung mengikuti scroll, lonceng/awan/pohon bergerak independen, bangunan muncul lewat architectural mask reveal, gereja "terbangun" saat scroll (event 1886), ruang bawah tanah tergali (1947), bus berjalan dan roda berputar (1955), barisan massa maju (1963), mesin cetak mengeluarkan lembar (1910), tanda tangan tertulis (1957), perubahan siang→malam (1882, 1954) dan malam→fajar saat gereja dibangun kembali (1954), sungai mengalir (1980). Event wafat, kebakaran, dan kekerasan rasial (8 event) memakai gerak tenang: hanya fade, api/asap sangat lambat, palet sedikit lebih kalem, tanpa pop atau goyangan. Loop ambient hanya berjalan ketika adegan berada di layar. Di mobile hanya entrance ringan (tanpa parallax/loop); reduced motion mematikan semuanya.
+- Motion desktop (GSAP + ScrollTrigger, scrub): intro hero sinematik, matahari DFC berputar, frame pembuka "Travel forward through 165 years" (adegan malam bergerak parallax, kereta, empat pemberhentian chapter), chapter "curtain", pita pemandangan parallax tiap chapter (tanpa kereta), tahun event "terisi" seperti cairan, foto dengan mask reveal + parallax, feature March on Washington membesar, spine timeline, odometer tahun aktif, kursor kustom dan tombol magnetik. Reveal berbasis CSS + scroll tick tetap jalan bila CDN GSAP gagal.
+- Font: Fraunces + Instrument Sans dimuat dari Google Fonts (fallback Georgia/system-ui bila gagal).
 - Baseline tidak menyembunyikan teks. Tanpa JS: seluruh cerita, caption, sumber dan native event index tetap tersedia. Tanpa CDN: navigasi, pencarian, progress dan active year tetap berjalan. Tanpa gambar: caption/sumber tetap tersedia dan pesan fallback menggantikan foto event.
 - Listener scroll passive dengan requestAnimationFrame. ResizeObserver, resize/orientation, font dan image load memperbarui ukuran. Match-media/context GSAP hanya membersihkan trigger milik blok ini. Penghapusan root membersihkan listener, observer dan animasi; initializer ulang pada root yang sama membersihkan instance sebelumnya.
 
@@ -85,7 +102,7 @@ Test script menjalankan server HTTP loopback sementara, Chrome headless, dan men
 
 ## Pengujian
 
-**Run final: 11 Desember 2026 — ALL TESTS PASSED.** Chrome headless dengan Playwright, melalui HTTP lokal. Laporan mesin: `motion-src/test-results.json`. Screenshot desktop/mobile juga diperiksa secara visual.
+**Run final: 12 Desember 2026 — ALL TESTS PASSED (61 pemeriksaan).** Chrome headless dengan Playwright, melalui HTTP lokal. Laporan mesin: `motion-src/test-results.json`. Screenshot desktop/mobile juga diperiksa secara visual.
 
 | Viewport | Journey: seluruh 36 event dan chapter | Archive: seluruh 36 ringkasan |
 |---|---|---|
@@ -96,6 +113,14 @@ Test script menjalankan server HTTP loopback sementara, Chrome headless, dan men
 | 1280×720 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
 | 1440×900 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
 | 1920×1080 | Lulus; tanpa horizontal overflow/teks terpotong | Lulus; tahun tidak membungkus |
+
+Hasil khusus pembaruan adegan ilustrasi (otomatis, Chrome headless 1440×900 dan lebar 768/390/320):
+
+- 36 dari 36 event memiliki adegan sendiri (≥3 aset); tidak ada dua event dengan susunan aset identik; 8 tata letak berbeda.
+- Tidak ada gambar ilustrasi yang gagal dimuat; adegan adalah SVG, kecuali 7 "plate" dari `master-assets` (WebP, dikonversi tanpa diperbesar) dan 3 panorama untuk transisi rel.
+- Tinggi event tidak melebihi 1,7 layar pada 1440×900 (kecuali dua event dengan narasi 1.300–1.500 karakter). Rentang terukur 535–1.459 px desktop.
+- Adegan tidak pernah menutupi teks. Angka tahun satu baris pada 1440/768/390/320, letter-spacing normal (−0,012em, bukan −0,07em), ukuran 80–112 px di desktop.
+- Gerak benar-benar mengikuti scroll (transform matahari berubah saat scroll); loop hanya aktif pada adegan yang sedang tampil; kereta selalu bergerak ke kanan (maju) dan menghadap kanan.
 
 Hasil fungsional:
 
@@ -109,4 +134,12 @@ Hasil fungsional:
 - Touch emulation 390×844: Explore → pencarian → jump berhasil.
 - Axe WCAG 2.1 AA pada journey, dialog, dan archive: **0 violations**. Error JavaScript implementasi: **0**.
 
-Pengujian otomatis bukan sertifikasi aksesibilitas. Pengujian pembaca layar dengan manusia, perangkat mobile fisik, Safari/iOS, Firefox, serta Squarespace live tetap membutuhkan verifikasi lanjutan. Link archive dipertahankan dan dicocokkan dengan appendix; seluruh tujuan eksternal tidak diaudit satu per satu.
+Batas pengujian: FPS/kehalusan di perangkat sungguhan tidak diukur (renderer headless tanpa GPU). Aset `extra/` masih pengganti sementara dan beberapa event menunggu ilustrasi khusus (lihat `DFC_EVENT_SPECIFIC_ASSET_REQUIREMENTS.md`). Pengujian otomatis bukan sertifikasi aksesibilitas. Pengujian pembaca layar dengan manusia, perangkat mobile fisik, Safari/iOS, Firefox, serta Squarespace live tetap membutuhkan verifikasi lanjutan. Link archive dipertahankan dan dicocokkan dengan appendix; seluruh tujuan eksternal tidak diaudit satu per satu.
+
+
+## Revisi: arah kereta, pembuka, dan layout chapter
+- **Kereta dipertahankan dan selalu maju.** Dipakai sebagai motif perjalanan: satu di frame pembuka dan satu di tiap transisi antar-chapter ("Next stop 1900 / 1945 / 1963"). Posisinya mengikuti scroll ke bawah dari kiri ke kanan, menghadap kanan, roda berputar searah maju, latar justru bergeser ke arah berlawanan sehingga terbaca maju. Reduced motion: kereta diam di tengah.
+- **Split "36 moments. One continuing legacy." + daftar empat chapter dihapus** (HTML, CSS, JS, test). Diganti `.dfc-depart`: frame malam sinematik (`moonlit_village_church_and_lanterns`), judul "Travel forward through 165 years.", dan empat pemberhentian chapter berupa papan stasiun, bukan daftar isi.
+- **Plate dari `master-assets`** dipakai hanya bila tahun/topiknya jelas cocok: 1849 (event 02), 1886 (06), 1947 (20), 1955 (27), 1980 (34). **Plate 1910 dan 1994 sengaja TIDAK dipakai** karena menggambar sosok/potret yang menyerupai tokoh nyata (aturan: jangan mengarang wajah tokoh); event 15 dan 36 tetap memakai adegan SVG. Plate 1994 juga konsep generik, bukan gedung asli. Dikonversi ke WebP 1100 px (native 1448, tidak diperbesar). 1883 *sewing society* tidak dipakai karena tidak ada event 1883 yang cocok. Wajah pada plate yang dipakai adalah ilustrasi generik, bukan tokoh nyata.
+- Panorama `charming_historic_main_street`, `retro_comic_hillside_landscape`, `vibrant_cartoon_town_street` dipakai di transisi rel. Aset `04`-`06` (crop kecil 67-337 px) tidak dipakai: terlalu kecil dan berfringe.
+- Aset WebP berada di `assets/dfc/master/` dan harus ikut di-host bersama SVG.

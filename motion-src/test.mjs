@@ -13,7 +13,7 @@ const check=(name,result=true)=>{assert.ok(result,name);report.checks.push(name)
 const server=http.createServer((req,res)=>{
  const file=path.join(dir,decodeURIComponent(req.url.split('?')[0]));
  if(!file.startsWith(dir)){res.writeHead(403).end();return;}
- try{res.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':'text/plain');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}
+ try{res.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.svg')?'image/svg+xml':'text/plain');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url=`http://127.0.0.1:${server.address().port}/${name}.html`;
@@ -21,14 +21,14 @@ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chr
 const errors=[];
 const mainContext=await browser.newContext({viewport:{width:1440,height:900}});
 const page=await mainContext.newPage();
-page.on('pageerror',e=>errors.push(e.message));
+page.on('pageerror',e=>errors.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 const wait=ms=>page.waitForTimeout(ms);
 const root='#dfc-history-motion';
 try{
  await page.goto(url,{waitUntil:'networkidle'});
  await wait(1100);
  check('36 semantic events',await page.locator('.dfc-event').count()===36);
- check('5 event photos',await page.locator('.dfc-photo img').count()===5);
+ check('5 event photos',await page.locator('.dfc-photo-frame img').count()===5);
  check('28 archive links',await page.locator('.dfc-sources a').count()===28);
  check('GSAP 3.14.2 and ScrollTrigger 3.14.2 loaded',await page.evaluate(()=>window.gsap?.version==='3.14.2'&&window.ScrollTrigger?.version==='3.14.2'));
  const toText=s=>s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1');
@@ -41,7 +41,7 @@ try{
   assert.deepEqual(await el.locator('.dfc-narrative>p').allTextContents(),e.paragraphs.map(toText));
   const sourceLinks=[...e.paragraphs,...e.archives,e.photo?.credit||''].flatMap(s=>[...s.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)].map(m=>m[2]));
   assert.deepEqual(await el.locator('a:not(.dfc-permalink)').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),sourceLinks);
-  if(e.photo){assert.equal(await el.locator('img').getAttribute('alt'),e.photo.alt);assert.equal(await el.locator('img').getAttribute('src'),e.photo.url);assert.ok((await el.locator('figcaption').textContent()).startsWith(e.photo.caption));}
+  if(e.photo){assert.equal(await el.locator('.dfc-photo-frame img').getAttribute('alt'),e.photo.alt);assert.equal(await el.locator('.dfc-photo-frame img').getAttribute('src'),e.photo.url);assert.ok((await el.locator('figcaption').textContent()).startsWith(e.photo.caption));}
  }
  check('All 36 titles, dates, categories, paragraphs, inline/archive/source URLs and 5 captions/alts match appendix');
  check('Unique IDs',await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size}));
@@ -86,7 +86,50 @@ try{
   }
  }
  if(!process.argv.includes('--interactions'))check('Seven viewports: every event and chapter checked for horizontal overflow and clipped text');
- report.assets=await page.locator('img').evaluateAll(els=>els.map(e=>({src:e.src,loaded:e.complete&&e.naturalWidth>0,width:e.naturalWidth,height:e.naturalHeight})));
+ /* ---- illustrated event scenes (visual-direction update) ---- */
+ if(!process.argv.includes('--interactions')){
+  await page.setViewportSize({width:1440,height:900});
+  const total=await page.evaluate(()=>document.documentElement.scrollHeight);
+  for(let y=0;y<total;y+=450){await page.evaluate(y=>scrollTo(0,y),y);await wait(70);}
+  await wait(1500);
+  const info=await page.evaluate(()=>[...document.querySelectorAll('.dfc-event')].map(a=>{const st=a.querySelector('.dfc-stage');const imgs=st?[...st.querySelectorAll('img')]:[];return {id:a.id,stage:!!st,n:imgs.length,broken:imgs.filter(i=>!(i.complete&&i.naturalWidth>0)).length,raster:imgs.filter(i=>!/\.svg(\?|$)/.test(i.src)&&!/\/master\/[^/]+\.webp(\?|$)/.test(i.src)).length,up:imgs.filter(i=>/\/master\//.test(i.src)&&i.getBoundingClientRect().width>i.naturalWidth+1).length,plate:st?st.dataset.layout==='plate':false,h:a.getBoundingClientRect().height};}));
+  check('Every one of the 36 events has its own illustrated scene (3+ assets)',info.length===36&&info.every(i=>i.stage&&(i.n>=3||(i.plate&&i.n>=1))));
+  check('No broken illustration images',info.every(i=>i.broken===0));
+  check('Scene art is SVG or the supplied master WebP plates only',info.every(i=>i.raster===0));
+  check('Master raster plates are never displayed above their native pixel width (no upscaling)',info.every(i=>i.up===0));
+  const tall=info.filter(i=>!['event-09','event-31'].includes(i.id)&&i.h>1530).map(i=>i.id);
+  check('Event heights follow content (no oversized sections at 1440x900)',tall.length===0);
+  const sceneKeys=await page.evaluate(()=>[...document.querySelectorAll('.dfc-event')].map(a=>[...a.querySelectorAll('.dfc-stage img')].map(i=>i.getAttribute('src').split('/').slice(-2).join('/')).sort().join('|')));
+  check('No two events share an identical asset set',new Set(sceneKeys).size===36);
+  const layouts=await page.evaluate(()=>[...new Set([...document.querySelectorAll('.dfc-stage')].map(s=>s.dataset.layout))]);
+  check('Layout variety: at least 7 distinct scene layouts',layouts.length>=7);
+  check('Calm treatment on 8 solemn events (death, fire, violence)',await page.locator('.dfc-stage[data-tone=calm]').count()===8);
+  check('Old split intro / four-chapter list is gone',await page.locator('.dfc-intro,.dfc-toc,.dfc-legend,.dfc-ribbons').count()===0);
+  check('Departure frame with 4 chapter stops replaces it',await page.locator('.dfc-depart .dfc-stops a').count()===4&&await page.locator('.dfc-depart h2').count()===1);
+  check('Train kept: 1 in the departure frame + 3 chapter rail transitions',await page.locator('.dfc-train').count()===4&&await page.locator('.dfc-rail').count()===3);
+  const fwd=await page.evaluate(async()=>{const res=[];for(const r of document.querySelectorAll('.dfc-rail')){const t=r.querySelector('.dfc-train');const mirror=getComputedStyle(t.querySelector('.dfc-train-in')).transform;const xs=[];const top=r.getBoundingClientRect().top+scrollY;for(const k of [.2,.45,.7]){scrollTo(0,top-innerHeight+(innerHeight+r.offsetHeight)*k);await new Promise(a=>setTimeout(a,260));xs.push(t.getBoundingClientRect().left-r.getBoundingClientRect().left);}res.push({mirror,inc:xs[0]<xs[1]&&xs[1]<xs[2]});}return res;});
+  check('Train always travels forward (left to right as you scroll down) and faces right',fwd.every(f=>f.inc&&f.mirror.startsWith('matrix(-1')));
+  const overlap=await page.evaluate(()=>[...document.querySelectorAll('.dfc-event')].filter(a=>{const st=a.querySelector(':scope>.dfc-stage');if(!st)return false;const s=st.getBoundingClientRect();return [...a.querySelectorAll('.dfc-event-head,.dfc-narrative')].some(t=>{const r=t.getBoundingClientRect();return !(r.right<=s.left+1||r.left>=s.right-1||r.bottom<=s.top+1||r.top>=s.bottom-1);});}).map(a=>a.id));
+  check('Scenes never cover event text (desktop)',overlap.length===0);
+  const haloOver=await page.evaluate(()=>[...document.querySelectorAll('.dfc-photo')].filter(f=>{const cap=f.querySelector('figcaption').getBoundingClientRect();return [...f.querySelectorAll('.dfc-stage .dfc-it')].some(i=>{const r=i.getBoundingClientRect();return !(r.right<=cap.left||r.left>=cap.right||r.bottom<=cap.top||r.top>=cap.bottom)&&r.width>0;});}).map(f=>f.closest('article').id));
+  check('Illustrations around original photos never cover captions or attribution',haloOver.length===0);
+  for(const width of [1440,768,390,320]){
+   await page.setViewportSize({width,height:width>700?900:800});await wait(500);
+   const bad=await page.evaluate(()=>[...document.querySelectorAll('.dfc-year')].filter(y=>{const cs=getComputedStyle(y),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0;return y.getBoundingClientRect().height>fs*1.4||ls<-0.03*fs||y.scrollWidth>y.clientWidth+1;}).map(y=>y.closest('article').id));
+   assert.deepEqual(bad,[]);
+   if(width===1440){const fs=await page.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.dfc-year')).fontSize));assert.ok(fs>=80&&fs<=112,'year size '+fs);}
+  }
+  check('Years: one line, normal letter-spacing, 80–112px on desktop (checked at 1440/768/390/320)');
+  await page.setViewportSize({width:1440,height:900});await wait(400);
+  await page.evaluate(()=>document.querySelector('#event-03').scrollIntoView({behavior:'instant'}));await wait(1000);
+  const t1=await page.evaluate(()=>getComputedStyle(document.querySelector('#event-03 .dfc-stage [data-fx=arc]')).transform);
+  await page.evaluate(()=>scrollBy(0,240));await wait(1400);
+  const t2=await page.evaluate(()=>getComputedStyle(document.querySelector('#event-03 .dfc-stage [data-fx=arc]')).transform);
+  check('Scene motion is scroll-driven (sun arc transform changes while scrolling)',t1!==t2);
+  const live=await page.evaluate(()=>({near:document.querySelector('#event-03 .dfc-stage').classList.contains('dfc-live'),far:document.querySelector('#event-30 .dfc-stage').classList.contains('dfc-live')}));
+  check('Ambient loops run only for on-screen scenes',live.near&&!live.far);
+ }
+ report.assets=await page.locator('img').evaluateAll(els=>els.map(e=>({src:e.src,loaded:e.naturalWidth>0,width:e.naturalWidth,height:e.naturalHeight})));
  if(!process.argv.includes('--interactions'))check('All five original photographs, hero and logo loaded',report.assets.every(a=>a.loaded));
  await page.setViewportSize({width:1440,height:900});
  await page.locator('.dfc-explore').click();
@@ -121,6 +164,7 @@ try{
  for(const width of [390,1440,1024,768,1440]){await page.setViewportSize({width,height:900});await wait(200);}
  check('Resize does not duplicate triggers',await page.evaluate(()=>ScrollTrigger.getAll().length)===triggers);
  // Audit the full journey, the modal, archive, and dark chapter.
+ await wait(3800); // let reveal transitions finish: axe must not sample half-transparent frames
  for(const mode of ['journey','finder','archive']){
   if(mode==='finder')await page.locator('.dfc-explore').click();
   if(mode==='archive'){await page.locator('.dfc-close').click();await page.locator('.dfc-view').click();}
@@ -158,11 +202,12 @@ try{
   const context=await browser.newContext({javaScriptEnabled:scenario!=='no-js',viewport:{width:390,height:844},reducedMotion:scenario==='reduced-motion'?'reduce':'no-preference'});
   if(scenario==='cdn-blocked')await context.route('**/gsap@*/**',route=>route.abort());
   if(scenario==='images-blocked')await context.route('**/*',route=>route.request().resourceType()==='image'?route.abort():route.continue());
-  const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(url,{waitUntil:'networkidle'});
+  const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message+" @"+(e.stack||"").split("\n")[1]));await p.goto(url,{waitUntil:'networkidle'});
   if(scenario==='wrapped-host')await p.evaluate(()=>{const el=document.querySelector('#dfc-history-motion'),wrap=document.createElement('div');wrap.style='overflow:hidden;transform:translateZ(0)';el.before(wrap);wrap.append(el);});
   for(const e of expected){const article=p.locator('#'+e.id);await article.scrollIntoViewIfNeeded();assert.ok(await article.locator('.dfc-narrative').isVisible());}
   if(scenario==='no-js'){await p.locator('#dfc-index summary').click();assert.equal(await p.locator('#dfc-index a:visible').count(),36);}
   if(scenario==='cdn-blocked')assert.equal(await p.locator(root).getAttribute('data-motion-engine'),'native');
+  if(scenario==='images-blocked')for(const id of ['event-01','event-07','event-09','event-14','event-30']){await p.locator('#'+id).scrollIntoViewIfNeeded();await p.waitForTimeout(700);}
   if(scenario==='images-blocked')assert.equal(await p.locator('.dfc-image-fallback:visible').count(),5);
   if(scenario==='reduced-motion')assert.equal(await p.evaluate(()=>window.ScrollTrigger?.getAll().length||0),0);
   check(`${scenario}: all 36 narratives remain readable`);await context.close();

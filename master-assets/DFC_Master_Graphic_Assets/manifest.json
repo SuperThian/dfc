@@ -1,0 +1,622 @@
+[
+  {
+    "file": "01_event_scenes/1849_cemetery_berkshire.png",
+    "source": "berkshire_cemetery_in_retro_comic_style.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1883_sewing_society.png",
+    "source": "victorian_sewing_society_gathering.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1886_church_cornerstone.png",
+    "source": "1886_church_cornerstone_celebration.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1910_the_crisis_print_room.png",
+    "source": "the_crisis_ink_ideas_and_industry.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1947_church_basement_renovation.png",
+    "source": "community_renovation_in_progress.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1955_montgomery_bus_boycott.png",
+    "source": "walking_together_for_change.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1980_river_garden_dedication.png",
+    "source": "river_garden_dedication_1980.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Artistic interpretation; not documentary. Generic architecture, persons and setting require historical review."
+  },
+  {
+    "file": "01_event_scenes/1994_library_illustrative_concept.png",
+    "source": "du_bois_library_scholars_celebrating.png",
+    "type": "original",
+    "width": 1448,
+    "height": 1086,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 724,
+    "note": "Generic library concept; NOT an accurate depiction of the actual UMass Amherst library. Replace with reference-based artwork before representing the building."
+  },
+  {
+    "file": "02_backgrounds_and_panoramas/retro_comic_hillside_landscape.png",
+    "source": "retro_comic_hillside_landscape.png",
+    "type": "original",
+    "width": 1672,
+    "height": 941,
+    "alpha": "no",
+    "recommended_max_css_width_2x": 836,
+    "note": "Complete scene, not a verified seamless or separated parallax layer."
+  },
+  {
+    "file": "02_backgrounds_and_panoramas/moonlit_village_church_and_lanterns.png",
+    "source": "moonlit_village_church_and_lanterns.png",
+    "type": "original",
+    "width": 1672,
+    "height": 941,
+    "alpha": "no",
+    "recommended_max_css_width_2x": 836,
+    "note": "Complete scene, not a verified seamless or separated parallax layer."
+  },
+  {
+    "file": "02_backgrounds_and_panoramas/charming_historic_main_street_panorama.png",
+    "source": "charming_historic_main_street_panorama.png",
+    "type": "original",
+    "width": 2172,
+    "height": 724,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 1086,
+    "note": "Complete scene, not a verified seamless or separated parallax layer."
+  },
+  {
+    "file": "02_backgrounds_and_panoramas/vibrant_cartoon_town_street_panorama.png",
+    "source": "vibrant_cartoon_town_street_panorama.png",
+    "type": "original",
+    "width": 2172,
+    "height": 724,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 1086,
+    "note": "Complete scene, not a verified seamless or separated parallax layer."
+  },
+  {
+    "file": "03_architecture/colourful_comic_church_with_steeple.png",
+    "source": "colourful_comic_church_with_steeple.png",
+    "type": "original",
+    "width": 1536,
+    "height": 1024,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 768,
+    "note": "Artist illustration; not verified reconstruction."
+  },
+  {
+    "file": "07_original_master_sheets/du_bois_freedom_center_asset_library.png",
+    "source": "du_bois_freedom_center_asset_library.png",
+    "type": "original",
+    "width": 1536,
+    "height": 1024,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 768,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "07_original_master_sheets/du_bois_freedom_center_asset_sheet.png",
+    "source": "du_bois_freedom_center_asset_sheet.png",
+    "type": "original",
+    "width": 1672,
+    "height": 941,
+    "alpha": "no",
+    "recommended_max_css_width_2x": 836,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "07_original_master_sheets/du_bois_heritage_timeline_asset_pack.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "original",
+    "width": 1672,
+    "height": 941,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 836,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "07_original_master_sheets/du_bois_historical_timeline_sticker_sheet.png",
+    "source": "du_bois_historical_timeline_sticker_sheet.png",
+    "type": "original",
+    "width": 1672,
+    "height": 941,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 836,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "07_original_master_sheets/historic_town_archive_ui_kit.png",
+    "source": "historic_town_archive_ui_kit.png",
+    "type": "original",
+    "width": 1536,
+    "height": 1024,
+    "alpha": "no",
+    "recommended_max_css_width_2x": 768,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "07_original_master_sheets/historical_timeline_cartoon_ui_kit.png",
+    "source": "historical_timeline_cartoon_ui_kit.png",
+    "type": "original",
+    "width": 1672,
+    "height": 941,
+    "alpha": "no",
+    "recommended_max_css_width_2x": 836,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "07_original_master_sheets/retro_timeline_ui_sticker_sheet.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "original",
+    "width": 1774,
+    "height": 887,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 887,
+    "note": "Unaltered master reference; may contain simulated backgrounds, inaccurate labels, dates, portraits and decorative historical imagery. Not production-ready."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/timeline_track.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 1684,
+    "height": 216,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 842,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/previous_arrow.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 173,
+    "height": 179,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 86,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/next_arrow.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 169,
+    "height": 175,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 84,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/progress_bar.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 732,
+    "height": 114,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 366,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/bookmark_red.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 117,
+    "height": 159,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 58,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/bookmark_gold.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 120,
+    "height": 158,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 60,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/bookmark_teal.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 119,
+    "height": 162,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 59,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/bookmark_purple.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 115,
+    "height": 160,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 57,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/chapter_tabs_blank_set.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 1751,
+    "height": 186,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 875,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/category_badges_blank_set.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 1739,
+    "height": 159,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 869,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/torn_paper.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 411,
+    "height": 114,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 205,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/halftone_dots.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 198,
+    "height": 95,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 99,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/sunset_shapes.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 318,
+    "height": 112,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 159,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/comic_speed_lines.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 160,
+    "height": 104,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 80,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/sparkle.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 77,
+    "height": 86,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 38,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/comic_burst.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 140,
+    "height": 128,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 70,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "05_ui_and_decorative_drafts/ribbon_wave.png",
+    "source": "retro_timeline_ui_sticker_sheet.png",
+    "type": "sheet_crop",
+    "width": 322,
+    "height": 122,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 161,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/town_day.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 334,
+    "height": 173,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 167,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/hills_day.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 287,
+    "height": 173,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 143,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/town_sunset.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 337,
+    "height": 173,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 168,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/town_night.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 315,
+    "height": 173,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 157,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/church_interior.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 331,
+    "height": 173,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 165,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/church_exterior.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 236,
+    "height": 145,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 118,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/civic_building.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 222,
+    "height": 140,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 111,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/historic_house.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 228,
+    "height": 138,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 114,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/storefronts.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 227,
+    "height": 139,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 113,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/steam_train_with_smoke.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 179,
+    "height": 157,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 89,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/horse_carriage.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 165,
+    "height": 118,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 82,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/bridge_and_river.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 315,
+    "height": 140,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 157,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/books.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 114,
+    "height": 99,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 57,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/ink_and_quill.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 104,
+    "height": 117,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 52,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/open_book.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 138,
+    "height": 86,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 69,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/lantern.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 67,
+    "height": 113,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 33,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/newspaper.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 151,
+    "height": 114,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 75,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/map.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 133,
+    "height": 91,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 66,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/film_reel.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 119,
+    "height": 118,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 59,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "04_scene_and_prop_drafts/flower_ornament.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 314,
+    "height": 97,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 157,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "06_character_drafts/portrait_reference_strip.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 769,
+    "height": 204,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 384,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "06_character_drafts/family_group.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 209,
+    "height": 180,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 104,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "06_character_drafts/civil_rights_group.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 230,
+    "height": 183,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 115,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "06_character_drafts/students_reading.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 224,
+    "height": 181,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 112,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  },
+  {
+    "file": "06_character_drafts/family_walking.png",
+    "source": "du_bois_heritage_timeline_asset_pack.png",
+    "type": "sheet_crop",
+    "width": 224,
+    "height": 195,
+    "alpha": "yes",
+    "recommended_max_css_width_2x": 112,
+    "note": "Draft crop at original pixel size. Inspect edges/nearby fragments before use; do not upscale."
+  }
+]
