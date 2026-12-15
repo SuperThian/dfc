@@ -265,6 +265,13 @@ parts.append('''<dialog id="dfc-finder" aria-labelledby="dfc-finder-title"><div 
 <style>'''+scope((SRC/'motion.css').read_text(encoding='utf-8'))+'</style><script>'+(SRC/'motion.js').read_text(encoding='utf-8')+'</script></div>')
 snippet='\n'.join(parts).replace('__ASSETS__',ASSETS).replace('__CATOPTS__',''.join(f'<option>{esc(c)}</option>' for c in revisions.CATEGORIES))
 name='DFC_Timeline_Design2_History_in_Motion'
+# Name consistency (client revision): always "W.E.B. Du Bois", never bare "Du Bois" for the person,
+# and glued with no-break spaces so the name never splits across lines.
+import re as _re
+_NB=' '
+snippet=_re.sub(r'W\.\s?E\.\s?B\.?\s+Du\s+Bois','W.E.B. Du Bois',snippet)
+snippet=_re.sub(r'(?<!B\. )(?<!Graham )(?<!Burghardt )\bDu Bois\b(?! (?:Freedom|Library|River|Homesite|Boyhood|Papers|Centre|Center))','W.E.B. Du Bois',snippet)
+snippet=snippet.replace('W.E.B. Du Bois','W.E.B.'+_NB+'Du'+_NB+'Bois')
 (ROOT/(name+'.txt')).write_text(snippet,encoding='utf-8')
 (ROOT/(name+'.html')).write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+intro+'"><meta name="theme-color" content="#221E1C"><title>Historical Timeline — The Du Bois Freedom Center</title></head><body style="margin:0;font-family:Arial,sans-serif">\n'+snippet+'\n</body></html>\n',encoding='utf-8')
 (SRC/'expected-events.json').write_text(json.dumps(events,ensure_ascii=False,indent=2),encoding='utf-8')
