@@ -200,15 +200,15 @@ scene(36, 'side-r', 'day', 'grass', [
 
 
 # ---------------- ADDED IN THE CONTENT REVISION (events 37-38; ids event-37, event-38) ----------------
-scene(37, 'side-r', 'dawn', 'grass', [
-    CLOUD(6, 70, 22, 2, .5), I('motion/sun_disc', 66, 42, 15, 1, 'arc'), I('motion/bird', 28, 74, 6, 1, 'drift'),
-    I('buildings/house', 12, 14, 46, 2, 'rise'), I('berkshire/tree_summer', 64, 14, 30, 2, 'sway'),
-    I('berkshire/shrub', 4, 12, 14, 3, 'sway'), I('berkshire/stone_wall', 50, 10, 44, 1, 'fade')], hills='roots', gh=14,
-    primary='Generic New England house, summer tree, dawn sky (no portrait, no real building)', support='Stone wall, shrub, bird',
-    missing='The actual birth-house or homesite only with reference photographs (#E37); never a baby or portrait likeness')
-scene(38, 'collage', 'day', 'grass', [
-    CLOUD(60, 72, 20, 3, .7), I('motion/sun_disc', 80, 62, 11, 1, 'arc'),
-    I('buildings/school', 6, 16, 44, 2, 'rise'), I('characters/child_boy', 52, 8, 11, 4, 'pop'),
-    I('extra/book_stack', 66, 8, 16, 4, 'pop'), I('berkshire/tree_autumn', 78, 16, 20, 2, 'sway'), I('extra/lantern', 2, 8, 8, 4, 'glow')], hills='ideas', gh=14,
-    primary='Generic school building, schoolchild silhouette-style figure, books', support='Autumn tree, lantern',
-    missing='Great Barrington schoolhouse and the A.M.E. Zion society meeting room only with archival reference (#E38)')
+scene(37, 'halo', 'none', 'none', [
+    CLOUD(62, 80, 24, 1, .5), I('motion/sun_disc', 74, 62, 13, 1, 'arc'), I('motion/bird', 12, 80, 6, 1, 'drift'),
+    I('buildings/house', -8, 4, 40, 1, 'rise'), I('berkshire/tree_summer', 72, 6, 30, 1, 'sway'),
+    I('berkshire/stone_wall', 14, 0, 72, 1, 'fade'), I('berkshire/shrub', -3, 2, 12, 2, 'sway')],
+    primary='Original archival photograph (infant with mother) in an archival frame; generic house, tree, wall and dawn sky behind it', support='Stone wall, shrub, bird',
+    missing='A higher-resolution scan of the infant photograph from UMass; the actual birth-house only with reference photographs')
+scene(38, 'halo', 'none', 'none', [
+    I('motion/sun_disc', 86, 80, 9, 1, 'arc'), CLOUD(4, 84, 18, 1, .6),
+    I('buildings/school', -16, 5, 36, 1, 'rise'), I('berkshire/tree_autumn', 92, 9, 24, 1, 'sway'),
+    I('extra/book_stack', 94, 5, 14, 2, 'pop'), I('extra/lantern', -6, 70, 9, 2, 'glow')],
+    primary='Original archival photograph (Class of 1884) in an archival frame; generic school, autumn tree, books and lantern around it', support='Sun, cloud',
+    missing='The boyhood-home photograph (UMass, ca. 1933) is held back until reuse permission is confirmed')

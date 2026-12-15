@@ -70,12 +70,20 @@ E29_P0 = ('Dr. W. E. B. Du Bois, one of the most influential intellectuals and f
 NEW_EVENTS = [
  dict(id='event-37', num='37', title='W.E.B. Du Bois Is Born', date='February 23, 1868', year='1868', category='W.E.B. Du Bois',
       paragraphs=['W.E.B. Du Bois was born on February 23, 1868, in Great Barrington, Massachusetts, three years after the end of the Civil War. He grew up in the town’s predominantly white community, raised by his mother, Mary.'],
-      photo=None,
+      photo=dict(url='__ASSETS__archival/event-37_infant.png',
+                 alt='Archival photograph of W.E.B. Du Bois as an infant, held by his mother, Mary Silvina Burghardt Du Bois.',
+                 caption='Contextual photograph: W.E.B. Du Bois as an infant with his mother, Mary Silvina Burghardt Du Bois. Date unknown (estimated late 1860s–early 1870s); not a photograph of the birth itself. Shown at its original small size (165 × 240 px).',
+                 credit='Unknown photographer · via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WEB_Du_Bois_as_infant.png), from the Du Bois Homesite planning report · Public domain in the US (as marked on Commons).',
+                 source='https://commons.wikimedia.org/wiki/File:WEB_Du_Bois_as_infant.png'),
       archives=['[About W.E.B. Du Bois](https://www.library.umass.edu/about-w-e-b-du-bois/) — Biography; UMass Amherst Libraries.',
                 '[W.E.B. Du Bois](https://legacyofslavery.harvard.edu/legacy-of-leadership/w-e-b-du-bois/) — Article; Harvard & the Legacy of Slavery Initiative.']),
  dict(id='event-38', num='38', title='Early Life in Great Barrington', date='1868–1885', year='1868', category='W.E.B. Du Bois',
       paragraphs=['Du Bois spent his boyhood and youth in Great Barrington, where he attended the town’s integrated public schools. During his high school years, he and his mother attended some services of the A.M.E. Zion society, the congregation that later became the Clinton A.M.E. Zion Church. In 1884 he graduated from Great Barrington High School and wrote a newspaper column about that church community. In 1885 he left Great Barrington for Fisk University in Nashville, Tennessee.'],
-      photo=None,
+      photo=dict(url='__ASSETS__archival/event-38_class_1884.webp',
+                 alt='Group photograph of the Great Barrington High School Class of 1884. W.E.B. Du Bois stands at the far left.',
+                 caption='Photograph from 1884: Great Barrington High School, Class of 1884. W.E.B. Du Bois stands at the far left.',
+                 credit='New York Public Library, as credited by [The Du Bois Freedom Center](https://www.duboisfreedomcenter.org/duboisandtheclintonchurch-clintonamezionchurch-theduboisfreedomcenter-1) · 1884 · Identified as CC0 by a [third-party NYPL mirror](https://nypl.getarchive.net/amp/media/great-barrington-high-school-class-of-1884-bda2e6).',
+                 source='https://www.duboisfreedomcenter.org/duboisandtheclintonchurch-clintonamezionchurch-theduboisfreedomcenter-1'),
       archives=['[Du Bois and the Clinton Church](https://www.duboisfreedomcenter.org/duboisandtheclintonchurch-clintonamezionchurch-theduboisfreedomcenter-1) — Remarks by Kendra T. Field; The Du Bois Freedom Center.',
                 '[W.E.B. Du Bois](https://legacyofslavery.harvard.edu/legacy-of-leadership/w-e-b-du-bois/) — Article; Harvard & the Legacy of Slavery Initiative.',
                 '[W.E.B. Du Bois: timeline](https://plato.stanford.edu/entries/dubois/) — Encyclopedia entry; Stanford Encyclopedia of Philosophy.']),
@@ -95,7 +103,7 @@ def apply(events):
         if e['photo']:
             e['photo'] = dict(e['photo'], caption=name(e['photo']['caption']), alt=name(e['photo']['alt']))
         out.append(e)
-    new = [dict(n, orig_category=None, paragraphs=[name(p) for p in n['paragraphs']], title=name(n['title']), archives=[name(x) for x in n['archives']]) for n in NEW_EVENTS]
+    new = [dict(n, orig_category=None, paragraphs=[name(p) for p in n['paragraphs']], title=name(n['title']), archives=[name(x) for x in n['archives']], photo=(dict(n['photo'], caption=name(n['photo']['caption']), alt=name(n['photo']['alt']), credit=name(n['photo']['credit'])) if n['photo'] else None)) for n in NEW_EVENTS]
     i = next(k for k, e in enumerate(out) if e['id'] == 'event-02') + 1
     out[i:i] = new
     for k, e in enumerate(out, 1): e['pos'] = k

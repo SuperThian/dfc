@@ -48,6 +48,8 @@ assert cat_counts=={'Church History':10,'Du Bois':16,'Community':8,'Civil Rights
 import revisions
 (SRC/'expected-original.json').write_text(json.dumps(events,ensure_ascii=False,indent=2),encoding='utf-8')
 events=revisions.apply(events)
+for _e in events:
+    if _e['photo'] and _e['photo']['url'].startswith('__ASSETS__'): _e['photo']=dict(_e['photo'],url=ASSETS+_e['photo']['url'][10:])
 assert len(events)==38
 cat_counts=Counter(e['category'] for e in events)
 assert cat_counts=={'Black History':10,'W.E.B. Du Bois':16,'Clinton A.M.E. Zion Church':12}, cat_counts  # 'Others' is offered in Explore but empty
@@ -62,7 +64,8 @@ def chapter_of(e):
     n=int(e['num'])
     if n>=37: return 0
     return next(i for i,(a,b) in enumerate(CH_RANGES) if a<=n<=b)
-dimensions={'event-01':(667,921),'event-07':(2500,1667),'event-09':(588,802),'event-14':(1131,1613),'event-30':(588,458)}
+dimensions={'event-01':(667,921),'event-07':(2500,1667),'event-09':(588,802),'event-14':(1131,1613),'event-30':(588,458),'event-37':(165,240),'event-38':(1506,1026)}
+NATIVE={'event-37':165}
 logo='https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/11d758e8-49eb-42ba-97f0-4307665b8dfb/CROPPED+Logo_Color.png?format=1500w'
 hero=EV['event-07']['photo']
 intro='A visual record of key moments in the history of W.E.B. Du Bois, the Clinton A.M.E. Zion Church, and the Black community of Great Barrington.'
@@ -250,7 +253,7 @@ for i,(title,years,start,end,color) in enumerate(chapters):
         if e['photo']:
             p=e['photo']
             w,h=dimensions[e['id']]
-            parts.append(f'<figure class="dfc-photo">{stage}<div class="dfc-photo-frame"><img src="{esc(p["url"])}"{(' srcset="'+esc(sqs(p["url"]))+'" sizes="(max-width:900px) 92vw, 46vw"') if sqs(p["url"]) else ''} alt="{esc(p["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span class="dfc-image-fallback" hidden>Photograph unavailable. View the original source below.</span></div><figcaption>{esc(p["caption"])}<br><span>{inline(p["credit"])}</span></figcaption></figure>')
+            parts.append(f'<figure class="dfc-photo"{(' style="--nat:'+str(NATIVE[e["id"]])+'px"') if e["id"] in NATIVE else ''}>{stage}<div class="dfc-photo-frame"><img src="{esc(p["url"])}"{(' srcset="'+esc(sqs(p["url"]))+'" sizes="(max-width:900px) 92vw, 46vw"') if sqs(p["url"]) else ''} alt="{esc(p["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span class="dfc-image-fallback" hidden>Photograph unavailable. View the original source below.</span></div><figcaption>{esc(p["caption"])}<br><span>{inline(p["credit"])}</span></figcaption></figure>')
         else:
             parts.append(stage)
         parts.append('</article>')

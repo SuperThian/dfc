@@ -31,7 +31,7 @@ try{
  await page.goto(url,{waitUntil:'networkidle'});
  await wait(1100);
  check('38 semantic events (36 original + 2 new)',await page.locator('.dfc-event').count()===38);
- check('5 event photos',await page.locator('.dfc-photo-frame img').count()===5);
+ check('7 event photos (5 original + 2 archival)',await page.locator('.dfc-photo-frame img').count()===7);
  check('33 archive links (28 original + 5 on the two new events)',await page.locator('.dfc-sources a').count()===33);
  check('GSAP 3.14.2 and ScrollTrigger 3.14.2 loaded',await page.evaluate(()=>window.gsap?.version==='3.14.2'&&window.ScrollTrigger?.version==='3.14.2'));
  const toText=s=>s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1');

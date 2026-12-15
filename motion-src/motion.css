@@ -199,6 +199,7 @@ h3{font-size:clamp(28px,3.2vw,50px);line-height:1.04;letter-spacing:-.04em;margi
 .dfc-chapter-4 .dfc-photo-frame{background:#f2ead6}
 figcaption{font:12px/1.7 var(--sans);margin-top:22px;max-width:60ch}
 figcaption>span{display:block;margin-top:8px;opacity:.88}
+.dfc-photo[style*=--nat] .dfc-photo-frame{width:fit-content;margin-inline:auto}.dfc-photo[style*=--nat] .dfc-photo-frame>img{width:var(--nat);max-width:100%}.dfc-photo[style*=--nat] figcaption{margin-inline:auto}.dfc-photo[style*=--nat]>.dfc-stage[data-layout=halo]{bottom:12rem}
 .dfc-photo-left .dfc-event-head,.dfc-photo-left .dfc-narrative{grid-column:2}
 .dfc-photo-left .dfc-photo{grid-column:1}
 .dfc-photo-frame.dfc-pre{opacity:1;transform:rotate(var(--tilt));clip-path:inset(100% 0 0 0)}
