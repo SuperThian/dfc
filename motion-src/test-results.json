@@ -1,18 +1,29 @@
 {
   "date": "2026-12-11",
   "checks": [
-    "36 semantic events",
+    "38 semantic events (36 original + 2 new)",
     "5 event photos",
-    "28 archive links",
+    "33 archive links (28 original + 5 on the two new events)",
     "GSAP 3.14.2 and ScrollTrigger 3.14.2 loaded",
-    "All 36 titles, dates, categories, paragraphs, inline/archive/source URLs and 5 captions/alts match appendix",
+    "All 38 titles, dates, categories, paragraphs, inline/archive/source URLs and 5 captions/alts match the revised data",
+    "All 36 original events keep id, date, year, archive links and narrative (only name format changed; event 29 revised)",
+    "Death event is \"W.E.B. Du Bois Passes Away\", August 27, 1963, and is not duplicated",
+    "New events: \"W.E.B. Du Bois Is Born\" (February 23, 1868) and \"Early Life in Great Barrington\" (1868–1885)",
+    "1884 graduation and 1885 Fisk are in Early Life (no extra event), with no class-rank claim",
+    "Four new categories only; audited counts 10/16/12/0 (Others stays selectable, empty)",
+    "Elizabeth Freeman and Louisa M. Burghardt are Black History",
+    "Explore category filter lists the new categories",
+    "No \"Chronology\" left in visible text, labels or title",
+    "W.E.B. Du Bois is written with non-breaking spaces everywhere the person is meant (institution names, source-link titles and quotes keep their official spelling)",
+    "Starting point 1868: hero range, odometer, journey length, chapter 1 range",
+    "1829 and 1849 are kept as collapsed historical roots in the page",
     "Unique IDs",
     "Original three designs unchanged (SHA-256)",
     "TXT is identical root snippet without document wrapper",
     "mobile archive expansion exposes full narrative and photo",
     "desktop archive expansion exposes full narrative and photo",
     "Seven viewports: every event and chapter checked for horizontal overflow and clipped text",
-    "Every one of the 36 events has its own illustrated scene (3+ assets)",
+    "Every one of the 38 events has its own illustrated scene (3+ assets)",
     "No broken illustration images",
     "Scene art is SVG or the supplied master WebP plates only",
     "Master raster plates are never displayed above their native pixel width (no upscaling)",
@@ -20,6 +31,8 @@
     "No two events share an identical asset set",
     "Layout variety: at least 7 distinct scene layouts",
     "Calm treatment on 8 solemn events (death, fire, violence)",
+    "Performance: ScrollTrigger count reduced (<=80, was 239), no nav backdrop blur, no will-change on split characters",
+    "Performance: responsive WebP/srcset on plates and hero; rail panoramas load only when near",
     "Old split intro / four-chapter list is gone",
     "Departure frame with 4 chapter stops replaces it",
     "Train kept: 1 in the departure frame + 3 chapter rail transitions",
@@ -32,9 +45,11 @@
     "All five original photographs, hero and logo loaded",
     "Dialog opens with input focused",
     "Duplicate years have separate date/title results",
-    "Combined category + search",
+    "Combined category + search (1963 + Black History = March on Washington and Shirley Graham Du Bois, whose text cites 1963)",
     "Empty state",
-    "Reset restores 36",
+    "Reset restores 38",
+    "Explore opens the collapsed 1829 root event, focuses it and syncs the year",
+    "Search finds the person whether typed as W. E. B. or W.E.B.",
     "Modal traps keyboard focus",
     "Escape closes dialog and returns focus",
     "Filtered result exits archive and focuses deep-linked event",
@@ -56,19 +71,19 @@
       "violations": []
     },
     "Axe WCAG 2.1 AA: journey, dialog, archive zero violations",
-    "All 36 deep links synchronize active year",
+    "All 38 deep links synchronize active year",
     "Browser Back restores previous event",
     "Browser Forward restores next event",
     "Journey progress reaches 100 at its end",
     "96px simulated Squarespace fixed header measured and target clear",
     "Host body/header inline styles unchanged",
-    "Repeated initialization keeps 36 controls and no duplicate triggers",
+    "Repeated initialization keeps 38 controls and no duplicate triggers",
     "Removal cleans own triggers and preserves unrelated trigger",
-    "no-js: all 36 narratives remain readable",
-    "cdn-blocked: all 36 narratives remain readable",
-    "images-blocked: all 36 narratives remain readable",
-    "reduced-motion: all 36 narratives remain readable",
-    "wrapped-host: all 36 narratives remain readable",
+    "no-js: all 38 narratives remain readable",
+    "cdn-blocked: all 38 narratives remain readable",
+    "images-blocked: all 38 narratives remain readable",
+    "reduced-motion: all 38 narratives remain readable",
+    "wrapped-host: all 38 narratives remain readable",
     "Mobile touch: open, search, jump",
     "No implementation JavaScript errors"
   ],
@@ -76,7 +91,7 @@
     {
       "width": 320,
       "height": 568,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -85,7 +100,7 @@
     {
       "width": 390,
       "height": 844,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -94,7 +109,7 @@
     {
       "width": 768,
       "height": 1024,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -103,7 +118,7 @@
     {
       "width": 1024,
       "height": 768,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -112,7 +127,7 @@
     {
       "width": 1280,
       "height": 720,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -121,7 +136,7 @@
     {
       "width": 1440,
       "height": 900,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -130,7 +145,7 @@
     {
       "width": 1920,
       "height": 1080,
-      "events": 36,
+      "events": 38,
       "overflow": false,
       "clippedText": false,
       "archiveOverflow": false,
@@ -141,8 +156,8 @@
     {
       "src": "https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/2e559f0d-e595-4cf4-bdd0-b6805d7d3756/CCR%2BClinton%2BAME%2BZion%2BChurch%2Binterior%2B2015.jpg",
       "loaded": true,
-      "width": 2500,
-      "height": 1667
+      "width": 1439,
+      "height": 960
     },
     {
       "src": "https://upload.wikimedia.org/wikipedia/commons/1/12/Motto_web_dubois_original.jpg",
@@ -175,61 +190,61 @@
       "height": 938
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/master/moonlit.webp",
+      "src": "http://127.0.0.1:59455/assets/dfc/master/moonlit.webp",
       "loaded": true,
-      "width": 1672,
-      "height": 941
+      "width": 1440,
+      "height": 810
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_smoke.svg",
       "loaded": true,
       "width": 220,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_body_no_wheels.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_body_no_wheels.svg",
       "loaded": true,
       "width": 410,
       "height": 195
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/barn.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/barn.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/gavel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/gavel.svg",
       "loaded": true,
       "width": 320,
       "height": 270
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_winter.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_winter.svg",
       "loaded": true,
       "width": 170,
       "height": 180
@@ -241,157 +256,241 @@
       "height": 921
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/master/e1849.webp",
+      "src": "http://127.0.0.1:59455/assets/dfc/master/e1849.webp",
       "loaded": true,
-      "width": 1100,
-      "height": 825
+      "width": 620,
+      "height": 465
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_1.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_2.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_summer.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/bird.svg",
       "loaded": true,
-      "width": 170,
-      "height": 180
+      "width": 130,
+      "height": 60
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/fence_picket.svg",
-      "loaded": true,
-      "width": 400,
-      "height": 90
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
-      "loaded": true,
-      "width": 240,
-      "height": 300
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/coins.svg",
-      "loaded": true,
-      "width": 240,
-      "height": 200
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/shrub.svg",
-      "loaded": true,
-      "width": 140,
-      "height": 80
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
-      "loaded": true,
-      "width": 180,
-      "height": 180
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
-      "loaded": true,
-      "width": 100,
-      "height": 100
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
-      "loaded": true,
-      "width": 100,
-      "height": 100
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_winter.svg",
-      "loaded": true,
-      "width": 170,
-      "height": 180
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/church.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/house.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/generic_clergy.svg",
-      "loaded": true,
-      "width": 300,
-      "height": 370
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/lantern.svg",
-      "loaded": true,
-      "width": 120,
-      "height": 220
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/podium.svg",
-      "loaded": true,
-      "width": 290,
-      "height": 300
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_standing.svg",
-      "loaded": true,
-      "width": 300,
-      "height": 370
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_walking.svg",
-      "loaded": true,
-      "width": 300,
-      "height": 370
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/sewing_kit.svg",
-      "loaded": true,
-      "width": 320,
-      "height": 200
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/book_open.svg",
-      "loaded": true,
-      "width": 300,
-      "height": 200
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
-      "loaded": true,
-      "width": 140,
-      "height": 240
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/masking_tape.svg",
-      "loaded": true,
-      "width": 280,
-      "height": 100
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/master/e1886.webp",
-      "loaded": true,
-      "width": 1100,
-      "height": 825
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/newspaper.svg",
-      "loaded": true,
-      "width": 290,
-      "height": 320
-    },
-    {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_winter.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_summer.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/brick_pile.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/shrub.svg",
+      "loaded": true,
+      "width": 140,
+      "height": 80
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/stone_wall.svg",
+      "loaded": true,
+      "width": 410,
+      "height": 130
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_3.svg",
+      "loaded": true,
+      "width": 180,
+      "height": 90
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
+      "loaded": true,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/school.svg",
+      "loaded": true,
+      "width": 400,
+      "height": 310
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/child_boy.svg",
+      "loaded": true,
+      "width": 300,
+      "height": 370
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_stack.svg",
+      "loaded": true,
+      "width": 280,
+      "height": 220
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_autumn.svg",
+      "loaded": true,
+      "width": 170,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/lantern.svg",
+      "loaded": true,
+      "width": 120,
+      "height": 220
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_1.svg",
+      "loaded": true,
+      "width": 180,
+      "height": 90
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
+      "loaded": true,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_summer.svg",
+      "loaded": true,
+      "width": 170,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/fence_picket.svg",
+      "loaded": true,
+      "width": 400,
+      "height": 90
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
+      "loaded": true,
+      "width": 240,
+      "height": 300
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/coins.svg",
+      "loaded": true,
+      "width": 240,
+      "height": 200
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/shrub.svg",
+      "loaded": true,
+      "width": 140,
+      "height": 80
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
+      "loaded": true,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
+      "loaded": true,
+      "width": 100,
+      "height": 100
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
+      "loaded": true,
+      "width": 100,
+      "height": 100
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_winter.svg",
+      "loaded": true,
+      "width": 170,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/church.svg",
+      "loaded": true,
+      "width": 400,
+      "height": 310
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/generic_clergy.svg",
+      "loaded": true,
+      "width": 300,
+      "height": 370
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/lantern.svg",
+      "loaded": true,
+      "width": 120,
+      "height": 220
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/props/podium.svg",
+      "loaded": true,
+      "width": 290,
+      "height": 300
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_standing.svg",
+      "loaded": true,
+      "width": 300,
+      "height": 370
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_walking.svg",
+      "loaded": true,
+      "width": 300,
+      "height": 370
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/sewing_kit.svg",
+      "loaded": true,
+      "width": 320,
+      "height": 200
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_open.svg",
+      "loaded": true,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
+      "loaded": true,
+      "width": 140,
+      "height": 240
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/masking_tape.svg",
+      "loaded": true,
+      "width": 280,
+      "height": 100
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/master/e1886.webp",
+      "loaded": true,
+      "width": 620,
+      "height": 465
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/props/newspaper.svg",
+      "loaded": true,
+      "width": 290,
+      "height": 320
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_winter.svg",
+      "loaded": true,
+      "width": 170,
+      "height": 180
+    },
+    {
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/brick_pile.svg",
       "loaded": true,
       "width": 260,
       "height": 160
@@ -399,89 +498,89 @@
     {
       "src": "https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/2e559f0d-e595-4cf4-bdd0-b6805d7d3756/CCR%2BClinton%2BAME%2BZion%2BChurch%2Binterior%2B2015.jpg",
       "loaded": true,
-      "width": 2500,
-      "height": 1667
+      "width": 662,
+      "height": 441
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/moon.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/moon.svg",
       "loaded": true,
       "width": 150,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/storefront.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/storefront.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/smoke.svg",
       "loaded": true,
       "width": 200,
       "height": 120
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/flame.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/flame.svg",
       "loaded": true,
       "width": 120,
       "height": 160
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/shopping_basket.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/shopping_basket.svg",
       "loaded": true,
       "width": 300,
       "height": 230
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/lantern.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/lantern.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/music.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/music.svg",
       "loaded": true,
       "width": 320,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/note.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/note.svg",
       "loaded": true,
       "width": 100,
       "height": 140
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/note.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/note.svg",
       "loaded": true,
       "width": 100,
       "height": 140
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/note.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/note.svg",
       "loaded": true,
       "width": 100,
       "height": 140
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/book_stack.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_stack.svg",
       "loaded": true,
       "width": 280,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
       "loaded": true,
       "width": 140,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/microphone.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/microphone.svg",
       "loaded": true,
       "width": 200,
       "height": 300
@@ -493,199 +592,199 @@
       "height": 802
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_smoke.svg",
       "loaded": true,
       "width": 220,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_body_no_wheels.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_body_no_wheels.svg",
       "loaded": true,
       "width": 410,
       "height": 195
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/college.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/college.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/ledger.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/ledger.svg",
       "loaded": true,
       "width": 300,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/coins.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/coins.svg",
       "loaded": true,
       "width": 240,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/envelope_air.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/envelope_air.svg",
       "loaded": true,
       "width": 260,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/moon.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/moon.svg",
       "loaded": true,
       "width": 150,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/storefront.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/storefront.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/meeting_hall.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/meeting_hall.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/newspaper.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/newspaper.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/lantern.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/lantern.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/book_closed.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_closed.svg",
       "loaded": true,
       "width": 220,
       "height": 280
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
       "loaded": true,
       "width": 140,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/lantern.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/lantern.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/podium.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/podium.svg",
       "loaded": true,
       "width": 290,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/bookshelf.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/bookshelf.svg",
       "loaded": true,
       "width": 300,
       "height": 340
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_man_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_man_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_man_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_man_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/paper_clip.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/paper_clip.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/magazine.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/magazine.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/study_desk.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/study_desk.svg",
       "loaded": true,
       "width": 350,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
       "loaded": true,
       "width": 140,
       "height": 240
@@ -693,671 +792,671 @@
     {
       "src": "https://upload.wikimedia.org/wikipedia/commons/1/12/Motto_web_dubois_original.jpg",
       "loaded": true,
-      "width": 1131,
-      "height": 1613
+      "width": 662,
+      "height": 944
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/bookshelf.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/bookshelf.svg",
       "loaded": true,
       "width": 300,
       "height": 340
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/magazine.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/magazine.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/magazine.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/magazine.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/printing_press.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/printing_press.svg",
       "loaded": true,
       "width": 400,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/newspaper.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/newspaper.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/pamphlet.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/pamphlet.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/newspaper.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/newspaper.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/pamphlet.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/pamphlet.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/newspaper.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/newspaper.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/book_stack.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_stack.svg",
       "loaded": true,
       "width": 280,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_2.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_2.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_3.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_3.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_summer.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_summer.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/church_brick.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/church_brick.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/school.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/school.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/house.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/house.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/shrub.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/shrub.svg",
       "loaded": true,
       "width": 140,
       "height": 80
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/family_group.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/family_group.svg",
       "loaded": true,
       "width": 620,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/study_desk.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/study_desk.svg",
       "loaded": true,
       "width": 350,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/letter.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/letter.svg",
       "loaded": true,
       "width": 280,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
       "loaded": true,
       "width": 140,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/magazine.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/magazine.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/house.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/house.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_winter.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_winter.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/ledger.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/ledger.svg",
       "loaded": true,
       "width": 300,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/coins.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/coins.svg",
       "loaded": true,
       "width": 240,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_smoke.svg",
       "loaded": true,
       "width": 220,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_body_no_wheels.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_body_no_wheels.svg",
       "loaded": true,
       "width": 410,
       "height": 195
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/market.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/market.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/meeting_hall.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/meeting_hall.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/scenes/community_meeting.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/scenes/community_meeting.svg",
       "loaded": true,
       "width": 720,
       "height": 420
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/pamphlet.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/pamphlet.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/master/e1947.webp",
+      "src": "http://127.0.0.1:59455/assets/dfc/master/e1947.webp",
       "loaded": true,
-      "width": 1100,
-      "height": 825
+      "width": 620,
+      "height": 465
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/globe.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/globe.svg",
       "loaded": true,
       "width": 240,
       "height": 280
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/microphone.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/microphone.svg",
       "loaded": true,
       "width": 200,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/envelope_air.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/envelope_air.svg",
       "loaded": true,
       "width": 260,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/globe.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/globe.svg",
       "loaded": true,
       "width": 240,
       "height": 280
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/envelope_air.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/envelope_air.svg",
       "loaded": true,
       "width": 260,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/bird.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/bird.svg",
       "loaded": true,
       "width": 130,
       "height": 60
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/bird.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/bird.svg",
       "loaded": true,
       "width": 130,
       "height": 60
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/palm.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/palm.svg",
       "loaded": true,
       "width": 200,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/bunting.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/bunting.svg",
       "loaded": true,
       "width": 400,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/child_girl.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/child_girl.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/park_bench.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/park_bench.svg",
       "loaded": true,
       "width": 360,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/bouquet.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/bouquet.svg",
       "loaded": true,
       "width": 200,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/shopping_basket.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/shopping_basket.svg",
       "loaded": true,
       "width": 300,
       "height": 230
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/photo_frame.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/photo_frame.svg",
       "loaded": true,
       "width": 420,
       "height": 340
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/newspaper.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/newspaper.svg",
       "loaded": true,
       "width": 290,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/bouquet.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/bouquet.svg",
       "loaded": true,
       "width": 200,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/rings.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/rings.svg",
       "loaded": true,
       "width": 180,
       "height": 120
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/paper_clip.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/paper_clip.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/masking_tape.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/masking_tape.svg",
       "loaded": true,
       "width": 280,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/church.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/church.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/smoke.svg",
       "loaded": true,
       "width": 200,
       "height": 120
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/flame.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/flame.svg",
       "loaded": true,
       "width": 120,
       "height": 160
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/brick_pile.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/brick_pile.svg",
       "loaded": true,
       "width": 260,
       "height": 160
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/work_tools.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/work_tools.svg",
       "loaded": true,
       "width": 300,
       "height": 270
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/moon.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/moon.svg",
       "loaded": true,
       "width": 150,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/church_brick.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/church_brick.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/house.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/house.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/clock.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/clock.svg",
       "loaded": true,
       "width": 220,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/smoke.svg",
       "loaded": true,
       "width": 200,
       "height": 120
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_winter.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_winter.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/master/e1955.webp",
+      "src": "http://127.0.0.1:59455/assets/dfc/master/e1955.webp",
       "loaded": true,
-      "width": 1100,
-      "height": 825
+      "width": 620,
+      "height": 465
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/flag_us.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/flag_us.svg",
       "loaded": true,
       "width": 260,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/study_desk.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/study_desk.svg",
       "loaded": true,
       "width": 350,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/document.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/document.svg",
       "loaded": true,
       "width": 240,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/signature.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/signature.svg",
       "loaded": true,
       "width": 320,
       "height": 80
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
       "loaded": true,
       "width": 140,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/ballot_box.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/ballot_box.svg",
       "loaded": true,
       "width": 300,
       "height": 270
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_smoke.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_smoke.svg",
       "loaded": true,
       "width": 220,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_body_no_wheels.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_body_no_wheels.svg",
       "loaded": true,
       "width": 410,
       "height": 195
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/train_wheel.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/train_wheel.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/monument.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/monument.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/star.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/star.svg",
       "loaded": true,
       "width": 100,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/palm.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/palm.svg",
       "loaded": true,
       "width": 200,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/palm.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/palm.svg",
       "loaded": true,
       "width": 200,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/book_stack.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_stack.svg",
       "loaded": true,
       "width": 280,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/quill.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/quill.svg",
       "loaded": true,
       "width": 140,
       "height": 240
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/moon.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/moon.svg",
       "loaded": true,
       "width": 150,
       "height": 170
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_1.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_1.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_3.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_3.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/bird.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/bird.svg",
       "loaded": true,
       "width": 130,
       "height": 60
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_man_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_man_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/family_group.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/family_group.svg",
       "loaded": true,
       "width": 620,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_man_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_man_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/child_boy.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/child_boy.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/child_girl.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/child_girl.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/generic_clergy.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/generic_clergy.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_man_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_man_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_walking.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_walking.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/microphone.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/microphone.svg",
       "loaded": true,
       "width": 200,
       "height": 300
@@ -1369,239 +1468,261 @@
       "height": 458
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/palm.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/palm.svg",
       "loaded": true,
       "width": 200,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/palm.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/palm.svg",
       "loaded": true,
       "width": 200,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/flag_ghana.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/flag_ghana.svg",
       "loaded": true,
       "width": 260,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/podium.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/podium.svg",
       "loaded": true,
       "width": 290,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/microphone.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/microphone.svg",
       "loaded": true,
       "width": 200,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_man_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_man_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/generic_clergy.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/generic_clergy.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_2.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_2.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_summer.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_summer.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/historical_marker.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/historical_marker.svg",
       "loaded": true,
       "width": 280,
       "height": 330
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_autumn.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_autumn.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/podium.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/podium.svg",
       "loaded": true,
       "width": 290,
       "height": 300
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/stone_wall.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/stone_wall.svg",
       "loaded": true,
       "width": 410,
       "height": 130
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/child_boy.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/child_boy.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/bunting.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/bunting.svg",
       "loaded": true,
       "width": 400,
       "height": 100
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/bookshelf.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/bookshelf.svg",
       "loaded": true,
       "width": 300,
       "height": 340
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/archive_box.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/archive_box.svg",
       "loaded": true,
       "width": 240,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/archive_folder.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/archive_folder.svg",
       "loaded": true,
       "width": 320,
       "height": 230
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/aged_paper.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/aged_paper.svg",
       "loaded": true,
       "width": 400,
       "height": 320
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/archive_stamp.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/archive_stamp.svg",
       "loaded": true,
       "width": 200,
       "height": 200
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/archive/paper_clip.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/archive/paper_clip.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/master/e1980.webp",
+      "src": "http://127.0.0.1:59455/assets/dfc/master/e1980.webp",
       "loaded": true,
-      "width": 1100,
-      "height": 825
+      "width": 620,
+      "height": 465
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/bird.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/bird.svg",
       "loaded": true,
       "width": 130,
       "height": 60
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/characters/adult_woman_standing.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/characters/adult_woman_standing.svg",
       "loaded": true,
       "width": 300,
       "height": 370
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/rosette.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/rosette.svg",
       "loaded": true,
       "width": 180,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/bouquet.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/bouquet.svg",
       "loaded": true,
       "width": 200,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_winter.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_winter.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/lantern.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/lantern.svg",
       "loaded": true,
       "width": 120,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/cloud_1.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/cloud_1.svg",
       "loaded": true,
       "width": 180,
       "height": 90
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/sun_disc.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/sun_disc.svg",
       "loaded": true,
       "width": 180,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/motion/bird.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/motion/bird.svg",
       "loaded": true,
       "width": 130,
       "height": 60
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/buildings/library.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/buildings/library.svg",
       "loaded": true,
       "width": 400,
       "height": 310
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/berkshire/tree_autumn.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/berkshire/tree_autumn.svg",
       "loaded": true,
       "width": 170,
       "height": 180
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/extra/book_stack.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/extra/book_stack.svg",
       "loaded": true,
       "width": 280,
       "height": 220
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/props/study_desk.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/props/study_desk.svg",
       "loaded": true,
       "width": 350,
       "height": 260
     },
     {
-      "src": "http://127.0.0.1:59756/assets/dfc/ui/empty_search.svg",
+      "src": "http://127.0.0.1:59455/assets/dfc/ui/empty_search.svg",
       "loaded": true,
       "width": 360,
       "height": 260
     }
   ],
-  "errors": []
+  "errors": [],
+  "performance": {
+    "st": 52,
+    "chars": 383,
+    "navBlur": "none",
+    "cWill": "auto",
+    "plateSrcset": true,
+    "heroSrcset": true,
+    "railBg": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ]
+  }
 }

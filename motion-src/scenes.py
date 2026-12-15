@@ -198,3 +198,17 @@ scene(36, 'side-r', 'day', 'grass', [
     primary='Library building (generic columns) + books', support='Autumn tree, sky',
     missing='Campus plaza and library exterior only with reference photograph (#E36). The master "1994 library" plate was NOT used: it paints a portrait of a real person in the window')
 
+
+# ---------------- ADDED IN THE CONTENT REVISION (events 37-38; ids event-37, event-38) ----------------
+scene(37, 'side-r', 'dawn', 'grass', [
+    CLOUD(6, 70, 22, 2, .5), I('motion/sun_disc', 66, 42, 15, 1, 'arc'), I('motion/bird', 28, 74, 6, 1, 'drift'),
+    I('buildings/house', 12, 14, 46, 2, 'rise'), I('berkshire/tree_summer', 64, 14, 30, 2, 'sway'),
+    I('berkshire/shrub', 4, 12, 14, 3, 'sway'), I('berkshire/stone_wall', 50, 10, 44, 1, 'fade')], hills='roots', gh=14,
+    primary='Generic New England house, summer tree, dawn sky (no portrait, no real building)', support='Stone wall, shrub, bird',
+    missing='The actual birth-house or homesite only with reference photographs (#E37); never a baby or portrait likeness')
+scene(38, 'collage', 'day', 'grass', [
+    CLOUD(60, 72, 20, 3, .7), I('motion/sun_disc', 80, 62, 11, 1, 'arc'),
+    I('buildings/school', 6, 16, 44, 2, 'rise'), I('characters/child_boy', 52, 8, 11, 4, 'pop'),
+    I('extra/book_stack', 66, 8, 16, 4, 'pop'), I('berkshire/tree_autumn', 78, 16, 20, 2, 'sway'), I('extra/lantern', 2, 8, 8, 4, 'glow')], hills='ideas', gh=14,
+    primary='Generic school building, schoolchild silhouette-style figure, books', support='Autumn tree, lantern',
+    missing='Great Barrington schoolhouse and the A.M.E. Zion society meeting room only with archival reference (#E38)')
