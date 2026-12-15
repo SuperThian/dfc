@@ -198,3 +198,17 @@ scene(36, 'side-r', 'day', 'grass', [
     primary='Library building (generic columns) + books', support='Autumn tree, sky',
     missing='Campus plaza and library exterior only with reference photograph (#E36). The master "1994 library" plate was NOT used: it paints a portrait of a real person in the window')
 
+
+# ---------------- ADDED IN THE CONTENT REVISION (events 37-38; ids event-37, event-38) ----------------
+scene(37, 'halo', 'none', 'none', [
+    CLOUD(62, 80, 24, 1, .5), I('motion/sun_disc', 74, 62, 13, 1, 'arc'), I('motion/bird', 12, 80, 6, 1, 'drift'),
+    I('buildings/house', -8, 4, 40, 1, 'rise'), I('berkshire/tree_summer', 72, 6, 30, 1, 'sway'),
+    I('berkshire/stone_wall', 14, 0, 72, 1, 'fade'), I('berkshire/shrub', -3, 2, 12, 2, 'sway')],
+    primary='Original archival photograph (infant with mother) in an archival frame; generic house, tree, wall and dawn sky behind it', support='Stone wall, shrub, bird',
+    missing='A higher-resolution scan of the infant photograph from UMass; the actual birth-house only with reference photographs')
+scene(38, 'halo', 'none', 'none', [
+    I('motion/sun_disc', 86, 80, 9, 1, 'arc'), CLOUD(4, 84, 18, 1, .6),
+    I('buildings/school', -16, 5, 36, 1, 'rise'), I('berkshire/tree_autumn', 92, 9, 24, 1, 'sway'),
+    I('extra/book_stack', 94, 5, 14, 2, 'pop'), I('extra/lantern', -6, 70, 9, 2, 'glow')],
+    primary='Original archival photograph (Class of 1884) in an archival frame; generic school, autumn tree, books and lantern around it', support='Sun, cloud',
+    missing='The boyhood-home photograph (UMass, ca. 1933) is held back until reuse permission is confirmed')

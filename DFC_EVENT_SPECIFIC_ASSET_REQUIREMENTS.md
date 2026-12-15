@@ -258,3 +258,15 @@ Each entry: **Event · file · description · composition/perspective · size ·
 - Keep every layer’s origin at the bottom-left of a shared viewBox.
 - Name files exactly as above. A scene made of several layers should be delivered as `name__layer.svg` files plus a flattened `name.svg` preview.
 - Anything a historian would find questionable (clothing, flags, ceremony details) goes back to the DFC team for a reference before drawing.
+
+## Events 37 and 38 (added in the content revision)
+
+- **Event 37, W.E.B. Du Bois Is Born (1868)** and **Event 38, Early Life in Great Barrington (1868–1885)** use generic illustrations only (a house, trees, a stone wall, a school, a boy silhouette, books). No face or specific building is depicted.
+- Replace them only with authentic reference material, such as a licensed archival photograph of the Great Barrington school or house, supplied by DFC.
+
+### Update: archival photographs on Events 37 and 38
+
+- **Event 37** now shows the infant-with-mother photograph at its native 165 × 240 px (never enlarged), labelled "Contextual photograph" because it is undated (c. late 1860s–early 1870s) and not a photograph of the birth. Public domain in the US per Wikimedia Commons. A higher-resolution scan from UMass would allow a larger display.
+- **Event 38** now shows the Great Barrington High School Class of 1884 photograph (1506 × 1026, aspect ratio kept). Credit: New York Public Library, as credited by DFC; CC0 is stated only by a third-party NYPL mirror, so **confirm DFC's right to reuse its scan** before publishing.
+- **Not used:** the ca. 1933 Burghardt boyhood-home photograph (UMass Special Collections). No reuse licence was verified, so it stays in `archival-source/` only, and is not in `assets/dfc/`. Add it as a second, clearly labelled "Contextual photograph (later)" once UMass approves.
+- The cartoon scenery sits behind each frame as separate layers; it is hidden on narrow screens like the other photo halos.

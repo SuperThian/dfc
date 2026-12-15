@@ -5,7 +5,7 @@
     "title": "Elizabeth Freeman Passes",
     "date": "December 28, 1829",
     "year": "1829",
-    "category": "Church History",
+    "category": "Black History",
     "paragraphs": [
       "Elizabeth “Mumbet” Freeman, whose 1781 freedom suit helped end slavery in Massachusetts, died in Stockbridge at age 85. Enslaved in the household of Colonel John Ashley, she secured her freedom through a landmark constitutional case and later served as a midwife, nurse, and respected community figure. Du Bois identified Freeman as his great-grandmother, grounding his intellectual lineage in her enduring struggle for justice."
     ],
@@ -18,7 +18,9 @@
     },
     "archives": [
       "[Elizabeth Freeman’s story](https://www.amrevmuseum.org/virtualexhibits/when-women-lost-the-vote-a-revolutionary-story/pages/elizabeth-freeman) — Exhibition; Museum of the American Revolution."
-    ]
+    ],
+    "orig_category": "Church History",
+    "pos": 1
   },
   {
     "id": "event-02",
@@ -26,12 +28,63 @@
     "title": "Louisa M. Burghardt’s Grave",
     "date": "October 9, 1849",
     "year": "1849",
-    "category": "Du Bois",
+    "category": "Black History",
     "paragraphs": [
-      "Louisa M. Burghardt’s grave became the oldest known resting place of a Du Bois ancestor, marking the deep and enduring roots of Black life in Great Barrington. Her legacy reflects the early presence and perseverance of African American families who built the foundation of the community that shaped W. E. B. Du Bois."
+      "Louisa M. Burghardt’s grave became the oldest known resting place of a Du Bois ancestor, marking the deep and enduring roots of Black life in Great Barrington. Her legacy reflects the early presence and perseverance of African American families who built the foundation of the community that shaped W.E.B. Du Bois."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Du Bois",
+    "pos": 2
+  },
+  {
+    "id": "event-37",
+    "num": "37",
+    "title": "W.E.B. Du Bois Is Born",
+    "date": "February 23, 1868",
+    "year": "1868",
+    "category": "W.E.B. Du Bois",
+    "paragraphs": [
+      "W.E.B. Du Bois was born on February 23, 1868, in Great Barrington, Massachusetts, three years after the end of the Civil War. He grew up in the town’s predominantly white community, raised by his mother, Mary."
+    ],
+    "photo": {
+      "url": "assets/dfc/archival/event-37_infant.png",
+      "alt": "Archival photograph of W.E.B. Du Bois as an infant, held by his mother, Mary Silvina Burghardt Du Bois.",
+      "caption": "Contextual photograph: W.E.B. Du Bois as an infant with his mother, Mary Silvina Burghardt Du Bois. Date unknown (estimated late 1860s–early 1870s); not a photograph of the birth itself. Shown at its original small size (165 × 240 px).",
+      "credit": "Unknown photographer · via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WEB_Du_Bois_as_infant.png), from the Du Bois Homesite planning report · Public domain in the US (as marked on Commons).",
+      "source": "https://commons.wikimedia.org/wiki/File:WEB_Du_Bois_as_infant.png"
+    },
+    "archives": [
+      "[About W.E.B. Du Bois](https://www.library.umass.edu/about-w-e-b-du-bois/) — Biography; UMass Amherst Libraries.",
+      "[W.E.B. Du Bois](https://legacyofslavery.harvard.edu/legacy-of-leadership/w-e-b-du-bois/) — Article; Harvard & the Legacy of Slavery Initiative."
+    ],
+    "orig_category": null,
+    "pos": 3
+  },
+  {
+    "id": "event-38",
+    "num": "38",
+    "title": "Early Life in Great Barrington",
+    "date": "1868–1885",
+    "year": "1868",
+    "category": "W.E.B. Du Bois",
+    "paragraphs": [
+      "Du Bois spent his boyhood and youth in Great Barrington, where he attended the town’s integrated public schools. During his high school years, he and his mother attended some services of the A.M.E. Zion society, the congregation that later became the Clinton A.M.E. Zion Church. In 1884 he graduated from Great Barrington High School and wrote a newspaper column about that church community. In 1885 he left Great Barrington for Fisk University in Nashville, Tennessee."
+    ],
+    "photo": {
+      "url": "assets/dfc/archival/event-38_class_1884.webp",
+      "alt": "Group photograph of the Great Barrington High School Class of 1884. W.E.B. Du Bois stands at the far left.",
+      "caption": "Photograph from 1884: Great Barrington High School, Class of 1884. W.E.B. Du Bois stands at the far left.",
+      "credit": "New York Public Library, as credited by [The Du Bois Freedom Center](https://www.duboisfreedomcenter.org/duboisandtheclintonchurch-clintonamezionchurch-theduboisfreedomcenter-1) · 1884 · Identified as CC0 by a [third-party NYPL mirror](https://nypl.getarchive.net/amp/media/great-barrington-high-school-class-of-1884-bda2e6).",
+      "source": "https://www.duboisfreedomcenter.org/duboisandtheclintonchurch-clintonamezionchurch-theduboisfreedomcenter-1"
+    },
+    "archives": [
+      "[Du Bois and the Clinton Church](https://www.duboisfreedomcenter.org/duboisandtheclintonchurch-clintonamezionchurch-theduboisfreedomcenter-1) — Remarks by Kendra T. Field; The Du Bois Freedom Center.",
+      "[W.E.B. Du Bois](https://legacyofslavery.harvard.edu/legacy-of-leadership/w-e-b-du-bois/) — Article; Harvard & the Legacy of Slavery Initiative.",
+      "[W.E.B. Du Bois: timeline](https://plato.stanford.edu/entries/dubois/) — Encyclopedia entry; Stanford Encyclopedia of Philosophy."
+    ],
+    "orig_category": null,
+    "pos": 4
   },
   {
     "id": "event-03",
@@ -39,14 +92,16 @@
     "title": "Elm Street Lot Purchased",
     "date": "November 1, 1881",
     "year": "1881",
-    "category": "Du Bois",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "A $1,500 purchase from Mark and Phoebe Humphrey established a permanent home for faith and community in Great Barrington. The Elm Street site became a center for worship, education, and civic life—laying the foundation for today’s Du Bois Freedom Center."
     ],
     "photo": null,
     "archives": [
       "[The Clinton Church history](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter) — Historic site; Du Bois Freedom Center."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 5
   },
   {
     "id": "event-04",
@@ -54,12 +109,14 @@
     "title": "Rev. J. H. Anderson Arrives",
     "date": "December 10, 1882",
     "year": "1882",
-    "category": "Church History",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "Rev. Anderson’s arrival marked a new phase of pastoral leadership and strengthened spiritual life within the Great Barrington community served by Clinton A.M.E. Zion."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Church History",
+    "pos": 6
   },
   {
     "id": "event-05",
@@ -67,12 +124,14 @@
     "title": "Du Bois Elected Temporary Secretary at Age 15",
     "date": "December 19, 1883",
     "year": "1883",
-    "category": "Church History",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "At just fifteen, Du Bois was elected Temporary Secretary of the Sewing Society when officers were needed to bridge a leadership transition. Biographer David Levering Lewis notes that this early role marked the beginning of Du Bois’s lifelong engagement in organized community life—particularly alongside women who shaped many of the civic spaces that nurtured his development."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Church History",
+    "pos": 7
   },
   {
     "id": "event-06",
@@ -80,14 +139,16 @@
     "title": "Clinton A.M.E. Zion Church Cornerstone",
     "date": "October 6, 1886",
     "year": "1886",
-    "category": "Community",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "The cornerstone of the Clinton A.M.E. Zion Church was laid, symbolizing faith, unity, and resilience in the face of racial exclusion. The church became a spiritual and social center for Great Barrington’s Black community—a lasting testament to collective strength and hope."
     ],
     "photo": null,
     "archives": [
       "[Explore the church’s history](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter) — Historic site; Du Bois Freedom Center."
-    ]
+    ],
+    "orig_category": "Community",
+    "pos": 8
   },
   {
     "id": "event-07",
@@ -95,7 +156,7 @@
     "title": "Church Nears Completion",
     "date": "January 1887",
     "year": "1887",
-    "category": "Church History",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "January 1887 marks the period when the Clinton A.M.E. Zion Church was nearing completion, as reported in the Berkshire Courier. The construction established a permanent church building serving the Black community of Great Barrington, Massachusetts."
     ],
@@ -108,7 +169,9 @@
     },
     "archives": [
       "[History of Clinton A.M.E. Zion Church](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter) — Historic site; Du Bois Freedom Center."
-    ]
+    ],
+    "orig_category": "Church History",
+    "pos": 9
   },
   {
     "id": "event-08",
@@ -116,12 +179,14 @@
     "title": "Railroad Street Fire",
     "date": "October 1896",
     "year": "1896",
-    "category": "Du Bois",
+    "category": "Black History",
     "paragraphs": [
       "A devastating fire destroyed Manuel Mason’s Catering Restaurant, a beloved Black-owned business in Great Barrington. Mason’s perseverance and dignity in the aftermath stood as a reflection of the endurance and determination that defined the early Black Berkshires community."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Du Bois",
+    "pos": 10
   },
   {
     "id": "event-09",
@@ -129,11 +194,11 @@
     "title": "Shirley Graham Du Bois Born",
     "date": "November 11, 1896",
     "year": "1896",
-    "category": "Du Bois",
+    "category": "Black History",
     "paragraphs": [
       "On November 11, 1896, Shirley Graham Du Bois was born in Indianapolis, Indiana. A gifted artist and intellectual, she studied music at Oberlin College and the Sorbonne in Paris, becoming an accomplished composer and playwright. Her opera [Tom-Tom (1932)](https://www.youtube.com/watch?v=yeP_53aGwBA&ab_channel=Caramoor) was among the first by an African American woman to be staged nationally and to feature an all-Black cast, drawing tens of thousands to its Cleveland premiere.",
-      "Over the following decades, she established herself as a novelist, biographer, and cultural worker, publishing widely read books on figures such as Phillis Wheatley, Frederick Douglass, and Paul Robeson that brought Black history to a broader public. In 1951, she married W. E. B. Du Bois, with whom she shared a deep commitment to Pan-Africanism, socialism, and global anti-colonial struggles. Together they lived in Ghana during its early independence years, working alongside Kwame Nkrumah. After W. E. B. Du Bois’s death in 1963, Shirley remained active internationally, spending her later years between Africa, China, and the United States.",
-      "Her legacy extended into academia as well: she became part of the emerging [Afro-American Studies Department at the University of Massachusetts Amherst](https://www.umass.edu/diversity/black-presence-project/shirley-graham-du-bois), where W. E. B. Du Bois’s papers and intellectual influence became foundational to the program. She continued her global advocacy until her death in Beijing in 1977."
+      "Over the following decades, she established herself as a novelist, biographer, and cultural worker, publishing widely read books on figures such as Phillis Wheatley, Frederick Douglass, and Paul Robeson that brought Black history to a broader public. In 1951, she married W.E.B. Du Bois, with whom she shared a deep commitment to Pan-Africanism, socialism, and global anti-colonial struggles. Together they lived in Ghana during its early independence years, working alongside Kwame Nkrumah. After W.E.B. Du Bois’s death in 1963, Shirley remained active internationally, spending her later years between Africa, China, and the United States.",
+      "Her legacy extended into academia as well: she became part of the emerging [Afro-American Studies Department at the University of Massachusetts Amherst](https://www.umass.edu/diversity/black-presence-project/shirley-graham-du-bois), where W.E.B. Du Bois’s papers and intellectual influence became foundational to the program. She continued her global advocacy until her death in Beijing in 1977."
     ],
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Portrait_of_Shirley_Graham.jpg",
@@ -145,7 +210,9 @@
     "archives": [
       "[Tom-Tom (1932) — performance](https://www.youtube.com/watch?v=yeP_53aGwBA) — Video; Caramoor · YouTube.",
       "[Portrait of Shirley Graham, 1946](https://www.loc.gov/item/2004662958/) — Photo archive; Library of Congress."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 11
   },
   {
     "id": "event-10",
@@ -153,12 +220,14 @@
     "title": "Elm Court Parcel Sold to Retire Mortgage",
     "date": "December 21, 1900",
     "year": "1900",
-    "category": "Community",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "Trustees approved the sale of a portion of Elm Court property for $480, enabling the retirement of the church’s mortgage with Great Barrington Savings Bank and securing financial stability for the congregation."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Community",
+    "pos": 12
   },
   {
     "id": "event-11",
@@ -166,14 +235,16 @@
     "title": "Atlanta Race Riot",
     "date": "September 22–24, 1906",
     "year": "1906",
-    "category": "Church History",
+    "category": "Black History",
     "paragraphs": [
-      "Over three days in Atlanta, white mobs—spurred by false newspaper reports—attacked Black neighborhoods, killing dozens and devastating businesses. W. E. B. Du Bois narrowly escaped the violence and later captured the trauma in his powerful work “A Litany at Atlanta.” The riot reinforced his belief in organized resistance and exposed the fragility of America’s promises of equality."
+      "Over three days in Atlanta, white mobs—spurred by false newspaper reports—attacked Black neighborhoods, killing dozens and devastating businesses. W.E.B. Du Bois narrowly escaped the violence and later captured the trauma in his powerful work “A Litany at Atlanta.” The riot reinforced his belief in organized resistance and exposed the fragility of America’s promises of equality."
     ],
     "photo": null,
     "archives": [
       "[1906 Atlanta Race Massacre — archival collection item](https://dlg.usg.edu/record/geh_athpc_1044) — Photo archive; Digital Library of Georgia."
-    ]
+    ],
+    "orig_category": "Church History",
+    "pos": 13
   },
   {
     "id": "event-12",
@@ -181,14 +252,16 @@
     "title": "Du Bois Publishes John Brown",
     "date": "December 2, 1909",
     "year": "1909",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "On the 50th anniversary of John Brown’s execution, W. E. B. Du Bois released his landmark biography John Brown. Du Bois portrayed Brown as a moral revolutionary who confronted slavery as an intolerable evil requiring decisive action—foreshadowing themes that would shape his later scholarship."
+      "On the 50th anniversary of John Brown’s execution, W.E.B. Du Bois released his landmark biography John Brown. Du Bois portrayed Brown as a moral revolutionary who confronted slavery as an intolerable evil requiring decisive action—foreshadowing themes that would shape his later scholarship."
     ],
     "photo": null,
     "archives": [
       "[John Brown, 1909 edition](https://www.loc.gov/item/09024274/) — Digitized book; Library of Congress."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 14
   },
   {
     "id": "event-13",
@@ -196,12 +269,14 @@
     "title": "First Black Scholar to Address the AHA",
     "date": "December 27–31, 1909",
     "year": "1909",
-    "category": "Church History",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "Du Bois made history as the first Black scholar to present at the American Historical Association’s annual meeting. His paper, Reconstruction and Its Benefits, challenged dominant racist interpretations of Reconstruction and anticipated the major arguments later developed in Black Reconstruction in America (1935)."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Church History",
+    "pos": 15
   },
   {
     "id": "event-14",
@@ -209,20 +284,22 @@
     "title": "Du Bois Becomes Editor of The Crisis",
     "date": "January 1910",
     "year": "1910",
-    "category": "Church History",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "W. E. B. Du Bois began his role as editor of The Crisis, the official magazine of the National Association for the Advancement of Colored People (NAACP). Under his editorship, the publication addressed civil rights, politics, and culture in the United States."
+      "W.E.B. Du Bois began his role as editor of The Crisis, the official magazine of the National Association for the Advancement of Colored People (NAACP). Under his editorship, the publication addressed civil rights, politics, and culture in the United States."
     ],
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Motto_web_dubois_original.jpg",
-      "alt": "W. E. B. Du Bois, photographed circa 1911, around the early years of The Crisis.",
-      "caption": "W. E. B. Du Bois, photographed circa 1911, around the early years of The Crisis.",
+      "alt": "W.E.B. Du Bois, photographed circa 1911, around the early years of The Crisis.",
+      "caption": "W.E.B. Du Bois, photographed circa 1911, around the early years of The Crisis.",
       "credit": "Addison N. Scurlock · National Portrait Gallery, via Wikimedia Commons. [Image source ↗](https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg)",
       "source": "https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg"
     },
     "archives": [
       "[The Crisis — digitized issues](https://onlinebooks.library.upenn.edu/webbin/serial?id=crisisnaacp) — Magazine archive; University of Pennsylvania Libraries."
-    ]
+    ],
+    "orig_category": "Church History",
+    "pos": 16
   },
   {
     "id": "event-15",
@@ -230,15 +307,17 @@
     "title": "Du Bois Launches The Crisis",
     "date": "November 1910",
     "year": "1910",
-    "category": "Church History",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "In November 1910, W. E. B. Du Bois launched [The Crisis, the official magazine of the NAACP](https://naacp.org/find-resources/history-explained/history-crisis), serving as its editor until 1934. Under his leadership, the magazine became one of the most influential Black publications of the 20th century, combining political commentary, investigative journalism, literature, and art. [The Crisis](https://onlinebooks.library.upenn.edu/webbin/serial?id=crisisnaacp) gave voice to issues of racial injustice, promoted civil rights campaigns, and published works by writers such as Langston Hughes, Countee Cullen, and Zora Neale Hurston, making it a central platform of the Harlem Renaissance and the broader struggle for Black equality."
+      "In November 1910, W.E.B. Du Bois launched [The Crisis, the official magazine of the NAACP](https://naacp.org/find-resources/history-explained/history-crisis), serving as its editor until 1934. Under his leadership, the magazine became one of the most influential Black publications of the 20th century, combining political commentary, investigative journalism, literature, and art. [The Crisis](https://onlinebooks.library.upenn.edu/webbin/serial?id=crisisnaacp) gave voice to issues of racial injustice, promoted civil rights campaigns, and published works by writers such as Langston Hughes, Countee Cullen, and Zora Neale Hurston, making it a central platform of the Harlem Renaissance and the broader struggle for Black equality."
     ],
     "photo": null,
     "archives": [
       "[First issue of The Crisis](https://www.loc.gov/exhibits/naacp/founding-and-early-years.html) — Magazine archive; Library of Congress.",
       "[The covers of The Crisis](https://nmaahc.si.edu/explore/stories/the-crisis) — Digital exhibit; Smithsonian NMAAHC."
-    ]
+    ],
+    "orig_category": "Church History",
+    "pos": 17
   },
   {
     "id": "event-16",
@@ -246,14 +325,16 @@
     "title": "Church Property Conveyed for New Sanctuary",
     "date": "December 23, 1914",
     "year": "1914",
-    "category": "Community",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "Congregants transferred church property to Warren H. Davis in exchange for constructing a new sanctuary and parsonage near Dewey School, signaling community growth and renewed investment in shared worship space."
     ],
     "photo": null,
     "archives": [
       "[Explore the church’s history](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter) — Historic site; Du Bois Freedom Center."
-    ]
+    ],
+    "orig_category": "Community",
+    "pos": 18
   },
   {
     "id": "event-17",
@@ -261,12 +342,14 @@
     "title": "Du Bois Resigns from the NAACP",
     "date": "January 1934",
     "year": "1934",
-    "category": "Church History",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "January 1934 marks the resignation of W. E. B. Du Bois from the NAACP after more than two decades of leadership and involvement, reflecting a transition in his professional and organizational affiliations."
+      "January 1934 marks the resignation of W.E.B. Du Bois from the NAACP after more than two decades of leadership and involvement, reflecting a transition in his professional and organizational affiliations."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Church History",
+    "pos": 19
   },
   {
     "id": "event-18",
@@ -274,12 +357,14 @@
     "title": "Final Parsonage Cost Recorded",
     "date": "December 11, 1939",
     "year": "1939",
-    "category": "Community",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "Financial records confirmed the completed cost of the parsonage at $2,794.41, reflecting decades of sustained effort to support pastoral housing and community infrastructure."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Community",
+    "pos": 20
   },
   {
     "id": "event-19",
@@ -287,12 +372,14 @@
     "title": "Special Meeting Addresses Racial Attitudes",
     "date": "December 23, 1945",
     "year": "1945",
-    "category": "Community",
+    "category": "Black History",
     "paragraphs": [
       "Amid shifting postwar social dynamics, a special meeting confronted white attitudes toward Black residents—an early example of community-level dialogue on race and equity in Great Barrington."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Community",
+    "pos": 21
   },
   {
     "id": "event-20",
@@ -300,14 +387,16 @@
     "title": "Church Renovations Begin",
     "date": "January 19, 1947",
     "year": "1947",
-    "category": "Du Bois",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "On January 19, 1947, renovation work began to convert the cellar of the Clinton A.M.E. Zion Church into a functional basement, expanding the building’s usable space for congregational and community purposes."
     ],
     "photo": null,
     "archives": [
       "[The Clinton Church history](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter) — Historic site; Du Bois Freedom Center."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 22
   },
   {
     "id": "event-21",
@@ -315,14 +404,16 @@
     "title": "“An Appeal to the World”",
     "date": "October 23, 1947",
     "year": "1947",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "On behalf of the NAACP, W. E. B. Du Bois submitted “An Appeal to the World” to the United Nations, denouncing racial injustice in the United States as a violation of human rights. This landmark action positioned the struggle for racial equality within the global movement for justice and peace."
+      "On behalf of the NAACP, W.E.B. Du Bois submitted “An Appeal to the World” to the United Nations, denouncing racial injustice in the United States as a violation of human rights. This landmark action positioned the struggle for racial equality within the global movement for justice and peace."
     ],
     "photo": null,
     "archives": [
       "[An Appeal to the World, 1947](https://www.loc.gov/exhibits/naacp/world-war-ii-and-the-post-war-years.html#obj11) — Document; Library of Congress · NAACP Records."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 23
   },
   {
     "id": "event-22",
@@ -330,12 +421,14 @@
     "title": "Du Bois Resigns from the NAACP",
     "date": "October 28, 1948",
     "year": "1948",
-    "category": "Church History",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "Du Bois resigned from the NAACP for the second and final time, choosing to devote his energy to Pan-Africanism and global liberation. His decision marked a turning point toward a broader vision of freedom that transcended national boundaries."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Church History",
+    "pos": 24
   },
   {
     "id": "event-23",
@@ -343,12 +436,14 @@
     "title": "Jolly Club #12",
     "date": "November 6, 1948",
     "year": "1948",
-    "category": "Community",
+    "category": "Black History",
     "paragraphs": [
       "Led by Mrs. Pinkie Brooks, Jolly Club #12 fostered fellowship, service, and joy in post-war Great Barrington—strengthening community bonds and celebrating Black woman leadership."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Community",
+    "pos": 25
   },
   {
     "id": "event-24",
@@ -356,12 +451,14 @@
     "title": "Edna Dixon Hardy’s Wedding",
     "date": "October 13, 1949",
     "year": "1949",
-    "category": "Community",
+    "category": "Black History",
     "paragraphs": [
       "Edna Dixon Hardy became the first Black woman in Berkshire County to have her wedding featured in the Berkshire Courier. The publication of her photo and story represented a quiet yet powerful act of recognition and equality during a time of limited Black visibility in local media."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Community",
+    "pos": 26
   },
   {
     "id": "event-25",
@@ -369,12 +466,14 @@
     "title": "Fire Damages Church Basement",
     "date": "November 4, 1954",
     "year": "1954",
-    "category": "Community",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "A fire damaged the church basement and kitchen ($500) in 1954, but the community rebuilt—turning loss into renewal. Faith and solidarity kept the doors open and the mission alive."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Community",
+    "pos": 27
   },
   {
     "id": "event-26",
@@ -382,12 +481,14 @@
     "title": "Watch Night Fire Damages Parsonage",
     "date": "December 31, 1954",
     "year": "1954",
-    "category": "Du Bois",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "A second fire during Watch Night services caused significant damage to the basement and parsonage, challenging the congregation yet again as it rebuilt its sacred spaces."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Du Bois",
+    "pos": 28
   },
   {
     "id": "event-27",
@@ -395,7 +496,7 @@
     "title": "Offering Supports Montgomery Bus Boycott",
     "date": "December 4, 1955",
     "year": "1955",
-    "category": "Du Bois",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "In a powerful act of solidarity with the growing Civil Rights Movement, the congregation contributed $19.59 to support those resisting segregation during the Montgomery Bus Boycott."
     ],
@@ -403,7 +504,9 @@
     "archives": [
       "[Montgomery Bus Boycott](https://www.nps.gov/articles/montgomery-bus-boycott.htm) — Digital exhibit; National Park Service.",
       "[Civil rights era exhibition](https://loc.gov/exhibits/civil-rights-act/civil-rights-era.html) — Photo archive; Library of Congress."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 29
   },
   {
     "id": "event-28",
@@ -411,30 +514,34 @@
     "title": "Civil Rights Act Signed",
     "date": "September 9, 1957",
     "year": "1957",
-    "category": "Du Bois",
+    "category": "Black History",
     "paragraphs": [
       "President Dwight D. Eisenhower signed the Civil Rights Act of 1957—the first civil rights legislation since Reconstruction. Designed to protect African American voting rights, especially in the segregated South, it created the Civil Rights Division in the Department of Justice and the U.S. Commission on Civil Rights. Though limited in enforcement, it marked a turning point and paved the way for the sweeping civil rights laws of the 1960s."
     ],
     "photo": null,
     "archives": [
       "[Civil Rights Act of 1957](https://www.govinfo.gov/app/details/COMPS-340) — Document; U.S. Government Publishing Office."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 30
   },
   {
     "id": "event-29",
     "num": "29",
-    "title": "Anniversary of the Passing of W. E. B. Du Bois",
+    "title": "W.E.B. Du Bois Passes Away",
     "date": "August 27, 1963",
     "year": "1963",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "August 27 marks the anniversary of the death of Dr. W. E. B. Du Bois, one of the most influential intellectuals and freedom fighters of the 20th century. He died in Accra, Ghana, at the age of 95, where he had spent the final years of his life in exile, invited by President Kwame Nkrumah to work on the [Encyclopedia Africana](https://www.blackpast.org/african-american-history/w-e-b-dubois-and-making-encyclopedia-africana-1909-1963/)."
+      "Dr. W.E.B. Du Bois, one of the most influential intellectuals and freedom fighters of the 20th century, died on August 27, 1963, in Accra, Ghana, at the age of 95. He had spent the final years of his life in exile, invited by President Kwame Nkrumah to work on the [Encyclopedia Africana](https://www.blackpast.org/african-american-history/w-e-b-dubois-and-making-encyclopedia-africana-1909-1963/)."
     ],
     "photo": null,
     "archives": [
       "[Portrait of W. E. B. Du Bois, 1946](https://www.loc.gov/item/2004662838/) — Photo archive; Library of Congress.",
       "[The making of Encyclopedia Africana](https://www.blackpast.org/african-american-history/w-e-b-dubois-and-making-encyclopedia-africana-1909-1963/) — Article; BlackPast."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 31
   },
   {
     "id": "event-30",
@@ -442,7 +549,7 @@
     "title": "March on Washington for Jobs and Freedom",
     "date": "August 28, 1963",
     "year": "1963",
-    "category": "Civil Rights",
+    "category": "Black History",
     "paragraphs": [
       "His passing occurred on the eve of the historic Civil Rights March on Washington for Jobs and Freedom, at which Roy Wilkins, Executive Secretary of the NAACP, addressed the 250,000 people gathered at the Lincoln Memorial and proclaimed: “[At the dawn of the 20th century, his was the voice that was calling to you to gather here today in this cause.](https://www.youtube.com/watch?v=W98BAu5w8AM&ab_channel=MotownRecords)”"
     ],
@@ -456,7 +563,9 @@
     "archives": [
       "[March on Washington — original recording link (8:30)](https://www.youtube.com/watch?v=W98BAu5w8AM&t=510s) — Video; Motown Records · YouTube.",
       "[March on Washington photographs](https://www.loc.gov/item/2021640337/) — Photo archive; Library of Congress."
-    ]
+    ],
+    "orig_category": "Civil Rights",
+    "pos": 32
   },
   {
     "id": "event-31",
@@ -464,9 +573,9 @@
     "title": "Du Bois Given a State Funeral in Ghana",
     "date": "August 29–30, 1963",
     "year": "1963",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
-      "W. E. B. Du Bois was honored with [a state funeral in Ghana on August 29 and 30, 1963,](https://credo.library.umass.edu/view/full/mums312-i0790) just days after his death. The [ceremonies](https://credo.library.umass.edu/view/full/mums312-b277-i029) reflected the [high regard in which he was held](https://credo.library.umass.edu/view/full/mums312-b156-i262) across Africa and the African diaspora. Ghanaian President Kwame Nkrumah, who had welcomed Du Bois as a citizen and collaborator, [delivered a powerful eulogy](https://credo.library.umass.edu/view/pageturn/mums312-b160-i098/#page/3/mode/1up) calling him a “citizen of the world” and a “great African patriot” whose life was devoted to the liberation of oppressed people.",
+      "W.E.B. Du Bois was honored with [a state funeral in Ghana on August 29 and 30, 1963,](https://credo.library.umass.edu/view/full/mums312-i0790) just days after his death. The [ceremonies](https://credo.library.umass.edu/view/full/mums312-b277-i029) reflected the [high regard in which he was held](https://credo.library.umass.edu/view/full/mums312-b156-i262) across Africa and the African diaspora. Ghanaian President Kwame Nkrumah, who had welcomed Du Bois as a citizen and collaborator, [delivered a powerful eulogy](https://credo.library.umass.edu/view/pageturn/mums312-b160-i098/#page/3/mode/1up) calling him a “citizen of the world” and a “great African patriot” whose life was devoted to the liberation of oppressed people.",
       "Dignitaries, scholars, and freedom fighters from across the globe attended the funeral, which was both a political and spiritual affirmation of Du Bois’s lifelong struggle for human rights, Black dignity, and Pan-African unity. His burial in Accra marked a final symbolic homecoming to the African continent. Today, the [W. E. B. Du Bois Centre for Pan-African Culture](https://webduboiscentreaccra.ghana-net.com/), located at his former home and burial site, continues to serve as a place of research, remembrance, and pilgrimage for those carrying forward his legacy."
     ],
     "photo": null,
@@ -474,7 +583,9 @@
       "[State funeral in Ghana](https://credo.library.umass.edu/view/full/mums312-i0790) — Photo archive; UMass Amherst · Credo.",
       "[Funeral ceremonies](https://credo.library.umass.edu/view/full/mums312-b277-i029) — Photo archive; UMass Amherst · Credo.",
       "[Kwame Nkrumah’s eulogy](https://credo.library.umass.edu/view/pageturn/mums312-b160-i098/#page/3/mode/1up) — Document; UMass Amherst · Credo."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 33
   },
   {
     "id": "event-32",
@@ -482,7 +593,7 @@
     "title": "Du Bois Homesite Dedicated",
     "date": "October 18, 1969",
     "year": "1969",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "The W. E. B. Du Bois Homesite in Great Barrington was dedicated in a ceremony led by Julian Bond and Ossie Davis. Despite local resistance, the dedication honored Du Bois’s legacy and affirmed his enduring importance to American and global history."
     ],
@@ -490,7 +601,9 @@
     "archives": [
       "[Du Bois Boyhood Homesite](https://www.umass.edu/du-bois/homesite) — Historic site; UMass Amherst.",
       "[National historic landmark](https://www.nps.gov/places/massachusetts-web-du-bois-boyhood-homesite-great-barrington.htm) — Historic site; National Park Service."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 34
   },
   {
     "id": "event-33",
@@ -498,14 +611,16 @@
     "title": "W. E. B. Du Bois Papers at UMass Opened",
     "date": "September 19, 1980",
     "year": "1980",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "Seventeen years after Du Bois’s death, the University of Massachusetts Amherst officially opened his papers to the public. Secured through efforts led by Chancellor Randolph Bromery in the 1970s, the collection brought Du Bois’s intellectual legacy to Western Massachusetts. Today, the archive remains a cornerstone for scholars of Black history and thought."
     ],
     "photo": null,
     "archives": [
       "[W. E. B. Du Bois Papers](https://www.library.umass.edu/about-w-e-b-du-bois/) — Digital archive; UMass Amherst Libraries."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 35
   },
   {
     "id": "event-34",
@@ -513,12 +628,14 @@
     "title": "Du Bois River Garden Dedicated",
     "date": "September 28, 1980",
     "year": "1980",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "In Great Barrington, the W. E. B. Du Bois River Garden Park was dedicated at the First Congregational Church, with Dr. David Graham Du Bois delivering the keynote. Du Bois often evoked rivers as symbols of justice and freedom—“born by a golden river,” he wrote of the Housatonic near his birthplace. The River Garden honors that vision, linking racial justice with environmental justice."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Du Bois",
+    "pos": 36
   },
   {
     "id": "event-35",
@@ -526,12 +643,14 @@
     "title": "Edna Wilks Day Established",
     "date": "December 12, 1982",
     "year": "1982",
-    "category": "Civil Rights",
+    "category": "Clinton A.M.E. Zion Church",
     "paragraphs": [
       "Edna Wilks was honored for more than forty years of service to the church, her recognition becoming an annual December tradition until her passing in 1997."
     ],
     "photo": null,
-    "archives": []
+    "archives": [],
+    "orig_category": "Civil Rights",
+    "pos": 37
   },
   {
     "id": "event-36",
@@ -539,13 +658,15 @@
     "title": "W. E. B. Du Bois Library Named",
     "date": "October 5, 1994",
     "year": "1994",
-    "category": "Du Bois",
+    "category": "W.E.B. Du Bois",
     "paragraphs": [
       "The University of Massachusetts Amherst renamed its main library the W. E. B. Du Bois Library, commemorating his intellectual legacy and lifelong pursuit of truth. The renaming recognized Du Bois not only as a scholar but as one of the most profound thinkers in American history."
     ],
     "photo": null,
     "archives": [
       "[Naming of the Du Bois Library](https://www.umass.edu/diversity/black-presence-project/web-du-bois) — Digital exhibit; UMass Amherst."
-    ]
+    ],
+    "orig_category": "Du Bois",
+    "pos": 38
   }
 ]

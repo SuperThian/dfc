@@ -45,12 +45,30 @@ assert sum(len(e['archives']) for e in events)==28
 from collections import Counter
 cat_counts=Counter(e['category'] for e in events)
 assert cat_counts=={'Church History':10,'Du Bois':16,'Community':8,'Civil Rights':2}, cat_counts
-chapters=[('Roots & Foundations','1829–1896',0,9,'#FBF5E7'),('Ideas & Institutions','1900–1939',9,18,'#F4E6CD'),('Community & Change','1945–1957',18,28,'#E8ECE4'),('A Living Legacy','1963–1994',28,36,'#353831')]
-colors={'Church History':'#EC6E56','Du Bois':'#FFA62B','Community':'#4A90A4','Civil Rights':'#7B68C8'}
-dimensions={'event-01':(667,921),'event-07':(2500,1667),'event-09':(588,802),'event-14':(1131,1613),'event-30':(588,458)}
+import revisions
+(SRC/'expected-original.json').write_text(json.dumps(events,ensure_ascii=False,indent=2),encoding='utf-8')
+events=revisions.apply(events)
+for _e in events:
+    if _e['photo'] and _e['photo']['url'].startswith('__ASSETS__'): _e['photo']=dict(_e['photo'],url=ASSETS+_e['photo']['url'][10:])
+assert len(events)==38
+cat_counts=Counter(e['category'] for e in events)
+assert cat_counts=={'Black History':10,'W.E.B. Du Bois':16,'Clinton A.M.E. Zion Church':12}, cat_counts  # 'Others' is offered in Explore but empty
+EV={e['id']:e for e in events}
+START=revisions.START_YEAR_1868
+FIRST=EV['event-37'] if START else EV['event-01']
+FIRST_YEAR=FIRST['year']; LAST_YEAR='1994'; SPAN=int(LAST_YEAR)-int(FIRST_YEAR)
+chapters=[('Roots & Foundations',FIRST_YEAR+'–1896',0,9,'#FBF5E7'),('Ideas & Institutions','1900–1939',9,18,'#F4E6CD'),('Community & Change','1945–1957',18,28,'#E8ECE4'),('A Living Legacy','1963–1994',28,36,'#353831')]
+colors=revisions.COLORS
+CH_RANGES=[(1,9),(10,18),(19,28),(29,36)]  # original event numbers per chapter; 37/38 join chapter 1
+def chapter_of(e):
+    n=int(e['num'])
+    if n>=37: return 0
+    return next(i for i,(a,b) in enumerate(CH_RANGES) if a<=n<=b)
+dimensions={'event-01':(667,921),'event-07':(2500,1667),'event-09':(588,802),'event-14':(1131,1613),'event-30':(588,458),'event-37':(165,240),'event-38':(1506,1026)}
+NATIVE={'event-37':165}
 logo='https://images.squarespace-cdn.com/content/v1/627ed852513c57015d1be779/11d758e8-49eb-42ba-97f0-4307665b8dfb/CROPPED+Logo_Color.png?format=1500w'
-hero=events[6]['photo']
-intro='A visual record of key moments in the history of W. E. B. Du Bois, the Clinton A.M.E. Zion Church, and the Black community of Great Barrington.'
+hero=EV['event-07']['photo']
+intro='A visual record of key moments in the history of W.E.B. Du Bois, the Clinton A.M.E. Zion Church, and the Black community of Great Barrington.'
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">'
 # DFC-inspired "sun": segmented ring + disc + shaded half. Flat fills only (no ids) so copies never collide.
 SUN='<svg class="dfc-sun" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><circle class="s-ring" cx="300" cy="300" r="262" fill="none" stroke-width="40" stroke-dasharray="29.4 16.3"/><circle class="s-disc" cx="300" cy="300" r="206"/><path class="s-half" d="M300 94A206 206 0 0 1 300 506Z"/></svg>'
@@ -122,6 +140,11 @@ def scaled(it, k, kids=False):
     x = max(-1.5, min(x, 101.5 - w)) if w < 100 else it['x']
     it['x'], it['w'] = round(x, 2), round(w, 2)
     return it
+def sqs(url, widths=(500, 750, 1000, 1500, 2500)):
+    if 'images.squarespace-cdn.com' in url: return ', '.join(f'{url}?format={w}w {w}w' for w in widths)
+    m = re.match(r'(https://upload\.wikimedia\.org/wikipedia/commons)/(\w/\w\w)/(Motto_web_dubois_original\.jpg)$', url)
+    if m: return ', '.join(f'{m[1]}/thumb/{m[2]}/{m[3]}/{w}px-{m[3]} {w}w' for w in (500, 960))
+    return ''
 def render_items(items, ar, label, idx, k=1.0):
     out = []
     for n, it in enumerate(items):
@@ -139,7 +162,8 @@ def render_items(items, ar, label, idx, k=1.0):
         ist = ''
         if it['rot'] or it['flip']:
             ist = f' style="{"rotate:%sdeg;" % it["rot"] if it["rot"] else ""}{"scale:-1 1;" if it["flip"] else ""}"'
-        out.append(f'<span class="dfc-it" data-fx="{it["fx"]}" style="{st}"><img src="{ASSETS}{it["a"]}.{'webp' if it["a"].startswith('master/') else 'svg'}" alt="" width="{int(w0)}" height="{int(h0)}" loading="lazy" decoding="async"{ist}></span>')
+        ss = f' srcset="{ASSETS}{it["a"]}_s.webp 640w, {ASSETS}{it["a"]}.webp 1100w" sizes="(max-width:900px) 92vw, 620px"' if it['a'].startswith('master/') else ''
+        out.append(f'<span class="dfc-it" data-fx="{it["fx"]}" style="{st}"><img src="{ASSETS}{it["a"]}.{'webp' if it["a"].startswith('master/') else 'svg'}"{ss} alt="" width="{int(w0)}" height="{int(h0)}" loading="lazy" decoding="async"{ist}></span>')
     return ''.join(out)
 def render_stage(n):
     sc = SCENES[n]; lay = sc['layout']; ar = sc.get('ar') or STAGE_AR[lay]
@@ -160,50 +184,56 @@ def train(cls=''):
 RAIL = {1: ('1900', 'Ideas & Institutions', 'master/main_street'), 2: ('1945', 'Community & Change', 'master/hillside'), 3: ('1963', 'A Living Legacy', 'master/town_street')}
 def rail(i):
     yr, name, bg = RAIL[i]
-    return (f'<div class="dfc-rail" aria-hidden="true" data-bg="{bg.split("/")[1]}"><div class="dfc-rail-scene" style="background-image:url({ASSETS}{bg}.webp)"></div>'
+    return (f'<div class="dfc-rail" aria-hidden="true" data-bg="{bg.split("/")[1]}"><div class="dfc-rail-scene" style="--bg:url({ASSETS}{bg}.webp);--bgm:url({ASSETS}{bg}_m.webp)"></div>'
             f'<div class="dfc-rail-line"></div>{train()}<div class="dfc-rail-sign"><b>Next stop</b><span>{yr}</span><em>{esc(name)}</em></div></div>')
 nav=''.join(f'<a href="#dfc-chapter-{i+1}" data-chapter-link="{i+1}"><span>0{i+1}</span> {esc(c[0])}</a>' for i,c in enumerate(chapters))
-ribbon_words=['1829','Historical Chronology','Great Barrington','1994','W. E. B. Du Bois','Clinton A.M.E. Zion','Freedom','Reflect. Remember.']
+ribbon_words=['1829','Historical Timeline','Great Barrington','1994','W.E.B. Du Bois','Clinton A.M.E. Zion','Freedom','Reflect. Remember.']
 def ribbon(shift):
     ws=ribbon_words[shift:]+ribbon_words[:shift]
     one=''.join(f'<span>{esc(w)}</span><i></i>' for w in ws)
     return '<div class="dfc-ribbon-track">'+one+one+'</div>'
 def float_card(ev,x,y,w,r,depth,k):
     p=ev['photo']
-    return f'<div class="dfc-float" style="--x:{x};--y:{y};--w:{w};--r:{r}deg;--depth:{depth};--k:{k}"><div class="dfc-float-m"><span class="dfc-float-in"><img src="{esc(p["url"])}" alt="" loading="lazy" decoding="async"><b>{ev["year"]}</b></span></div></div>'
+    return f'<div class="dfc-float" style="--x:{x};--y:{y};--w:{w};--r:{r}deg;--depth:{depth};--k:{k}"><div class="dfc-float-m"><span class="dfc-float-in"><img src="{esc(p["url"])}"{(' srcset="'+esc(sqs(p["url"],(500,))) +'" sizes="250px"') if 'squarespace' in p["url"] else ''} alt="" loading="lazy" decoding="async"><b>{ev["year"]}</b></span></div></div>'
 floats=''.join([
- float_card(events[13],'53%','14%','clamp(120px,13.5vw,215px)',4,-26,0),
- float_card(events[0],'71%','21%','clamp(110px,11.5vw,185px)',-5,38,1),
- float_card(events[29],'80%','46%','clamp(140px,15vw,250px)',3,-52,2),
- float_card(events[8],'62%','50%','clamp(100px,10.4vw,168px)',-3,24,3)])
+ float_card(EV['event-14'],'53%','14%','clamp(120px,13.5vw,215px)',4,-26,0),
+ float_card(EV['event-01'],'71%','21%','clamp(110px,11.5vw,185px)',-5,38,1),
+ float_card(EV['event-30'],'80%','46%','clamp(140px,15vw,250px)',3,-52,2),
+ float_card(EV['event-09'],'62%','50%','clamp(100px,10.4vw,168px)',-3,24,3)])
 parts=[f'''{FONTS}<div id="dfc-history-motion" lang="en">
-<a class="dfc-skip" href="#event-01">Skip to historical events</a>
+<a class="dfc-skip" href="#{FIRST['id']}">Skip to historical events</a>
 <header class="dfc-hero" id="dfc-top">
- <div class="dfc-hero-image"><img src="{esc(hero['url'])}" alt="" width="2500" height="1667" fetchpriority="high"></div>
+ <div class="dfc-hero-image"><img src="{esc(hero['url'])}"{(' srcset="'+esc(sqs(hero['url']))+'" sizes="100vw"') if sqs(hero['url']) else ''} alt="" width="2500" height="1667" fetchpriority="high"></div>
  <div class="dfc-hero-sun" aria-hidden="true">{SUN}</div>
  <div class="dfc-floats" aria-hidden="true">{floats}</div>
  <div class="dfc-grain" aria-hidden="true"></div>
  <div class="dfc-hero-top"><img class="dfc-logo" src="{esc(logo)}" width="1500" height="938" alt="The Du Bois Freedom Center"><span class="dfc-eyebrow">Great Barrington, Massachusetts</span></div>
  <div class="dfc-hero-copy"><p class="dfc-eyebrow">An ongoing story of freedom</p>
- <h1><span class="dfc-line">Historical</span><span class="dfc-line"><em>Chronology</em><span class="dfc-title-dot" aria-hidden="true">.</span></span></h1>
- <div class="dfc-hero-bottom"><div class="dfc-hero-bottom-l"><p class="dfc-hero-range"><span class="dfc-range-text">1829–1994</span><span class="dfc-odo" data-odo="1829" aria-hidden="true"></span><i aria-hidden="true"></i><span class="dfc-odo" data-odo="1994" aria-hidden="true"></span></p><p>{intro}</p></div>
- <a class="dfc-begin" href="#event-01"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path id="dfc-ring-path" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" fill="none"/><text><textPath href="#dfc-ring-path" textLength="283" lengthAdjust="spacing">Begin the journey • Begin the journey • </textPath></text></svg><span class="dfc-sr">Begin the journey</span><span class="dfc-arrow" aria-hidden="true">↓</span></a></div></div>
+ <h1><span class="dfc-line">Historical</span><span class="dfc-line"><em>Timeline</em><span class="dfc-title-dot" aria-hidden="true">.</span></span></h1>
+ <div class="dfc-hero-bottom"><div class="dfc-hero-bottom-l"><p class="dfc-hero-range"><span class="dfc-range-text">{FIRST_YEAR}–1994</span><span class="dfc-odo" data-odo="{FIRST_YEAR}" aria-hidden="true"></span><i aria-hidden="true"></i><span class="dfc-odo" data-odo="1994" aria-hidden="true"></span></p><p>{intro}</p></div>
+ <a class="dfc-begin" href="#{FIRST['id']}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path id="dfc-ring-path" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" fill="none"/><text><textPath href="#dfc-ring-path" textLength="283" lengthAdjust="spacing">Begin the journey • Begin the journey • </textPath></text></svg><span class="dfc-sr">Begin the journey</span><span class="dfc-arrow" aria-hidden="true">↓</span></a></div></div>
  <p class="dfc-hero-credit">Clinton A.M.E. Zion Church interior, 2015 · Later documentation.<br><a href="{esc(hero['source'])}">The Du Bois Freedom Center · Image source ↗</a></p>
 </header>
-<section class="dfc-depart" aria-labelledby="dfc-depart-title"><div class="dfc-dp-bg" aria-hidden="true"><img src="{ASSETS}master/moonlit.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><i class="dfc-dp-fade" aria-hidden="true"></i><i class="dfc-dp-stars" aria-hidden="true"></i>
-<div class="dfc-dp-copy"><p class="dfc-eyebrow">All aboard / 1829 → 1994</p><h2 id="dfc-depart-title">Travel forward<br>through <em>165 years</em>.</h2><p class="dfc-dp-sub">Four chapters, thirty-six moments. Ride from the beginning, or step off at any stop.</p></div>
+<section class="dfc-depart" aria-labelledby="dfc-depart-title"><div class="dfc-dp-bg" aria-hidden="true"><img src="{ASSETS}master/moonlit.webp" srcset="{ASSETS}master/moonlit_m.webp 900w, {ASSETS}master/moonlit.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><i class="dfc-dp-fade" aria-hidden="true"></i><i class="dfc-dp-stars" aria-hidden="true"></i>
+<div class="dfc-dp-copy"><p class="dfc-eyebrow">All aboard / {FIRST_YEAR} → 1994</p><h2 id="dfc-depart-title">Travel forward<br>through <em>{SPAN} years</em>.</h2><p class="dfc-dp-sub">Four chapters, thirty-six moments. Ride from the beginning, or step off at any stop.</p></div>
 <div class="dfc-dp-rail" aria-hidden="true"><div class="dfc-rail-line"></div>{train('dfc-train-lead')}</div>
 <ol class="dfc-stops">'''+''.join(f'<li><a href="#dfc-chapter-{i+1}"><span class="n">0{i+1}</span><span class="t">{esc(c[0])}</span><span class="y">{c[1]}</span></a></li>' for i,c in enumerate(chapters))+f'''</ol></section>
 <div class="dfc-journey" id="dfc-journey">
- <nav class="dfc-nav" aria-label="Historical journey"><div class="dfc-nav-inner"><div class="dfc-yearbox"><span class="dfc-active-year" aria-label="Active year">1829</span><span class="dfc-odo" data-odo="1829" aria-hidden="true"></span></div><div class="dfc-chapter-links">{nav}</div><button type="button" class="dfc-tour dfc-js" aria-pressed="false"><span class="dfc-tfull">Start tour</span><span class="dfc-tshort">Tour</span><span aria-hidden="true">▶</span></button><button type="button" class="dfc-explore dfc-js" aria-haspopup="dialog" aria-controls="dfc-finder" aria-expanded="false">Explore <span aria-hidden="true">↗</span></button><a class="dfc-nojs" href="#dfc-index">Event index ↓</a></div><div class="dfc-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></nav>
+ <nav class="dfc-nav" aria-label="Historical journey"><div class="dfc-nav-inner"><div class="dfc-yearbox"><span class="dfc-active-year" aria-label="Active year">{FIRST_YEAR}</span><span class="dfc-odo" data-odo="{FIRST_YEAR}" aria-hidden="true"></span></div><div class="dfc-chapter-links">{nav}</div><button type="button" class="dfc-tour dfc-js" aria-pressed="false"><span class="dfc-tfull">Start tour</span><span class="dfc-tshort">Tour</span><span aria-hidden="true">▶</span></button><button type="button" class="dfc-explore dfc-js" aria-haspopup="dialog" aria-controls="dfc-finder" aria-expanded="false">Explore <span aria-hidden="true">↗</span></button><a class="dfc-nojs" href="#dfc-index">Event index ↓</a></div><div class="dfc-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></nav>
  <div class="dfc-reading-tools dfc-js"><span>Choose how to read</span><div><button type="button" class="dfc-view" aria-pressed="false">Archive view</button><button type="button" class="dfc-motion" aria-pressed="false">Reduce motion</button></div></div>
- <div class="dfc-story" role="region" aria-label="Historical chronology"><div class="dfc-spine" aria-hidden="true"><span class="dfc-spine-fill"></span></div>''']
+ <div class="dfc-story" role="region" aria-label="Historical timeline"><div class="dfc-spine" aria-hidden="true"><span class="dfc-spine-fill"></span></div>''']
 photo_index=0
 for i,(title,years,start,end,color) in enumerate(chapters):
     y0,y1=years.split('–')
     if i in RAIL: parts.append(rail(i))
     parts.append(f'<section class="dfc-chapter dfc-chapter-{i+1}" id="dfc-chapter-{i+1}" data-chapter="{i+1}" data-ground="{color}" tabindex="-1" aria-labelledby="dfc-chapter-title-{i+1}"><header class="dfc-chapter-heading"><div class="dfc-chapter-bg" aria-hidden="true"><span class="dfc-chapter-num">0{i+1}</span><div class="dfc-chapter-sun">{SUN}</div></div>{scene(i)}<p class="dfc-eyebrow">Chapter 0{i+1} <span> / {years}</span></p><h2 id="dfc-chapter-title-{i+1}">{esc(title)}</h2><div class="dfc-range" aria-hidden="true"><span>{y0}</span><i></i><span>{y1}</span></div></header>')
-    for e in events[start:end]:
+    chev=[e for e in events if chapter_of(e)==i]
+    pre=[e for e in chev if START and e['id'] in revisions.PRELUDE_IDS]
+    main=[e for e in chev if e not in pre]
+    if pre:
+        parts.append(f'<details class="dfc-roots" id="dfc-roots" open><summary><span class="dfc-roots-k">Historical roots</span><span class="dfc-roots-t">Before {FIRST_YEAR}: '+' · '.join(f'{esc(e["title"])} ({e["year"]})' for e in pre)+'</span><span class="dfc-roots-b" aria-hidden="true"></span></summary>')
+    for e in pre+main:
+        if pre and e is main[0]: parts.append('</details>')
         cls='dfc-event'
         if int(e['num'])%2==0: cls+=' dfc-alt'
         if e['photo']:
@@ -215,30 +245,30 @@ for i,(title,years,start,end,color) in enumerate(chapters):
         cls+=f' dfc-l-{lay}'
         if e['photo']: cls=cls  # photo events keep the photo grid; stage becomes a halo around the photo
         stage=render_stage(n)
-        parts.append(f'<article id="{e["id"]}" class="{cls}" data-year="{e["year"]}" data-category="{esc(e["category"])}" tabindex="-1" aria-labelledby="{e["id"]}-title" style="--category:{colors[e["category"]]}"><span class="dfc-node" aria-hidden="true"></span><div class="dfc-event-head"><span class="dfc-year">{e["year"]}</span><div class="dfc-meta"><span class="dfc-category">{esc(e["category"])}</span><span>{esc(e["date"])}</span></div><h3 id="{e["id"]}-title">{esc(e["title"])}</h3></div><div class="dfc-narrative">')
+        parts.append(f'<article id="{e["id"]}" class="{cls}" data-year="{e["year"]}" data-category="{esc(e["category"])}" tabindex="-1" aria-labelledby="{e["id"]}-title" style="--category:{colors[e["category"]]}"><span class="dfc-node" aria-hidden="true"></span><div class="dfc-event-head"><span class="dfc-year">{e["year"]}</span><div class="dfc-meta"><span class="dfc-category">{esc(revisions.name(e["category"]))}</span><span>{esc(e["date"])}</span></div><h3 id="{e["id"]}-title">{esc(e["title"])}</h3></div><div class="dfc-narrative">')
         parts.extend('<p>'+inline(p)+'</p>' for p in e['paragraphs'])
         if e['archives']:
             parts.append('<aside class="dfc-sources" aria-label="Explore the archive"><p class="dfc-eyebrow">Explore the archive</p><ul>'+''.join('<li>'+inline(a)+'</li>' for a in e['archives'])+'</ul></aside>')
-        parts.append(f'<a class="dfc-permalink" href="#{e["id"]}" aria-label="Permanent link: {esc(e["title"])}">No. {e["num"]} <span aria-hidden="true">/ ↗</span></a></div>')
+        parts.append(f'<a class="dfc-permalink" href="#{e["id"]}" aria-label="Permanent link: {esc(e["title"])}">No. {e["pos"]:02d} <span aria-hidden="true">/ ↗</span></a></div>')
         if e['photo']:
             p=e['photo']
             w,h=dimensions[e['id']]
-            parts.append(f'<figure class="dfc-photo">{stage}<div class="dfc-photo-frame"><img src="{esc(p["url"])}" alt="{esc(p["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span class="dfc-image-fallback" hidden>Photograph unavailable. View the original source below.</span></div><figcaption>{esc(p["caption"])}<br><span>{inline(p["credit"])}</span></figcaption></figure>')
+            parts.append(f'<figure class="dfc-photo"{(' style="--nat:'+str(NATIVE[e["id"]])+'px"') if e["id"] in NATIVE else ''}>{stage}<div class="dfc-photo-frame"><img src="{esc(p["url"])}"{(' srcset="'+esc(sqs(p["url"]))+'" sizes="(max-width:900px) 92vw, 46vw"') if sqs(p["url"]) else ''} alt="{esc(p["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span class="dfc-image-fallback" hidden>Photograph unavailable. View the original source below.</span></div><figcaption>{esc(p["caption"])}<br><span>{inline(p["credit"])}</span></figcaption></figure>')
         else:
             parts.append(stage)
         parts.append('</article>')
         parts.append(f'<div class="dfc-seam" data-k="{int(e["num"])%3}" aria-hidden="true"></div>')
     parts.append('</section>')
-parts.append(f'''</div></div><footer class="dfc-coda"><div class="dfc-coda-sun" aria-hidden="true">{SUN}</div><p class="dfc-eyebrow">1829–1994 / The story continues</p><h2>Reflect.<br>Remember.<br><em>Continue the Legacy.</em></h2><p>These moments remind us that Du Bois’s story—and that of Great Barrington’s Black community—is not just history. It is a living legacy of courage, faith, and imagination that continues to shape our shared pursuit of freedom and equality.</p><a href="#dfc-top">Return to the beginning <span aria-hidden="true">↑</span></a></footer>''')
-parts.append('<details id="dfc-index" class="dfc-index"><summary>Browse all 36 events</summary><nav aria-label="All historical events">'+''.join(f'<a href="#{e["id"]}">{esc(e["date"])} — {esc(e["title"])}</a>' for e in events)+'</nav></details>')
-parts.append('''<dialog id="dfc-finder" aria-labelledby="dfc-finder-title"><div class="dfc-dialog-top"><p class="dfc-eyebrow">The historical archive</p><button type="button" class="dfc-close" aria-label="Close event finder">Close ×</button></div><h2 id="dfc-finder-title">Find a moment.</h2><p>Search the complete chronology, or jump directly to an event.</p><form class="dfc-search" role="search"><label>Search by name, year or place<input type="search" name="query" placeholder="Try Du Bois, 1963, Great Barrington…" autocomplete="off"></label><label>Category<select name="category"><option value="">All categories</option><option>Church History</option><option>Du Bois</option><option>Community</option><option>Civil Rights</option></select></label><button type="reset">Reset</button></form><p class="dfc-result-count" role="status" aria-live="polite"></p><div class="dfc-results"></div><div class="dfc-empty" hidden><img src="__ASSETS__ui/empty_search.svg" alt="" width="360" height="260"><p>No events found. Try another search or reset the filters.</p></div></dialog>
+parts.append(f'''</div></div><footer class="dfc-coda"><div class="dfc-coda-sun" aria-hidden="true">{SUN}</div><p class="dfc-eyebrow">{FIRST_YEAR}–1994 / The story continues</p><h2>Reflect.<br>Remember.<br><em>Continue the Legacy.</em></h2><p>These moments remind us that Du Bois’s story—and that of Great Barrington’s Black community—is not just history. It is a living legacy of courage, faith, and imagination that continues to shape our shared pursuit of freedom and equality.</p><a href="#dfc-top">Return to the beginning <span aria-hidden="true">↑</span></a></footer>''')
+parts.append(f'<details id="dfc-index" class="dfc-index"><summary>Browse all {len(events)} events</summary><nav aria-label="All historical events">'+''.join(f'<a href="#{e["id"]}">{esc(e["date"])} — {esc(e["title"])}</a>' for e in events)+'</nav></details>')
+parts.append('''<dialog id="dfc-finder" aria-labelledby="dfc-finder-title"><div class="dfc-dialog-top"><p class="dfc-eyebrow">The historical archive</p><button type="button" class="dfc-close" aria-label="Close event finder">Close ×</button></div><h2 id="dfc-finder-title">Find a moment.</h2><p>Search the complete timeline, or jump directly to an event.</p><form class="dfc-search" role="search"><label>Search by name, year or place<input type="search" name="query" placeholder="Try Du Bois, 1963, Great Barrington…" autocomplete="off"></label><label>Category<select name="category"><option value="">All categories</option>__CATOPTS__</select></label><button type="reset">Reset</button></form><p class="dfc-result-count" role="status" aria-live="polite"></p><div class="dfc-results"></div><div class="dfc-empty" hidden><img src="__ASSETS__ui/empty_search.svg" alt="" width="360" height="260"><p>No events found. Try another search or reset the filters.</p></div></dialog>
 <style>'''+scope((SRC/'motion.css').read_text(encoding='utf-8'))+'</style><script>'+(SRC/'motion.js').read_text(encoding='utf-8')+'</script></div>')
-snippet='\n'.join(parts).replace('__ASSETS__',ASSETS)
+snippet='\n'.join(parts).replace('__ASSETS__',ASSETS).replace('__CATOPTS__',''.join(f'<option>{esc(c)}</option>' for c in revisions.CATEGORIES))
 name='DFC_Timeline_Design2_History_in_Motion'
 (ROOT/(name+'.txt')).write_text(snippet,encoding='utf-8')
-(ROOT/(name+'.html')).write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+intro+'"><meta name="theme-color" content="#221E1C"><title>Historical Chronology — The Du Bois Freedom Center</title></head><body style="margin:0;font-family:Arial,sans-serif">\n'+snippet+'\n</body></html>\n',encoding='utf-8')
+(ROOT/(name+'.html')).write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+intro+'"><meta name="theme-color" content="#221E1C"><title>Historical Timeline — The Du Bois Freedom Center</title></head><body style="margin:0;font-family:Arial,sans-serif">\n'+snippet+'\n</body></html>\n',encoding='utf-8')
 (SRC/'expected-events.json').write_text(json.dumps(events,ensure_ascii=False,indent=2),encoding='utf-8')
 import mapdoc
 mapdoc.write(ROOT/'DFC_EVENT_ASSET_MAPPING.md', events, SCENES)
 print('\n'.join(WARN))
-print(f'Built: {len(events)} events, {photo_index} photographs, 28 archive links, {len(snippet)//1024} KB snippet.')
+print(f'Built: {len(events)} events, {photo_index} photographs, {sum(len(e['archives']) for e in events)} archive links, {len(snippet)//1024} KB snippet.')
