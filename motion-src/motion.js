@@ -10,7 +10,7 @@
  const yearText = $('.dfc-active-year'), navOdo = $('.dfc-yearbox .dfc-odo');
  const dialog = $('#dfc-finder'), explore = $('.dfc-explore'), form = $('.dfc-search');
  const results = $('.dfc-results'), view = $('.dfc-view'), motion = $('.dfc-motion');
- const chapterLinks = $$('.dfc-chapter-links a');
+ const chapterLinks = $$('.dfc-chapter-links a'), tourBtn = $('.dfc-tour'), spineFill = $('.dfc-spine-fill');
  const controller = new AbortController(), signal = controller.signal;
  const on = (el, type, fn, options = {}) => el.addEventListener(type, fn, {...options, signal});
  const media = matchMedia('(prefers-reduced-motion: reduce)'), desktop = matchMedia('(min-width: 901px)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -71,6 +71,7 @@
  });
 
  /* ---------- measurement & scroll tick ---------- */
+ let headerMeasured = false;
  const measureHeader = () => {
    // The only external read: measure a Squarespace header. Never change it.
    const header = document.querySelector('#header, .header-announcement-bar-wrapper');
@@ -83,7 +84,7 @@
  };
  const measure = () => {
    if (disposed) return;
-   measureHeader();
+   if (!headerMeasured) { measureHeader(); headerMeasured = true; }
    offsets = events.map(el => el.getBoundingClientRect().top + scrollY);
    chapterOffsets = chapters.map(el => el.getBoundingClientRect().top + scrollY);
    const rect = journey.getBoundingClientRect();
@@ -116,11 +117,11 @@
      const top = chapterOffsets[i], next = chapterOffsets[i + 1] ?? (journeyTop + journeyHeight);
      a.style.setProperty('--p', clamp((marker - top) / Math.max(1, next - top), 0, 1).toFixed(3));
    });
-   rails.forEach(r => { const b = r.getBoundingClientRect(); r.style.setProperty('--tp', clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1).toFixed(3)); });
+   rails.forEach(r => { const b = r.getBoundingClientRect(); if (b.bottom < -80 || b.top > innerHeight + 80) return; r.style.setProperty('--tp', clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1).toFixed(3)); });
    const progress = clamp((scrollY + headerOffset() - journeyTop) / Math.max(1, journeyHeight - innerHeight + headerOffset()), 0, 1);
    $('.dfc-progress span').style.transform = `scaleX(${progress})`;
    bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-   story.style.setProperty('--sp', clamp((scrollY + innerHeight * .6 - storyTop) / Math.max(1, storyHeight), 0, 1).toFixed(4));
+   if (spineFill && innerWidth >= 1100) spineFill.style.setProperty('--sp', clamp((scrollY + innerHeight * .6 - storyTop) / Math.max(1, storyHeight), 0, 1).toFixed(4));
    // once-only reveals: robust against jumps, deep links and fast scrolling
    if (pending.length) {
      const edge = scrollY + innerHeight * .9;
@@ -409,11 +410,55 @@
  on(motion, 'click', () => { manual = !manual; setupMotion(); });
  on(media, 'change', setupMotion); on(desktop, 'change', setupMotion);
  on(window, 'scroll', requestTick, {passive: true});
- on(window, 'resize', refresh, {passive: true}); on(window, 'orientationchange', refresh);
+ let lastW = innerWidth;
+ on(window, 'resize', () => { if (innerWidth === lastW && !desktop.matches) return; lastW = innerWidth; headerMeasured = false; refresh(); }, {passive: true});
+ on(window, 'orientationchange', () => { lastW = innerWidth; headerMeasured = false; refresh(); });
  const followHash = () => {
    const id = location.hash.slice(1); const target = $$('[id]').find(el => el.id === id);
    if (target) navigate(target, false);
  };
+ /* ---------- guided auto-scroll tour ---------- */
+ let tourOn = false, tourRaf = 0, tourToken = 0;
+ /* Tour speed in px per second. Change these numbers to retime the tour. */
+ const TOUR_SPEED = {desktop: 90, tablet: 150, phone: 190};
+ const tourSpeed = () => innerWidth <= 600 ? TOUR_SPEED.phone : innerWidth <= 900 ? TOUR_SPEED.tablet : TOUR_SPEED.desktop;
+ const setTourUi = () => {
+   if (!tourBtn) return;
+   tourBtn.setAttribute('aria-pressed', String(tourOn));
+   tourBtn.innerHTML = `<span class="dfc-tfull">${tourOn ? 'Stop tour' : 'Start tour'}</span><span class="dfc-tshort">${tourOn ? 'Stop' : 'Tour'}</span><span aria-hidden="true">${tourOn ? '\u25A0' : '\u25B6'}</span>`;
+ };
+ const stopTour = () => {
+   if (!tourOn) return;
+   tourOn = false; tourToken++; cancelAnimationFrame(tourRaf); setTourUi();
+ };
+ const runTour = () => {
+   const token = ++tourToken;
+   let pos = scrollY, last = performance.now();
+   const step = now => {
+     if (!tourOn || token !== tourToken) return;
+     const dt = Math.min(now - last, 100); last = now;
+     if (Math.abs(scrollY - pos) > 40) pos = scrollY;
+     pos += tourSpeed() * dt / 1000;
+     const max = document.documentElement.scrollHeight - innerHeight;
+     if (pos >= max - 1) { scrollTo({top: max, left: 0, behavior: 'instant'}); stopTour(); return; }
+     scrollTo({top: pos, left: 0, behavior: 'instant'});
+     tourRaf = requestAnimationFrame(step);
+   };
+   tourRaf = requestAnimationFrame(step);
+ };
+ const startTour = () => {
+   if (tourOn) return;
+   if (archive) setArchive(false);
+   closeDialog();
+   if (scrollY >= document.documentElement.scrollHeight - innerHeight - 4) scrollTo({top: 0, left: 0, behavior: 'instant'});
+   tourOn = true; setTourUi(); runTour();
+ };
+ if (tourBtn) {
+   on(tourBtn, 'click', () => tourOn ? stopTour() : startTour());
+   ['wheel', 'touchstart', 'pointerdown'].forEach(t => on(window, t, e => { if (tourOn && !(e.target.closest && e.target.closest('.dfc-tour'))) stopTour(); }, {passive: true}));
+   on(window, 'keydown', e => { if (tourOn && ['Escape', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) stopTour(); });
+   on(document, 'visibilitychange', () => { if (document.hidden) stopTour(); });
+ }
  on(window, 'hashchange', followHash); on(window, 'popstate', followHash);
  $$('img').forEach(img => {
    const failed = () => {
@@ -449,7 +494,7 @@
  removalObserver.observe(document.documentElement, {childList: true, subtree: true});
  root.dfcCleanup = () => {
    if (disposed) return;
-   disposed = true; controller.abort(); stopScrub(); stopReveal(); stopCursor(); stopLive(); resizeObserver?.disconnect(); removalObserver.disconnect();
+   disposed = true; stopTour(); controller.abort(); stopScrub(); stopReveal(); stopCursor(); stopLive(); resizeObserver?.disconnect(); removalObserver.disconnect();
    cancelAnimationFrame(frame); clearTimeout(refreshTimer); closeDialog();
    hero.classList.remove('dfc-hero-pre', 'dfc-hero-go');
    unsplit();
