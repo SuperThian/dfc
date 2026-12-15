@@ -70,7 +70,11 @@ Verified by the client and read for this revision: UMass Amherst "About W.E.B. D
 
 Result: Black History 10, W.E.B. Du Bois 16, Clinton A.M.E. Zion Church 12, Others 0 (still available).
 
-## 4. Things I noticed and did not change
+## 4. Date discrepancy flagged: River Garden dedication (Event 34)
+
+DFC dates the W.E.B. Du Bois River Garden Park dedication to **September 28, 1980**. Same day and month, different year. The official River Walk website states **September 28, 2002**. **The page still shows 1980; nothing was changed pending client approval.** The same date also affects event 34's chapter placement, the timeline order, and its 1980 plate illustration. Please confirm with DFC which date is correct. Source of the 2002 date: the River Walk website, as reported by the client; I have not read it myself.
+
+## 5. Things I noticed and did not change
 
 - Events 14 ("Becomes Editor of The Crisis", January 1910) and 15 ("Launches The Crisis", November 1910) overlap in subject; both are kept as in the appendix.
 - Event 05 says Du Bois was elected Temporary Secretary of the Sewing Society in 1883 at age 15; the new Early Life event does not repeat it.
