@@ -22,7 +22,8 @@
  const record = events.map(el => ({el, title:el.querySelector('h3').textContent, year:el.dataset.year,
    date:el.querySelector('.dfc-meta>span:last-child').textContent, category:el.dataset.category,
    search:el.textContent.replace(/\u00a0/g, ' ').toLocaleLowerCase(), compact:el.textContent.replace(/[\s.\u00a0]+/g, '').toLocaleLowerCase()}));
- const headerOffset = () => Math.max(parseFloat(getComputedStyle(root).getPropertyValue('--dfc-header-offset')) || 0,
+ let hoCache = 0, navH = 0; // cached: reading computed style / offsetHeight inside the scroll tick forces layout
+ const readHeaderOffset = () => Math.max(parseFloat(getComputedStyle(root).getPropertyValue('--dfc-header-offset')) || 0,
    parseFloat(getComputedStyle(root).getPropertyValue('--dfc-measured-header')) || 0);
 
  /* ---------- text splitting (idempotent, accessible) ---------- */
@@ -71,6 +72,7 @@
  });
 
  /* ---------- measurement & scroll tick ---------- */
+ const headerOffset = () => hoCache;
  const measureHeader = () => {
    // The only external read: measure a Squarespace header. Never change it.
    const header = document.querySelector('#header, .header-announcement-bar-wrapper');
@@ -84,20 +86,27 @@
  const measure = () => {
    if (disposed) return;
    measureHeader();
+   hoCache = readHeaderOffset(); navH = nav.offsetHeight;
    offsets = events.map(el => el.closest('.dfc-roots:not([open])') ? Infinity : el.getBoundingClientRect().top + scrollY);
    chapterOffsets = chapters.map(el => el.getBoundingClientRect().top + scrollY);
    const rect = journey.getBoundingClientRect();
    journeyTop = rect.top + scrollY; journeyHeight = rect.height;
    const sr = story.getBoundingClientRect(); storyTop = sr.top + scrollY; storyHeight = sr.height;
    pending.forEach(p => { p.top = p.el.getBoundingClientRect().top + scrollY; });
+   railBox = rails.map(r => { const q = r.getBoundingClientRect(); return { top: q.top + scrollY, h: q.height }; });
    requestTick();
  };
  const rails = $$('.dfc-depart,.dfc-rail');
+ let railBox = []; // cached geometry (measure()), so the scroll tick performs no layout reads
+ const spineFill = $('.dfc-spine-fill', story);
+ const progressFill = $('.dfc-progress span'); let lastProgress = -1, lastPv = '', lastSp = '';
  const years = events.map(el => $('.dfc-year', el)), fills = new Array(events.length).fill(-1);
  const tick = () => {
    frame = 0;
    if (disposed || !root.isConnected) return;
-   const marker = scrollY + headerOffset() + nav.offsetHeight + Math.min(150, innerHeight * .18);
+   // read phase first (rail rects), then write phase: no forced style/layout between writes and reads
+   const railTp = railBox.map(b => clamp((innerHeight - (b.top - scrollY)) / (innerHeight + b.h), 0, 1).toFixed(3));
+   const marker = scrollY + headerOffset() + navH + Math.min(150, innerHeight * .18);
    let idx = Math.max(0, offsets.findIndex(o => o < Infinity));
    for (let i = 0; i < offsets.length; i++) if (offsets[i] <= marker) idx = i;
    const event = events[idx];
@@ -115,9 +124,10 @@
    }
    chapterLinks.forEach((a, i) => {
      const top = chapterOffsets[i], next = chapterOffsets[i + 1] ?? (journeyTop + journeyHeight);
-     a.style.setProperty('--p', clamp((marker - top) / Math.max(1, next - top), 0, 1).toFixed(3));
+     const v = clamp((marker - top) / Math.max(1, next - top), 0, 1).toFixed(3);
+     if (a._p !== v) { a._p = v; a.style.setProperty('--p', v); }
    });
-   rails.forEach(r => { const b = r.getBoundingClientRect(); r.style.setProperty('--tp', clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1).toFixed(3)); });
+   rails.forEach((r, i) => { if (railTp[i] !== r._tp) { r._tp = railTp[i]; r.style.setProperty('--tp', railTp[i]); } });
    if (root.classList.contains('dfc-fx')) for (let i = 0; i < events.length; i++) {
      const top = offsets[i] - scrollY;
      if (top > innerHeight * 1.3 || top < -innerHeight * .6) continue;
@@ -125,9 +135,13 @@
      if (f !== fills[i]) { fills[i] = f; years[i].style.setProperty('--fill', f + '%'); }
    }
    const progress = clamp((scrollY + headerOffset() - journeyTop) / Math.max(1, journeyHeight - innerHeight + headerOffset()), 0, 1);
-   $('.dfc-progress span').style.transform = `scaleX(${progress})`;
-   bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-   story.style.setProperty('--sp', clamp((scrollY + innerHeight * .6 - storyTop) / Math.max(1, storyHeight), 0, 1).toFixed(4));
+   if (progress !== lastProgress) {
+     lastProgress = progress; progressFill.style.transform = `scaleX(${progress})`;
+     const pv = String(Math.round(progress * 100)); if (pv !== lastPv) { lastPv = pv; bar.setAttribute('aria-valuenow', pv); }
+   }
+   // transform on the leaf element: a custom property on .dfc-story would restyle the whole page subtree every frame
+   const sp = `scaleY(${clamp((scrollY + innerHeight * .6 - storyTop) / Math.max(1, storyHeight), 0, 1).toFixed(4)})`;
+   if (spineFill && sp !== lastSp) { lastSp = sp; spineFill.style.transform = sp; }
    // once-only reveals: robust against jumps, deep links and fast scrolling
    if (pending.length) {
      const edge = scrollY + innerHeight * .9;
@@ -281,8 +295,8 @@
          });
          $$('.dfc-hl-far', stage).forEach(l => seg(l, {xPercent: 0}, {xPercent: -3}));
          $$('.dfc-hl-mid', stage).forEach(l => seg(l, {xPercent: 0}, {xPercent: -8}));
-         if (stage.dataset.shift === 'night') seg(stage, {'--shift': 0}, {'--shift': .72}, .15, .72);
-         if (stage.dataset.shift === 'dawn') seg(stage, {'--shift': .72}, {'--shift': 0}, .15, .72);
+         if (stage.dataset.shift === 'night') seg($('.dfc-sky', stage), {'--shift': 0}, {'--shift': .72}, .15, .72);
+         if (stage.dataset.shift === 'dawn') seg($('.dfc-sky', stage), {'--shift': .72}, {'--shift': 0}, .15, .72);
          if (!n) tl.scrollTrigger.kill();
        });
        // CODA: the sun rises
