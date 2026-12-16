@@ -56,8 +56,8 @@ assert cat_counts=={'Black History':10,'W.E.B. Du Bois':16,'Clinton A.M.E. Zion 
 EV={e['id']:e for e in events}
 START=revisions.START_YEAR_1868
 FIRST=EV['event-37'] if START else EV['event-01']
-FIRST_YEAR=FIRST['year']; LAST_YEAR='1994'; SPAN=int(LAST_YEAR)-int(FIRST_YEAR)
-chapters=[('Roots & Foundations',FIRST_YEAR+'–1896',0,9,'#FBF5E7'),('Ideas & Institutions','1900–1939',9,18,'#F4E6CD'),('Community & Change','1945–1957',18,28,'#E8ECE4'),('A Living Legacy','1963–1994',28,36,'#353831')]
+FIRST_YEAR=FIRST['year']; LAST_YEAR='2002'; SPAN=int(LAST_YEAR)-int(FIRST_YEAR)
+chapters=[('Roots & Foundations',FIRST_YEAR+'–1896',0,9,'#FBF5E7'),('Ideas & Institutions','1900–1939',9,18,'#F4E6CD'),('Community & Change','1945–1957',18,28,'#E8ECE4'),('A Living Legacy','1963–2002',28,36,'#353831')]
 colors=revisions.COLORS
 CH_RANGES=[(1,9),(10,18),(19,28),(29,36)]  # original event numbers per chapter; 37/38 join chapter 1
 def chapter_of(e):
@@ -187,7 +187,7 @@ def rail(i):
     return (f'<div class="dfc-rail" aria-hidden="true" data-bg="{bg.split("/")[1]}"><div class="dfc-rail-scene" style="--bg:url({ASSETS}{bg}.webp);--bgm:url({ASSETS}{bg}_m.webp)"></div>'
             f'<div class="dfc-rail-line"></div>{train()}<div class="dfc-rail-sign"><b>Next stop</b><span>{yr}</span><em>{esc(name)}</em></div></div>')
 nav=''.join(f'<a href="#dfc-chapter-{i+1}" data-chapter-link="{i+1}"><span>0{i+1}</span> {esc(c[0])}</a>' for i,c in enumerate(chapters))
-ribbon_words=['1829','Historical Timeline','Great Barrington','1994','W.E.B. Du Bois','Clinton A.M.E. Zion','Freedom','Reflect. Remember.']
+ribbon_words=[FIRST_YEAR,'Historical Timeline','Great Barrington',LAST_YEAR,'W.E.B. Du Bois','Clinton A.M.E. Zion','Freedom','Reflect. Remember.']
 def ribbon(shift):
     ws=ribbon_words[shift:]+ribbon_words[:shift]
     one=''.join(f'<span>{esc(w)}</span><i></i>' for w in ws)
@@ -210,12 +210,12 @@ parts=[f'''{FONTS}<div id="dfc-history-motion" lang="en">
  <div class="dfc-hero-top"><img class="dfc-logo" src="{esc(logo)}" width="1500" height="938" alt="The Du Bois Freedom Center"><span class="dfc-eyebrow">Great Barrington, Massachusetts</span></div>
  <div class="dfc-hero-copy"><p class="dfc-eyebrow">An ongoing story of freedom</p>
  <h1><span class="dfc-line">Historical</span><span class="dfc-line"><em>Timeline</em><span class="dfc-title-dot" aria-hidden="true">.</span></span></h1>
- <div class="dfc-hero-bottom"><div class="dfc-hero-bottom-l"><p class="dfc-hero-range"><span class="dfc-range-text">{FIRST_YEAR}–1994</span><span class="dfc-odo" data-odo="{FIRST_YEAR}" aria-hidden="true"></span><i aria-hidden="true"></i><span class="dfc-odo" data-odo="1994" aria-hidden="true"></span></p><p>{intro}</p></div>
+ <div class="dfc-hero-bottom"><div class="dfc-hero-bottom-l"><p class="dfc-hero-range"><span class="dfc-range-text">{FIRST_YEAR}–{LAST_YEAR}</span><span class="dfc-odo" data-odo="{FIRST_YEAR}" aria-hidden="true"></span><i aria-hidden="true"></i><span class="dfc-odo" data-odo="{LAST_YEAR}" aria-hidden="true"></span></p><p>{intro}</p></div>
  <a class="dfc-begin" href="#{FIRST['id']}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path id="dfc-ring-path" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" fill="none"/><text><textPath href="#dfc-ring-path" textLength="283" lengthAdjust="spacing">Begin the journey • Begin the journey • </textPath></text></svg><span class="dfc-sr">Begin the journey</span><span class="dfc-arrow" aria-hidden="true">↓</span></a></div></div>
  <p class="dfc-hero-credit">Clinton A.M.E. Zion Church interior, 2015 · Later documentation.<br><a href="{esc(hero['source'])}">The Du Bois Freedom Center · Image source ↗</a></p>
 </header>
 <section class="dfc-depart" aria-labelledby="dfc-depart-title"><div class="dfc-dp-bg" aria-hidden="true"><img src="{ASSETS}master/moonlit.webp" srcset="{ASSETS}master/moonlit_m.webp 900w, {ASSETS}master/moonlit.webp 1672w" sizes="(max-width:900px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><i class="dfc-dp-fade" aria-hidden="true"></i><i class="dfc-dp-stars" aria-hidden="true"></i>
-<div class="dfc-dp-copy"><p class="dfc-eyebrow">All aboard / {FIRST_YEAR} → 1994</p><h2 id="dfc-depart-title">Travel forward<br>through <em>{SPAN} years</em>.</h2><p class="dfc-dp-sub">Four chapters, thirty-six moments. Ride from the beginning, or step off at any stop.</p></div>
+<div class="dfc-dp-copy"><p class="dfc-eyebrow">All aboard / {FIRST_YEAR} → {LAST_YEAR}</p><h2 id="dfc-depart-title">Travel forward<br>through <em>{SPAN} years</em>.</h2><p class="dfc-dp-sub">Four chapters, thirty-eight moments. Ride from the beginning, or step off at any stop.</p></div>
 <div class="dfc-dp-rail" aria-hidden="true"><div class="dfc-rail-line"></div>{train('dfc-train-lead')}</div>
 <ol class="dfc-stops">'''+''.join(f'<li><a href="#dfc-chapter-{i+1}"><span class="n">0{i+1}</span><span class="t">{esc(c[0])}</span><span class="y">{c[1]}</span></a></li>' for i,c in enumerate(chapters))+f'''</ol></section>
 <div class="dfc-journey" id="dfc-journey">
@@ -253,13 +253,13 @@ for i,(title,years,start,end,color) in enumerate(chapters):
         if e['photo']:
             p=e['photo']
             w,h=dimensions[e['id']]
-            parts.append(f'<figure class="dfc-photo"{(' style="--nat:'+str(NATIVE[e["id"]])+'px"') if e["id"] in NATIVE else ''}>{stage}<div class="dfc-photo-frame"><img src="{esc(p["url"])}"{(' srcset="'+esc(sqs(p["url"]))+'" sizes="(max-width:900px) 92vw, 46vw"') if sqs(p["url"]) else ''} alt="{esc(p["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span class="dfc-image-fallback" hidden>Photograph unavailable. View the original source below.</span></div><figcaption>{esc(p["caption"])}<br><span>{inline(p["credit"])}</span></figcaption></figure>')
+            parts.append(f'<figure class="dfc-photo"{(' style="--nat:'+str(NATIVE[e["id"]])+'px"') if e["id"] in NATIVE else ''}>{stage}<div class="dfc-photo-frame"><img src="{esc(p["url"])}"{(' srcset="'+esc(sqs(p["url"]))+'" sizes="(max-width:900px) 92vw, 46vw"') if sqs(p["url"]) else ''} alt="{esc(p["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span class="dfc-image-fallback" hidden>Photograph unavailable. View the original source below.</span></div><figcaption>{esc(p["caption"])}<br><span>{inline(p["credit"])}</span>{('<span class="dfc-rights">'+inline(p["rights"])+'</span>') if p.get("rights") else ''}</figcaption></figure>')
         else:
             parts.append(stage)
         parts.append('</article>')
         parts.append(f'<div class="dfc-seam" data-k="{int(e["num"])%3}" aria-hidden="true"></div>')
     parts.append('</section>')
-parts.append(f'''</div></div><footer class="dfc-coda"><div class="dfc-coda-sun" aria-hidden="true">{SUN}</div><p class="dfc-eyebrow">{FIRST_YEAR}–1994 / The story continues</p><h2>Reflect.<br>Remember.<br><em>Continue the Legacy.</em></h2><p>These moments remind us that Du Bois’s story—and that of Great Barrington’s Black community—is not just history. It is a living legacy of courage, faith, and imagination that continues to shape our shared pursuit of freedom and equality.</p><a href="#dfc-top">Return to the beginning <span aria-hidden="true">↑</span></a></footer>''')
+parts.append(f'''</div></div><footer class="dfc-coda"><div class="dfc-coda-sun" aria-hidden="true">{SUN}</div><p class="dfc-eyebrow">{FIRST_YEAR}–{LAST_YEAR} / The story continues</p><h2>Reflect.<br>Remember.<br><em>Continue the Legacy.</em></h2><p>These moments remind us that Du Bois’s story—and that of Great Barrington’s Black community—is not just history. It is a living legacy of courage, faith, and imagination that continues to shape our shared pursuit of freedom and equality.</p><a href="#dfc-top">Return to the beginning <span aria-hidden="true">↑</span></a></footer>''')
 parts.append(f'<details id="dfc-index" class="dfc-index"><summary>Browse all {len(events)} events</summary><nav aria-label="All historical events">'+''.join(f'<a href="#{e["id"]}">{esc(e["date"])} — {esc(e["title"])}</a>' for e in events)+'</nav></details>')
 parts.append('''<dialog id="dfc-finder" aria-labelledby="dfc-finder-title"><div class="dfc-dialog-top"><p class="dfc-eyebrow">The historical archive</p><button type="button" class="dfc-close" aria-label="Close event finder">Close ×</button></div><h2 id="dfc-finder-title">Find a moment.</h2><p>Search the complete timeline, or jump directly to an event.</p><form class="dfc-search" role="search"><label>Search by name, year or place<input type="search" name="query" placeholder="Try Du Bois, 1963, Great Barrington…" autocomplete="off"></label><label>Category<select name="category"><option value="">All categories</option>__CATOPTS__</select></label><button type="reset">Reset</button></form><p class="dfc-result-count" role="status" aria-live="polite"></p><div class="dfc-results"></div><div class="dfc-empty" hidden><img src="__ASSETS__ui/empty_search.svg" alt="" width="360" height="260"><p>No events found. Try another search or reset the filters.</p></div></dialog>
 <noscript><style>#dfc-history-motion .dfc-layer,#dfc-history-motion .dfc-hl{background-image:var(--bg)!important}</style></noscript><style>'''+scope((SRC/'motion.css').read_text(encoding='utf-8'))+'</style><script>'+(SRC/'motion.js').read_text(encoding='utf-8')+'</script></div>')

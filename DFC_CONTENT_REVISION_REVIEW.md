@@ -70,9 +70,9 @@ Verified by the client and read for this revision: UMass Amherst "About W.E.B. D
 
 Result: Black History 10, W.E.B. Du Bois 16, Clinton A.M.E. Zion Church 12, Others 0 (still available).
 
-## 4. Date discrepancy flagged: River Garden dedication (Event 34)
+## 4. River Garden date (Event 34): resolved
 
-DFC dates the W.E.B. Du Bois River Garden Park dedication to **September 28, 1980**. Same day and month, different year. The official River Walk website states **September 28, 2002**. **The page still shows 1980; nothing was changed pending client approval.** The same date also affects event 34's chapter placement, the timeline order, and its 1980 plate illustration. Please confirm with DFC which date is correct. Source of the 2002 date: the River Walk website, as reported by the client; I have not read it myself.
+The client confirmed following the official River Walk page: the dedication is **September 28, 2002** (https://gbriverwalk.org/historic-places/du-bois-river-park/, "Dedication September 28, 2002", First Congregational Church, Dr. David Graham Du Bois speaking). Applied; the event moved after 1994 and the timeline now ends in 2002. The "keynote" wording was changed to "speaking" because the page says only "speaking". Its 1980-named plate illustration (`master/e1980*.webp`) is kept as a generic scene; keep the filename so uploaded paths stay stable.
 
 ## 5. Things I noticed and did not change
 

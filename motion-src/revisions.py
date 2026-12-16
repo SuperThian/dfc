@@ -89,6 +89,22 @@ NEW_EVENTS = [
                 '[W.E.B. Du Bois: timeline](https://plato.stanford.edu/entries/dubois/) — Encyclopedia entry; Stanford Encyclopedia of Philosophy.']),
 ]
 
+# Event 34: dedication date corrected to the official River Walk page (approved by the client).
+E34_P0 = ('In Great Barrington, the W. E. B. Du Bois River Garden Park was dedicated on Saturday, September 28, 2002, at First Congregational Church, '
+          'with Dr. David Graham Du Bois speaking. A special worship service followed at the Clinton A.M.E. Zion Church on Sunday, September 29. '
+          'Du Bois often evoked rivers as symbols of justice and freedom\u2014\u201cborn by a golden river,\u201d he wrote of the Housatonic near his birthplace. '
+          'The River Garden honors that vision, linking racial justice with environmental justice.')
+E34_ARCHIVE = '[W.E.B. Du Bois River Park](https://gbriverwalk.org/historic-places/du-bois-river-park/) \u2014 Dedication, history and exhibits; Housatonic River Walk, Great Barrington.'
+
+# Discreet rights/attribution line shown under each photograph (rights as stated on the linked record; see DFC_HISTORICAL_ACCURACY_AND_PHOTO_REVIEW.md).
+RIGHTS = {
+    'event-01': 'Watercolor on ivory, c. 1812, by Susan Ridley Sedgwick. Public domain per Wikimedia Commons; courtesy of the Massachusetts Historical Society.',
+    'event-07': 'Photograph by The Du Bois Freedom Center, 2015; used by the Center. Contextual photograph, not from the 1887 construction.',
+    'event-09': 'Photograph by Carl Van Vechten, July 18, 1946. [Library of Congress record](https://www.loc.gov/pictures/item/2004662958/): no known copyright restrictions. Credit to the photographer, uncropped.',
+    'event-14': 'Photograph by Addison N. Scurlock, c. 1911; National Portrait Gallery, Smithsonian. Public domain in the United States per Wikimedia Commons; it may be restricted outside the US.',
+    'event-30': 'U.S. Information Agency, August 28, 1963. [National Archives record](https://catalog.archives.gov/id/542045); U.S. federal government work, public domain.',
+}
+
 def apply(events):
     out = []
     for e in events:
@@ -98,13 +114,21 @@ def apply(events):
         if e['num'] == '29':
             e['title'] = 'W.E.B. Du Bois Passes Away'
             e['paragraphs'] = [E29_P0]
+        if e['num'] == '34':
+            e['date'] = 'September 28, 2002'
+            e['year'] = '2002'
+            e['paragraphs'] = [E34_P0]
+            e['archives'] = [E34_ARCHIVE]
         e['title'] = name(e['title'])
         e['paragraphs'] = [name(p) for p in e['paragraphs']]
         if e['photo']:
             e['photo'] = dict(e['photo'], caption=name(e['photo']['caption']), alt=name(e['photo']['alt']))
+            if e['id'] in RIGHTS: e['photo']['rights'] = RIGHTS[e['id']]
         out.append(e)
     new = [dict(n, orig_category=None, paragraphs=[name(p) for p in n['paragraphs']], title=name(n['title']), archives=[name(x) for x in n['archives']], photo=(dict(n['photo'], caption=name(n['photo']['caption']), alt=name(n['photo']['alt']), credit=name(n['photo']['credit'])) if n['photo'] else None)) for n in NEW_EVENTS]
     i = next(k for k, e in enumerate(out) if e['id'] == 'event-02') + 1
     out[i:i] = new
+    # chronological order: event 34 (now 2002) moves after the last 1994 entry; its id and permalink are unchanged
+    e34 = next(e for e in out if e['id'] == 'event-34'); out.remove(e34); out.append(e34)
     for k, e in enumerate(out, 1): e['pos'] = k
     return out

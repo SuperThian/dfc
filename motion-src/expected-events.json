@@ -14,7 +14,8 @@
       "alt": "Portrait of Elizabeth Freeman in her later years; not a depiction of her death.",
       "caption": "Portrait of Elizabeth Freeman in her later years; not a depiction of her death.",
       "credit": "Susan Ridley Sedgwick · Massachusetts Historical Society, via Wikimedia Commons. [Image source ↗](https://commons.wikimedia.org/wiki/File:Mumbett70.jpg)",
-      "source": "https://commons.wikimedia.org/wiki/File:Mumbett70.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Mumbett70.jpg",
+      "rights": "Watercolor on ivory, c. 1812, by Susan Ridley Sedgwick. Public domain per Wikimedia Commons; courtesy of the Massachusetts Historical Society."
     },
     "archives": [
       "[Elizabeth Freeman’s story](https://www.amrevmuseum.org/virtualexhibits/when-women-lost-the-vote-a-revolutionary-story/pages/elizabeth-freeman) — Exhibition; Museum of the American Revolution."
@@ -165,7 +166,8 @@
       "alt": "Interior of the Clinton A.M.E. Zion Church in 2015; a later view of the historic building.",
       "caption": "Interior of the Clinton A.M.E. Zion Church in 2015; a later view of the historic building.",
       "credit": "The Du Bois Freedom Center · contextual photograph. [Image source ↗](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter)",
-      "source": "https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter"
+      "source": "https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter",
+      "rights": "Photograph by The Du Bois Freedom Center, 2015; used by the Center. Contextual photograph, not from the 1887 construction."
     },
     "archives": [
       "[History of Clinton A.M.E. Zion Church](https://www.duboisfreedomcenter.org/theclintonchurch-clintonamezionchurch-theduboisfreedomcenter) — Historic site; Du Bois Freedom Center."
@@ -205,7 +207,8 @@
       "alt": "Shirley Graham in 1946, decades after her birth.",
       "caption": "Shirley Graham in 1946, decades after her birth.",
       "credit": "Carl Van Vechten · Library of Congress, via Wikimedia Commons. [Image source ↗](https://commons.wikimedia.org/wiki/File:Portrait_of_Shirley_Graham.jpg)",
-      "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Shirley_Graham.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Shirley_Graham.jpg",
+      "rights": "Photograph by Carl Van Vechten, July 18, 1946. [Library of Congress record](https://www.loc.gov/pictures/item/2004662958/): no known copyright restrictions. Credit to the photographer, uncropped."
     },
     "archives": [
       "[Tom-Tom (1932) — performance](https://www.youtube.com/watch?v=yeP_53aGwBA) — Video; Caramoor · YouTube.",
@@ -293,7 +296,8 @@
       "alt": "W.E.B. Du Bois, photographed circa 1911, around the early years of The Crisis.",
       "caption": "W.E.B. Du Bois, photographed circa 1911, around the early years of The Crisis.",
       "credit": "Addison N. Scurlock · National Portrait Gallery, via Wikimedia Commons. [Image source ↗](https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg)",
-      "source": "https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Motto_web_dubois_original.jpg",
+      "rights": "Photograph by Addison N. Scurlock, c. 1911; National Portrait Gallery, Smithsonian. Public domain in the United States per Wikimedia Commons; it may be restricted outside the US."
     },
     "archives": [
       "[The Crisis — digitized issues](https://onlinebooks.library.upenn.edu/webbin/serial?id=crisisnaacp) — Magazine archive; University of Pennsylvania Libraries."
@@ -558,7 +562,8 @@
       "alt": "Crowd gathered on the National Mall during the March on Washington, August 28, 1963.",
       "caption": "Crowd gathered on the National Mall during the March on Washington, August 28, 1963.",
       "credit": "U.S. Information Agency · National Archives, via Wikimedia Commons. [Image source ↗](https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg)",
-      "source": "https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg",
+      "rights": "U.S. Information Agency, August 28, 1963. [National Archives record](https://catalog.archives.gov/id/542045); U.S. federal government work, public domain."
     },
     "archives": [
       "[March on Washington — original recording link (8:30)](https://www.youtube.com/watch?v=W98BAu5w8AM&t=510s) — Video; Motown Records · YouTube.",
@@ -623,21 +628,6 @@
     "pos": 35
   },
   {
-    "id": "event-34",
-    "num": "34",
-    "title": "Du Bois River Garden Dedicated",
-    "date": "September 28, 1980",
-    "year": "1980",
-    "category": "W.E.B. Du Bois",
-    "paragraphs": [
-      "In Great Barrington, the W. E. B. Du Bois River Garden Park was dedicated at the First Congregational Church, with Dr. David Graham Du Bois delivering the keynote. Du Bois often evoked rivers as symbols of justice and freedom—“born by a golden river,” he wrote of the Housatonic near his birthplace. The River Garden honors that vision, linking racial justice with environmental justice."
-    ],
-    "photo": null,
-    "archives": [],
-    "orig_category": "Du Bois",
-    "pos": 36
-  },
-  {
     "id": "event-35",
     "num": "35",
     "title": "Edna Wilks Day Established",
@@ -650,7 +640,7 @@
     "photo": null,
     "archives": [],
     "orig_category": "Civil Rights",
-    "pos": 37
+    "pos": 36
   },
   {
     "id": "event-36",
@@ -665,6 +655,23 @@
     "photo": null,
     "archives": [
       "[Naming of the Du Bois Library](https://www.umass.edu/diversity/black-presence-project/web-du-bois) — Digital exhibit; UMass Amherst."
+    ],
+    "orig_category": "Du Bois",
+    "pos": 37
+  },
+  {
+    "id": "event-34",
+    "num": "34",
+    "title": "Du Bois River Garden Dedicated",
+    "date": "September 28, 2002",
+    "year": "2002",
+    "category": "W.E.B. Du Bois",
+    "paragraphs": [
+      "In Great Barrington, the W. E. B. Du Bois River Garden Park was dedicated on Saturday, September 28, 2002, at First Congregational Church, with Dr. David Graham Du Bois speaking. A special worship service followed at the Clinton A.M.E. Zion Church on Sunday, September 29. Du Bois often evoked rivers as symbols of justice and freedom—“born by a golden river,” he wrote of the Housatonic near his birthplace. The River Garden honors that vision, linking racial justice with environmental justice."
+    ],
+    "photo": null,
+    "archives": [
+      "[W.E.B. Du Bois River Park](https://gbriverwalk.org/historic-places/du-bois-river-park/) — Dedication, history and exhibits; Housatonic River Walk, Great Barrington."
     ],
     "orig_category": "Du Bois",
     "pos": 38

@@ -49,9 +49,9 @@ Raster policy: the only rasters on the page are the five original archival photo
 | 31 | 1963 | Du Bois Given a State Funeral in Ghana | side-l · calm | Ghana flag, podium and mourners at dusk | Palms, microphone | sun/moon arc by scroll, slow fade, wind sway | State funeral procession/square with flags and wreaths (#E31) — only with verified references |
 | 32 | 1969 | Du Bois Homesite Dedicated | side-l | Historical marker + trees on the open homesite | Podium, onlookers, bunting | independent drift, slow fade, staggered pop-in, architectural mask reveal, wind sway | Dedication ceremony crowd on the homesite lawn (#E32) — homesite landscape from reference |
 | 33 | 1980 | W. E. B. Du Bois Papers at UMass Opened | collage | Archive boxes + folder + stamp | Bookshelf, aged paper | slow fade, paper drop, staggered pop-in, architectural mask reveal, stamp thud | Special-collections reading room with microfilm reader and white gloves (#E33) |
-| 34 | 1980 | Du Bois River Garden Dedicated | plate | Master plate: river garden dedication (illustrative) | bird | independent drift, architectural mask reveal | Specific garden layout only with reference |
 | 35 | 1982 | Edna Wilks Day Established | strip | Honour rosette + bouquet | Winter tree, lantern | gentle float, lantern glow, staggered pop-in, wind sway | December church celebration with banner “Edna Wilks Day” and calendar motif (#E35) |
 | 36 | 1994 | W. E. B. Du Bois Library Named | side-r | Library building (generic columns) + books | Autumn tree, sky | sun/moon arc by scroll, gentle float, independent drift, staggered pop-in, architectural mask reveal, wind sway | Campus plaza and library exterior only with reference photograph (#E36). The master "1994 library" plate was NOT used: it paints a portrait of a real person in the window |
+| 34 | 2002 | Du Bois River Garden Dedicated | plate | Master plate: river garden dedication (illustrative) | bird | independent drift, architectural mask reveal | Specific garden layout only with reference |
 
 ## Layout glossary
 - **side-r / side-l**: illustrated comic panel beside the text, alternating sides.

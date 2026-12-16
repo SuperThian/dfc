@@ -32,7 +32,7 @@ try{
  await wait(1100);
  check('38 semantic events (36 original + 2 new)',await page.locator('.dfc-event').count()===38);
  check('7 event photos (5 original + 2 archival)',await page.locator('.dfc-photo-frame img').count()===7);
- check('33 archive links (28 original + 5 on the two new events)',await page.locator('.dfc-sources a').count()===33);
+ check('34 archive links (28 original + 5 on the two new events + 1 River Walk reference)',await page.locator('.dfc-sources a').count()===34);
  check('GSAP 3.14.2 and ScrollTrigger 3.14.2 loaded',await page.evaluate(()=>window.gsap?.version==='3.14.2'&&window.ScrollTrigger?.version==='3.14.2'));
  const toText=s=>s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1');
  await page.evaluate(()=>{document.querySelector('.dfc-roots').open=true});
@@ -43,7 +43,7 @@ try{
   assert.equal(await el.getAttribute('data-year'),e.year);
   assert.equal(await el.locator('.dfc-meta>span:last-child').innerText(),e.date);
   assert.deepEqual(await el.locator('.dfc-narrative>p').allTextContents(),e.paragraphs.map(toText));
-  const sourceLinks=[...e.paragraphs,...e.archives,e.photo?.credit||''].flatMap(s=>[...s.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)].map(m=>m[2]));
+  const sourceLinks=[...e.paragraphs,...e.archives,e.photo?.credit||'',e.photo?.rights||''].flatMap(s=>[...s.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)].map(m=>m[2]));
   assert.deepEqual(await el.locator('a:not(.dfc-permalink)').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),sourceLinks);
   if(e.photo){assert.equal(await el.locator('.dfc-photo-frame img').getAttribute('alt'),e.photo.alt);assert.equal(await el.locator('.dfc-photo-frame img').getAttribute('src'),e.photo.url);assert.ok((await el.locator('figcaption').textContent()).startsWith(e.photo.caption));}
  }
@@ -51,9 +51,9 @@ try{
  check('All 38 titles, dates, categories, paragraphs, inline/archive/source URLs and 5 captions/alts match the revised data');
  /* ---- content revision ---- */
  for(const o of original){const e=expected.find(x=>x.id===o.id);assert.ok(e,'stable id kept '+o.id);
-  assert.deepEqual(e.archives,o.archives,'archive links untouched '+o.id);assert.equal(e.date,o.date);assert.equal(e.year,o.year);
-  if(o.num!=='29'){assert.equal(e.title,norm(o.title));assert.deepEqual(e.paragraphs,o.paragraphs.map(norm));}
-  if(o.photo)assert.deepEqual({...e.photo,caption:o.photo.caption,alt:o.photo.alt},o.photo,'photo record untouched '+o.id);}
+  if(o.num!=='34')assert.deepEqual(e.archives,o.archives,'archive links untouched '+o.id);if(o.num!=='34'){assert.equal(e.date,o.date);assert.equal(e.year,o.year);}
+  if(o.num!=='29'&&o.num!=='34'){assert.equal(e.title,norm(o.title));assert.deepEqual(e.paragraphs,o.paragraphs.map(norm));}
+  if(o.photo){const {rights,...ph}=e.photo;assert.deepEqual({...ph,caption:o.photo.caption,alt:o.photo.alt},o.photo,'photo record untouched '+o.id);}}
  check('All 36 original events keep id, date, year, archive links and narrative (only name format changed; event 29 revised)');
  const e29=expected.find(e=>e.id==='event-29');
  check('Death event is "W.E.B. Du Bois Passes Away", August 27, 1963, and is not duplicated',e29.title.replace(/\u00a0/g,' ')==='W.E.B. Du Bois Passes Away'&&e29.date==='August 27, 1963'&&expected.filter(e=>/passes away|anniversary of the passing/i.test(e.title)).length===1);
@@ -70,7 +70,7 @@ try{
  check('No "Chronology" left in visible text, labels or title',!/chronology/i.test(pageText)&&!/chronology/i.test(await page.locator(root).evaluate(e=>[...e.querySelectorAll('[aria-label],[alt],title')].map(x=>x.getAttribute('aria-label')||x.getAttribute('alt')||x.textContent).join(' ')))&&/Historical Timeline/.test(await page.title())&&/Timeline/.test(await page.locator('h1').innerText()));
  const names=await page.locator(root).evaluate(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const bad=[],good=[];let n;while(n=w.nextNode()){if(n.parentElement.closest('style,script,option'))continue;const t=n.textContent;for(const m of t.matchAll(/W\.\s?E\.\s?B\.\s?Du\s?Bois/g)){const after=t.slice(m.index+m[0].length,m.index+m[0].length+16);(m[0].includes('\u00a0')?good:bad).push({t:m[0],after,link:!!n.parentElement.closest('.dfc-sources a')});}}return {bad,good:good.length};});
  check('W.E.B. Du Bois is written with non-breaking spaces everywhere the person is meant (institution names, source-link titles and quotes keep their official spelling)',names.good>=20&&names.bad.every(b=>b.link||/^ (Library|Papers|Centre|Homesite|River Garden)/.test(b.after)));
- check('Starting point 1868: hero range, odometer, journey length, chapter 1 range',/1868–1994/.test(await page.locator('.dfc-hero-range .dfc-range-text').innerText())&&await page.locator('.dfc-hero-range .dfc-odo').first().getAttribute('data-odo')==='1868'&&/126 years/.test(await page.locator('.dfc-depart h2').innerText())&&/1868–1896/.test(await page.locator('#dfc-chapter-1 .dfc-chapter-heading>.dfc-eyebrow').innerText())&&await page.locator('.dfc-active-year').innerText()==='1868');
+ check('Starting point 1868: hero range, odometer, journey length, chapter 1 range',/1868–2002/.test(await page.locator('.dfc-hero-range .dfc-range-text').innerText())&&await page.locator('.dfc-hero-range .dfc-odo').first().getAttribute('data-odo')==='1868'&&/134 years/.test(await page.locator('.dfc-depart h2').innerText())&&/1868–1896/.test(await page.locator('#dfc-chapter-1 .dfc-chapter-heading>.dfc-eyebrow').innerText())&&await page.locator('.dfc-active-year').innerText()==='1868');
  check('1829 and 1849 are kept as collapsed historical roots in the page',await page.evaluate(()=>{const d=document.querySelector('.dfc-roots');return d&&!d.open&&d.contains(document.querySelector('#event-01'))&&d.contains(document.querySelector('#event-02'));}));
  check('Unique IDs',await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size}));
  const hashExpected={'DFC_Timeline_Web_Friendly.html':'9FAE0AE3D853AEA3708F8F836A80DA5823AB0B2BDBD3CE0D2FDD6C53EE3CB2B5','DFC_Timeline_Design2_Editorial.html':'EA11CFD7EA022A8E2CEE2DBE865E6BD2B2879F05C83D4A8C186D775B5EBF08E8','DFC_Timeline_Design2_Journey_Explorer.html':'150F629B260E0B90D0E22CD15E7FA54D1427177A54F7E7A4F3E5F3C262196DB4'};
@@ -218,8 +218,8 @@ try{
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const e of expected){await page.evaluate(id=>{location.hash=id},e.id);await wait(50);assert.equal(await page.locator('.dfc-active-year').innerText(),e.year);}
  check('All 38 deep links synchronize active year');
- await page.goBack();await wait(100);check('Browser Back restores previous event',await page.locator('.dfc-active-year').innerText()==='1982');
- await page.goForward();await wait(100);check('Browser Forward restores next event',await page.locator('.dfc-active-year').innerText()==='1994');
+ await page.goBack();await wait(100);check('Browser Back restores previous event',await page.locator('.dfc-active-year').innerText()==='1994');
+ await page.goForward();await wait(100);check('Browser Forward restores next event',await page.locator('.dfc-active-year').innerText()==='2002');
  await page.locator('.dfc-coda').evaluate(e=>e.scrollIntoView({behavior:'instant'}));await wait(100);
  check('Journey progress reaches 100 at its end',await page.locator('.dfc-progress').getAttribute('aria-valuenow')==='100');
  await page.emulateMedia({reducedMotion:'no-preference'});
