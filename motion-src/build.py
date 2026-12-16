@@ -219,7 +219,7 @@ parts=[f'''{FONTS}<div id="dfc-history-motion" lang="en">
 <div class="dfc-dp-rail" aria-hidden="true"><div class="dfc-rail-line"></div>{train('dfc-train-lead')}</div>
 <ol class="dfc-stops">'''+''.join(f'<li><a href="#dfc-chapter-{i+1}"><span class="n">0{i+1}</span><span class="t">{esc(c[0])}</span><span class="y">{c[1]}</span></a></li>' for i,c in enumerate(chapters))+f'''</ol></section>
 <div class="dfc-journey" id="dfc-journey">
- <nav class="dfc-nav" aria-label="Historical journey"><div class="dfc-nav-inner"><div class="dfc-yearbox"><span class="dfc-active-year" aria-label="Active year">{FIRST_YEAR}</span><span class="dfc-odo" data-odo="{FIRST_YEAR}" aria-hidden="true"></span></div><div class="dfc-chapter-links">{nav}</div><button type="button" class="dfc-explore dfc-js" aria-haspopup="dialog" aria-controls="dfc-finder" aria-expanded="false">Explore <span aria-hidden="true">↗</span></button><a class="dfc-nojs" href="#dfc-index">Event index ↓</a></div><div class="dfc-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></nav>
+ <nav class="dfc-nav" aria-label="Historical journey"><div class="dfc-nav-inner"><div class="dfc-yearbox"><span class="dfc-active-year" aria-label="Active year">{FIRST_YEAR}</span><span class="dfc-odo" data-odo="{FIRST_YEAR}" aria-hidden="true"></span></div><div class="dfc-chapter-links">{nav}</div><button type="button" class="dfc-tour dfc-js" aria-pressed="false"><span class="dfc-tfull">Start tour</span><span class="dfc-tshort">Tour</span><span aria-hidden="true">▶</span></button><button type="button" class="dfc-explore dfc-js" aria-haspopup="dialog" aria-controls="dfc-finder" aria-expanded="false">Explore <span aria-hidden="true">↗</span></button><a class="dfc-nojs" href="#dfc-index">Event index ↓</a></div><div class="dfc-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></nav>
  <div class="dfc-reading-tools dfc-js"><span>Choose how to read</span><div><button type="button" class="dfc-view" aria-pressed="false">Archive view</button><button type="button" class="dfc-motion" aria-pressed="false">Reduce motion</button></div></div>
  <div class="dfc-story" role="region" aria-label="Historical timeline"><div class="dfc-spine" aria-hidden="true"><span class="dfc-spine-fill"></span></div>''']
 photo_index=0
@@ -248,7 +248,7 @@ for i,(title,years,start,end,color) in enumerate(chapters):
         parts.append(f'<article id="{e["id"]}" class="{cls}" data-year="{e["year"]}" data-category="{esc(e["category"])}" tabindex="-1" aria-labelledby="{e["id"]}-title" style="--category:{colors[e["category"]]}"><span class="dfc-node" aria-hidden="true"></span><div class="dfc-event-head"><span class="dfc-year">{e["year"]}</span><div class="dfc-meta"><span class="dfc-category">{esc(revisions.name(e["category"]))}</span><span>{esc(e["date"])}</span></div><h3 id="{e["id"]}-title">{esc(e["title"])}</h3></div><div class="dfc-narrative">')
         parts.extend('<p>'+inline(p)+'</p>' for p in e['paragraphs'])
         if e['archives']:
-            parts.append('<aside class="dfc-sources" aria-label="Explore the archive"><p class="dfc-eyebrow">Explore the archive ↗</p><ul>'+''.join('<li>'+inline(a)+'</li>' for a in e['archives'])+'</ul></aside>')
+            parts.append('<aside class="dfc-sources" aria-label="Explore the archive"><p class="dfc-eyebrow">Explore the archive</p><ul>'+''.join('<li>'+inline(a)+'</li>' for a in e['archives'])+'</ul></aside>')
         parts.append(f'<a class="dfc-permalink" href="#{e["id"]}" aria-label="Permanent link: {esc(e["title"])}">No. {e["pos"]:02d} <span aria-hidden="true">/ ↗</span></a></div>')
         if e['photo']:
             p=e['photo']
@@ -265,6 +265,13 @@ parts.append('''<dialog id="dfc-finder" aria-labelledby="dfc-finder-title"><div 
 <noscript><style>#dfc-history-motion .dfc-layer,#dfc-history-motion .dfc-hl{background-image:var(--bg)!important}</style></noscript><style>'''+scope((SRC/'motion.css').read_text(encoding='utf-8'))+'</style><script>'+(SRC/'motion.js').read_text(encoding='utf-8')+'</script></div>')
 snippet='\n'.join(parts).replace('__ASSETS__',ASSETS).replace('__CATOPTS__',''.join(f'<option>{esc(c)}</option>' for c in revisions.CATEGORIES))
 name='DFC_Timeline_Design2_History_in_Motion'
+# Name consistency (client revision): always "W.E.B. Du Bois", never bare "Du Bois" for the person,
+# and glued with no-break spaces so the name never splits across lines.
+import re as _re
+_NB=' '
+snippet=_re.sub(r'W\.\s?E\.\s?B\.?\s+Du\s+Bois','W.E.B. Du Bois',snippet)
+snippet=_re.sub(r'(?<!B\. )(?<!Graham )(?<!Burghardt )\bDu Bois\b(?! (?:Freedom|Library|River|Homesite|Boyhood|Papers|Centre|Center))','W.E.B. Du Bois',snippet)
+snippet=snippet.replace('W.E.B. Du Bois','W.E.B.'+_NB+'Du'+_NB+'Bois')
 (ROOT/(name+'.txt')).write_text(snippet,encoding='utf-8')
 (ROOT/(name+'.html')).write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+intro+'"><meta name="theme-color" content="#221E1C"><title>Historical Timeline — The Du Bois Freedom Center</title></head><body style="margin:0;font-family:Arial,sans-serif">\n'+snippet+'\n</body></html>\n',encoding='utf-8')
 (SRC/'expected-events.json').write_text(json.dumps(events,ensure_ascii=False,indent=2),encoding='utf-8')
