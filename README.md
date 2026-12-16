@@ -160,3 +160,16 @@ Semua perubahan editorial ada di `motion-src/revisions.py`; appendix brief tidak
 - **Root cause (measured with CDP Performance metrics and a CPU profile):** the scroll tick wrote the CSS custom property `--sp` on `.dfc-story`, the ancestor of the whole page. Every scroll frame therefore invalidated style for about 8,800 nodes. Style recalculation took about 87 s over one full scroll in headless Chrome (≈ 85% of all main-thread time), and 600+ long tasks resulted.
 - **Fix:** the spine fill now gets its `transform: scaleY()` directly on the leaf element. The tick also no longer performs layout reads (header offset, nav height and rail geometry are cached in `measure()`, which already runs on resize/refresh), and skips DOM writes when a value did not change. The dusk/night sky shift is now animated on the small `.dfc-sky` element instead of the whole stage.
 - Visuals, motion, content and Reduce Motion behaviour are unchanged.
+
+## Automatic bandwidth optimization
+
+No modes or buttons were added. Measured transferred bytes (headless Chrome, uncompressed local server, no hero/logo from the Squarespace CDN):
+
+| | Before | After |
+|---|---|---|
+| Desktop first load | 791 KB | 643 KB |
+| Mobile first load (3x DPR) | 793 KB | 451 KB |
+| Mobile, full scroll | 3,621 KB | 2,382 KB |
+| Desktop, full scroll | 2,790 KB | 2,791 KB (everything is still fetched if you read it all) |
+
+Changes: the mobile rail panoramas were loading the desktop file because a later CSS rule overrode the media query; chapter and scene parallax SVGs now load only when their chapter is within ~1,600 px; plates got an extra 860 px variant; the dimmed intro background uses the 900 px file on small screens; scene images start loading 1,500 px ahead in every browser. Layout dimensions were already reserved (width/height and aspect-ratio), so no layout shift was added.

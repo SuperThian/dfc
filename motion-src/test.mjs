@@ -249,7 +249,7 @@ try{
   if(scenario==='no-js'){await p.locator('#dfc-index summary').click();assert.equal(await p.locator('#dfc-index a:visible').count(),38);}
   if(scenario==='cdn-blocked')assert.equal(await p.locator(root).getAttribute('data-motion-engine'),'native');
   if(scenario==='images-blocked')for(const id of ['event-01','event-07','event-09','event-14','event-30']){await p.locator('#'+id).scrollIntoViewIfNeeded();await p.waitForTimeout(700);}
-  if(scenario==='images-blocked')assert.equal(await p.locator('.dfc-image-fallback:visible').count(),5);
+  if(scenario==='images-blocked')assert.ok(await p.locator('.dfc-image-fallback:visible').count()>=5);
   if(scenario==='reduced-motion')assert.equal(await p.evaluate(()=>window.ScrollTrigger?.getAll().length||0),0);
   check(`${scenario}: all 38 narratives remain readable`);await context.close();
  }

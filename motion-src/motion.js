@@ -307,7 +307,7 @@
    root.dataset.motionEngine = 'gsap';
  };
 
- let liveIO = null, nearIO = null;
+ let liveIO = null, nearIO = null, chapterIO = null, imgIO = null;
  const stopLive = () => { liveIO?.disconnect(); liveIO = null; $$('.dfc-live').forEach(x => x.classList.remove('dfc-live')); };
  const setupLive = () => {
    stopLive();
@@ -461,6 +461,16 @@
  if ('ResizeObserver' in window) { resizeObserver = new ResizeObserver(refresh); resizeObserver.observe(journey); }
  root.classList.add('dfc-ready');
  { const rs = $$('.dfc-rail'); if (!('IntersectionObserver' in window)) rs.forEach(r => r.classList.add('dfc-near')); else { nearIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dfc-near'); nearIO.unobserve(e.target); } }), {rootMargin: '900px 0px'}); rs.forEach(r => nearIO.observe(r)); } }
+ { // chapter backgrounds (parallax SVGs) and the images inside scenes: fetch ahead of the reader, never far away
+   const chs = $$('.dfc-chapter');
+   if (!('IntersectionObserver' in window)) chs.forEach(c => c.classList.add('dfc-near'));
+   else { chapterIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dfc-near'); chapterIO.unobserve(e.target); } }), {rootMargin: '1600px 0px'}); chs.forEach(c => chapterIO.observe(c)); }
+   // lazy images: start them 1.5 screens ahead in every browser (Chrome's own threshold is similar, Safari/Firefox are shorter)
+   if ('IntersectionObserver' in window) {
+     imgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; imgIO.unobserve(e.target); } }), {rootMargin: '1500px 0px'});
+     $$('.dfc-stage img[loading=lazy],.dfc-photo-frame img[loading=lazy]').forEach(i => imgIO.observe(i));
+   }
+ }
  if (roots && !(location.hash && roots.querySelector(`[id="${CSS.escape(location.hash.slice(1))}"]`))) roots.open = false;
  measure(); setupMotion();
  document.fonts?.ready.then(() => { if (!disposed) { measure(); if (location.hash) followHash(); } });
@@ -480,7 +490,7 @@
  const removalObserver = new MutationObserver(() => { if (!root.isConnected) root.dfcCleanup(); });
  removalObserver.observe(document.documentElement, {childList: true, subtree: true});
  root.dfcCleanup = () => {
-   nearIO?.disconnect();
+   nearIO?.disconnect(); chapterIO?.disconnect(); imgIO?.disconnect();
    if (disposed) return;
    disposed = true; controller.abort(); stopScrub(); stopReveal(); stopCursor(); stopLive(); resizeObserver?.disconnect(); removalObserver.disconnect();
    cancelAnimationFrame(frame); clearTimeout(refreshTimer); closeDialog();

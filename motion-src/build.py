@@ -15,7 +15,7 @@ BUILD = [[('barn',64,'clamp(100px,13vw,185px)')],
          [('market',62,'clamp(105px,14vw,200px)')],
          [('monument',70,'clamp(90px,11vw,160px)')]]
 def scene(i):
-    pal=PAL[i]; u=lambda f: f"background-image:url({ASSETS}parallax/{pal}/{f}.svg)"
+    pal=PAL[i]; u=lambda f: f"--bg:url({ASSETS}parallax/{pal}/{f}.svg)"
     b=''.join(f'<img class="dfc-bld" src="{ASSETS}buildings/{n}.svg" alt="" width="400" height="310" loading="lazy" decoding="async" style="left:{x}%;width:{w}">' for n,x,w in BUILD[i])
     train=''
     return f'<div class="dfc-scene" aria-hidden="true"><div class="dfc-layer" data-speed="0.2" style="{u("02_far_hills")}"></div><div class="dfc-layer" data-speed="0.4" style="{u("03_mid_hills")}"></div><div class="dfc-bld-row">{b}</div>{train}<div class="dfc-layer" data-speed="0.8" style="{u("04_foreground")}"></div></div>'
@@ -162,14 +162,14 @@ def render_items(items, ar, label, idx, k=1.0):
         ist = ''
         if it['rot'] or it['flip']:
             ist = f' style="{"rotate:%sdeg;" % it["rot"] if it["rot"] else ""}{"scale:-1 1;" if it["flip"] else ""}"'
-        ss = f' srcset="{ASSETS}{it["a"]}_s.webp 640w, {ASSETS}{it["a"]}.webp 1100w" sizes="(max-width:900px) 92vw, 620px"' if it['a'].startswith('master/') else ''
+        ss = f' srcset="{ASSETS}{it["a"]}_s.webp 640w, {ASSETS}{it["a"]}_m.webp 860w, {ASSETS}{it["a"]}.webp 1100w" sizes="(max-width:900px) 70vw, 620px"' if it['a'].startswith('master/') else ''
         out.append(f'<span class="dfc-it" data-fx="{it["fx"]}" style="{st}"><img src="{ASSETS}{it["a"]}.{'webp' if it["a"].startswith('master/') else 'svg'}"{ss} alt="" width="{int(w0)}" height="{int(h0)}" loading="lazy" decoding="async"{ist}></span>')
     return ''.join(out)
 def render_stage(n):
     sc = SCENES[n]; lay = sc['layout']; ar = sc.get('ar') or STAGE_AR[lay]
     hills = ''
     if sc['hills']:
-        u = lambda f: f'background-image:url({ASSETS}parallax/{sc["hills"]}/{f}.svg)'
+        u = lambda f: f'--bg:url({ASSETS}parallax/{sc["hills"]}/{f}.svg)'
         hills = f'<i class="dfc-hl dfc-hl-far" style="{u("02_far_hills")}"></i><i class="dfc-hl dfc-hl-mid" style="{u("03_mid_hills")}"></i>'
     items = render_items(sc['items'], ar, f'#{n}', [0], LAYOUT_K[lay])
     gr = '' if sc['ground'] == 'none' or not sc['gh'] else f'<i class="dfc-gr" style="height:{sc["gh"]}%"></i>'
@@ -214,7 +214,7 @@ parts=[f'''{FONTS}<div id="dfc-history-motion" lang="en">
  <a class="dfc-begin" href="#{FIRST['id']}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path id="dfc-ring-path" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" fill="none"/><text><textPath href="#dfc-ring-path" textLength="283" lengthAdjust="spacing">Begin the journey • Begin the journey • </textPath></text></svg><span class="dfc-sr">Begin the journey</span><span class="dfc-arrow" aria-hidden="true">↓</span></a></div></div>
  <p class="dfc-hero-credit">Clinton A.M.E. Zion Church interior, 2015 · Later documentation.<br><a href="{esc(hero['source'])}">The Du Bois Freedom Center · Image source ↗</a></p>
 </header>
-<section class="dfc-depart" aria-labelledby="dfc-depart-title"><div class="dfc-dp-bg" aria-hidden="true"><img src="{ASSETS}master/moonlit.webp" srcset="{ASSETS}master/moonlit_m.webp 900w, {ASSETS}master/moonlit.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><i class="dfc-dp-fade" aria-hidden="true"></i><i class="dfc-dp-stars" aria-hidden="true"></i>
+<section class="dfc-depart" aria-labelledby="dfc-depart-title"><div class="dfc-dp-bg" aria-hidden="true"><img src="{ASSETS}master/moonlit.webp" srcset="{ASSETS}master/moonlit_m.webp 900w, {ASSETS}master/moonlit.webp 1672w" sizes="(max-width:900px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><i class="dfc-dp-fade" aria-hidden="true"></i><i class="dfc-dp-stars" aria-hidden="true"></i>
 <div class="dfc-dp-copy"><p class="dfc-eyebrow">All aboard / {FIRST_YEAR} → 1994</p><h2 id="dfc-depart-title">Travel forward<br>through <em>{SPAN} years</em>.</h2><p class="dfc-dp-sub">Four chapters, thirty-six moments. Ride from the beginning, or step off at any stop.</p></div>
 <div class="dfc-dp-rail" aria-hidden="true"><div class="dfc-rail-line"></div>{train('dfc-train-lead')}</div>
 <ol class="dfc-stops">'''+''.join(f'<li><a href="#dfc-chapter-{i+1}"><span class="n">0{i+1}</span><span class="t">{esc(c[0])}</span><span class="y">{c[1]}</span></a></li>' for i,c in enumerate(chapters))+f'''</ol></section>
@@ -262,7 +262,7 @@ for i,(title,years,start,end,color) in enumerate(chapters):
 parts.append(f'''</div></div><footer class="dfc-coda"><div class="dfc-coda-sun" aria-hidden="true">{SUN}</div><p class="dfc-eyebrow">{FIRST_YEAR}–1994 / The story continues</p><h2>Reflect.<br>Remember.<br><em>Continue the Legacy.</em></h2><p>These moments remind us that Du Bois’s story—and that of Great Barrington’s Black community—is not just history. It is a living legacy of courage, faith, and imagination that continues to shape our shared pursuit of freedom and equality.</p><a href="#dfc-top">Return to the beginning <span aria-hidden="true">↑</span></a></footer>''')
 parts.append(f'<details id="dfc-index" class="dfc-index"><summary>Browse all {len(events)} events</summary><nav aria-label="All historical events">'+''.join(f'<a href="#{e["id"]}">{esc(e["date"])} — {esc(e["title"])}</a>' for e in events)+'</nav></details>')
 parts.append('''<dialog id="dfc-finder" aria-labelledby="dfc-finder-title"><div class="dfc-dialog-top"><p class="dfc-eyebrow">The historical archive</p><button type="button" class="dfc-close" aria-label="Close event finder">Close ×</button></div><h2 id="dfc-finder-title">Find a moment.</h2><p>Search the complete timeline, or jump directly to an event.</p><form class="dfc-search" role="search"><label>Search by name, year or place<input type="search" name="query" placeholder="Try Du Bois, 1963, Great Barrington…" autocomplete="off"></label><label>Category<select name="category"><option value="">All categories</option>__CATOPTS__</select></label><button type="reset">Reset</button></form><p class="dfc-result-count" role="status" aria-live="polite"></p><div class="dfc-results"></div><div class="dfc-empty" hidden><img src="__ASSETS__ui/empty_search.svg" alt="" width="360" height="260"><p>No events found. Try another search or reset the filters.</p></div></dialog>
-<style>'''+scope((SRC/'motion.css').read_text(encoding='utf-8'))+'</style><script>'+(SRC/'motion.js').read_text(encoding='utf-8')+'</script></div>')
+<noscript><style>#dfc-history-motion .dfc-layer,#dfc-history-motion .dfc-hl{background-image:var(--bg)!important}</style></noscript><style>'''+scope((SRC/'motion.css').read_text(encoding='utf-8'))+'</style><script>'+(SRC/'motion.js').read_text(encoding='utf-8')+'</script></div>')
 snippet='\n'.join(parts).replace('__ASSETS__',ASSETS).replace('__CATOPTS__',''.join(f'<option>{esc(c)}</option>' for c in revisions.CATEGORIES))
 name='DFC_Timeline_Design2_History_in_Motion'
 (ROOT/(name+'.txt')).write_text(snippet,encoding='utf-8')

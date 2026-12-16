@@ -553,7 +553,8 @@ dialog{width:calc(100% - 20px);max-height:calc(100svh - 20px);padding:20px;borde
 .dfc-pre{transition-duration:.6s}
 }
 
-.dfc-rail.dfc-near .dfc-rail-scene{background-image:var(--bg)}
+@media(min-width:901px){.dfc-rail.dfc-near .dfc-rail-scene{background-image:var(--bg)}}
+.dfc-chapter.dfc-near .dfc-layer,.dfc-chapter.dfc-near .dfc-hl{background-image:var(--bg)}
 .dfc-category{max-width:100%;min-width:0}
 &.dfc-archive .dfc-event-head>*{min-width:0}
 @media(max-width:400px){&.dfc-archive .dfc-event-head{grid-template-columns:68px minmax(0,1fr);gap:10px}&.dfc-archive .dfc-year{font-size:28px}}
