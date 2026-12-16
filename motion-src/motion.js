@@ -13,10 +13,10 @@
  const chapterLinks = $$('.dfc-chapter-links a'), tourBtn = $('.dfc-tour');
  const controller = new AbortController(), signal = controller.signal;
  const on = (el, type, fn, options = {}) => el.addEventListener(type, fn, {...options, signal});
- const media = matchMedia('(prefers-reduced-motion: reduce)'), desktop = matchMedia('(min-width: 901px)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
- let manual = false, archive = false, frame = 0, refreshTimer = 0, mm = null, storyTop = 0, storyHeight = 1, introDone = false, cursor = null;
+ const media = matchMedia('(prefers-reduced-motion: reduce)'), desktop = matchMedia('(min-width: 901px)');
+ let manual = false, archive = false, frame = 0, refreshTimer = 0, mm = null, storyTop = 0, storyHeight = 1;
  let active = null, lastChapter = null, resizeObserver = null, disposed = false, returnFocus = null;
- let offsets = [], chapterOffsets = [], journeyTop = 0, journeyHeight = 1, pending = [];
+ let offsets = [], chapterOffsets = [], journeyTop = 0, journeyHeight = 1;
  let gs = null, st = null;
  const reduced = () => manual || media.matches;
  const record = events.map(el => ({el, title:el.querySelector('h3').textContent, year:el.dataset.year,
@@ -25,37 +25,6 @@
  let hoCache = 0, navH = 0; // cached: reading computed style / offsetHeight inside the scroll tick forces layout
  const readHeaderOffset = () => Math.max(parseFloat(getComputedStyle(root).getPropertyValue('--dfc-header-offset')) || 0,
    parseFloat(getComputedStyle(root).getPropertyValue('--dfc-measured-header')) || 0);
-
- /* ---------- text splitting (idempotent, accessible) ---------- */
- const split = (el, mode, sr) => {
-   if (!el || el.dataset.dfcSplit) return;
-   const text = el.textContent.replace(/\s+/g, ' ').trim();
-   el.dataset.dfcSplit = mode; el.dataset.dfcOrig = el.innerHTML;
-   let n = 0;
-   const walk = node => [...node.childNodes].forEach(child => {
-     if (child.nodeType === 1) { if (!child.classList.contains('dfc-sr')) walk(child); return; }
-     if (child.nodeType !== 3) return;
-     const frag = document.createDocumentFragment();
-     child.textContent.split(/([ \t\r\n]+)/).forEach(part => {
-       if (!part) return;
-       if (/^[ \t\r\n]+$/.test(part)) { frag.append(' '); return; }
-       const word = document.createElement('span'); word.className = 'dfc-w'; word.setAttribute('aria-hidden', 'true');
-       (mode === 'chars' ? [...part] : [part]).forEach(piece => {
-         const c = document.createElement('span'); c.className = 'dfc-c'; c.style.setProperty('--i', n++); c.textContent = piece; word.append(c);
-       });
-       frag.append(word);
-     });
-     child.replaceWith(frag);
-   });
-   walk(el);
-   if (sr) { const s = document.createElement('span'); s.className = 'dfc-sr'; s.textContent = text; el.append(s); }
-   else el.setAttribute('aria-label', text);
-   el.classList.add('dfc-sp');
- };
- const unsplit = () => $$('[data-dfc-split]').forEach(el => {
-   el.innerHTML = el.dataset.dfcOrig; el.removeAttribute('data-dfc-split'); el.removeAttribute('data-dfc-orig');
-   el.removeAttribute('aria-label'); el.classList.remove('dfc-sp');
- });
 
  /* ---------- odometers ---------- */
  const buildOdo = (host, value) => {
@@ -93,7 +62,6 @@
    const rect = journey.getBoundingClientRect();
    journeyTop = rect.top + scrollY; journeyHeight = rect.height;
    const sr = story.getBoundingClientRect(); storyTop = sr.top + scrollY; storyHeight = sr.height;
-   pending.forEach(p => { p.top = p.el.getBoundingClientRect().top + scrollY; });
    railBox = rails.map(r => { const q = r.getBoundingClientRect(); return { top: q.top + scrollY, h: q.height }; });
    requestTick();
  };
@@ -101,7 +69,6 @@
  let railBox = []; // cached geometry (measure()), so the scroll tick performs no layout reads
  const spineFill = $('.dfc-spine-fill', story);
  const progressFill = $('.dfc-progress span'); let lastProgress = -1, lastPv = '', lastSp = '';
- const years = events.map(el => $('.dfc-year', el)), fills = new Array(events.length).fill(-1);
  const tick = () => {
    frame = 0;
    if (disposed || !root.isConnected) return;
@@ -129,12 +96,6 @@
      if (a._p !== v) { a._p = v; a.style.setProperty('--p', v); }
    });
    rails.forEach((r, i) => { if (railTp[i] !== r._tp) { r._tp = railTp[i]; r.style.setProperty('--tp', railTp[i]); } });
-   if (root.classList.contains('dfc-fx')) for (let i = 0; i < events.length; i++) {
-     const top = offsets[i] - scrollY;
-     if (top > innerHeight * 1.3 || top < -innerHeight * .6) continue;
-     const f = Math.round(clamp((innerHeight * .94 - top - 30) / (innerHeight * .46), 0, 1) * 50) * 2;
-     if (f !== fills[i]) { fills[i] = f; years[i].style.setProperty('--fill', f + '%'); }
-   }
    const progress = clamp((scrollY + headerOffset() - journeyTop) / Math.max(1, journeyHeight - innerHeight + headerOffset()), 0, 1);
    if (progress !== lastProgress) {
      lastProgress = progress; progressFill.style.transform = `scaleX(${progress})`;
@@ -143,11 +104,6 @@
    // transform on the leaf element: a custom property on .dfc-story would restyle the whole page subtree every frame
    const sp = `scaleY(${clamp((scrollY + innerHeight * .6 - storyTop) / Math.max(1, storyHeight), 0, 1).toFixed(4)})`;
    if (spineFill && sp !== lastSp) { lastSp = sp; spineFill.style.transform = sp; }
-   // once-only reveals: robust against jumps, deep links and fast scrolling
-   if (pending.length) {
-     const edge = scrollY + innerHeight * .9;
-     for (let i = pending.length - 1; i >= 0; i--) if (pending[i].top < edge) { const el = pending[i].el; el.classList.add('dfc-in'); el._dfcT = setTimeout(() => el.classList.remove('dfc-pre', 'dfc-in'), 3400); pending.splice(i, 1); }
-   }
  };
  function requestTick() { if (!frame && !disposed) frame = requestAnimationFrame(tick); }
  const refresh = () => {
@@ -156,159 +112,62 @@
  };
 
  /* ---------- one-time DOM enhancement ---------- */
- $$('.dfc-odo').forEach(h => buildOdo(h, h.dataset.odo));
- setOdo(navOdo, navOdo.dataset.odo, 0);
- split($('h1'), 'chars');
- $$(desktop.matches ? '.dfc-chapter-heading h2, .dfc-depart h2, .dfc-coda h2, h3' : '.dfc-chapter-heading h2, .dfc-depart h2, .dfc-coda h2').forEach(el => split(el, 'words'));
- if (desktop.matches) $$('.dfc-year').forEach(el => split(el, 'chars', true));
-
- /* ---------- motion: reveal, hero intro, cursor, magnetic ---------- */
- const REVEAL = '.dfc-dp-copy .dfc-eyebrow,.dfc-depart h2,.dfc-dp-sub,.dfc-stops li,.dfc-rail-sign,.dfc-chapter-heading>.dfc-eyebrow,.dfc-chapter-heading h2,.dfc-range,.dfc-year,.dfc-meta,.dfc-event h3,.dfc-narrative>p,.dfc-sources,.dfc-permalink,.dfc-photo-frame,.dfc-photo figcaption,.dfc-stage,.dfc-coda>.dfc-eyebrow,.dfc-coda h2,.dfc-coda>p,.dfc-coda>a';
- const setupReveal = () => {
-   const groups = new Map();
-   $$(REVEAL).forEach(el => {
-     if (el.closest('[hidden]')) return;
-     const r = el.getBoundingClientRect();
-     if (r.top < innerHeight * .9) return;
-     const parent = el.closest('article,section,footer,header') || root;
-     const k = groups.get(parent) || 0; groups.set(parent, k + 1);
-     el.style.setProperty('--sd', `${Math.min(k * 70, 350)}ms`);
-     el.classList.add('dfc-pre'); pending.push({el, top: r.top + scrollY});
-   });
- };
- const heroIntro = () => {
-   if (introDone) return;
-   introDone = true;
-   hero.classList.add('dfc-hero-pre');
-   const ranges = $$('.dfc-hero-range .dfc-odo');
-   ranges.forEach(h => setOdo(h, '0000', 0));
-   requestAnimationFrame(() => requestAnimationFrame(() => {
-     if (disposed) return;
-     hero.classList.add('dfc-hero-go');
-     setTimeout(() => ranges.forEach((h, i) => setOdo(h, h.dataset.odo, 90)), 700);
-   }));
- };
- const setupCursor = () => {
-   if (cursor || !fine.matches) return;
-   const el = cursor = document.createElement('div'); el.className = 'dfc-cursor'; el.setAttribute('aria-hidden', 'true'); root.append(el);
-   const own = new AbortController(); el.dfcAbort = own;
-   const listen = (target, type, fn) => target.addEventListener(type, fn, {signal: AbortSignal.any([signal, own.signal])});
-   let x = 0, y = 0, cx = 0, cy = 0, raf = 0, shown = false;
-   const loop = () => {
-     cx += (x - cx) * .2; cy += (y - cy) * .2;
-     el.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-     raf = Math.abs(x - cx) + Math.abs(y - cy) > .15 ? requestAnimationFrame(loop) : 0;
-   };
-   const move = e => {
-     if (e.pointerType !== 'mouse') return;
-     x = e.clientX; y = e.clientY;
-     if (!shown) { shown = true; cx = x; cy = y; el.classList.add('dfc-cursor-on'); }
-     if (!raf) raf = requestAnimationFrame(loop);
-     const t = e.target.closest ? e.target : null;
-     el.classList.toggle('dfc-cursor-link', !!(t && t.closest('a,button,summary,input,select')));
-     el.classList.toggle('dfc-cursor-view', !!(t && t.closest('.dfc-photo-frame') && !t.closest('a')));
-   };
-   el.dfcStop = () => cancelAnimationFrame(raf);
-   listen(root, 'pointermove', move);
-   listen(root, 'pointerleave', () => { shown = false; el.classList.remove('dfc-cursor-on'); });
- };
- const stopCursor = () => { if (cursor) { cursor.dfcAbort.abort(); cursor.dfcStop(); cursor.remove(); cursor = null; } };
- // mouse parallax on hero cards + magnetic buttons (pure vanilla; transitions smooth them)
- on(hero, 'pointermove', e => {
-   if (e.pointerType !== 'mouse' || reduced() || !desktop.matches) return;
-   const r = hero.getBoundingClientRect();
-   hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
-   hero.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
- });
- on(hero, 'pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
- [$('.dfc-begin'), explore].forEach(el => {
-   on(el, 'pointermove', e => {
-     if (e.pointerType !== 'mouse' || reduced()) return;
-     const r = el.getBoundingClientRect();
-     el.style.setProperty('--tx', `${((e.clientX - r.left - r.width / 2) * .3).toFixed(1)}px`);
-     el.style.setProperty('--ty', `${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px`);
-   });
-   on(el, 'pointerleave', () => { el.style.setProperty('--tx', '0px'); el.style.setProperty('--ty', '0px'); });
- });
-
+ // every odometer is built at its final value: no count-up from 0000, the years are readable at first paint
+ $$('.dfc-odo').forEach(h => { buildOdo(h, h.dataset.odo); setOdo(h, h.dataset.odo, 0); });
  /* ---------- GSAP / ScrollTrigger scrubbed layer ---------- */
  const stopScrub = () => {
    if (mm) { mm.revert(); mm = null; }
-   root.classList.remove('dfc-fx', 'dfc-gsapbelt');
+   root.classList.remove('dfc-gsapbelt');
  };
  const setupScrub = () => {
    stopScrub();
    if (!gs || !st || reduced() || archive) return;
    gs.registerPlugin(st);
    mm = gs.matchMedia();
-   {
-     mm.add('(min-width: 901px)', () => {
-       root.classList.add('dfc-fx', 'dfc-gsapbelt');
-       const scrub = (trigger, start, end, amount = .7) => ({trigger, start, end, scrub: amount});
-       // HERO: zoom, drift, parallax and a cinematic fade as the page begins
-       const img = $('.dfc-hero-image img'), lines = $$('.dfc-hero h1 .dfc-line');
-       gs.timeline({scrollTrigger: scrub(hero, 'top top', 'bottom top', .8), defaults: {ease: 'none'}})
-         .to(img, {scale: 1.14, yPercent: 8}, 0)
-         .to(lines[0], {xPercent: -7, yPercent: -10}, 0)
-         .to(lines[1], {xPercent: 6, yPercent: -22}, 0)
-         .to('.dfc-hero-sun .dfc-sun', {yPercent: -14, scale: 1.18, rotation: 14}, 0)
-         .to('.dfc-hero-copy', {yPercent: -9, opacity: 0}, 0)
-         .to('.dfc-hero-top', {yPercent: -80, opacity: 0}, 0)
-         .to($$('.dfc-float'), {yPercent: i => [-90, -170, -60, -120][i % 4]}, 0);
-       // DEPARTURE FRAME: the night scene drifts slower than the page, the copy lifts away
-       gs.fromTo('.dfc-dp-bg img', {yPercent: -7, scale: 1.08}, {yPercent: 7, scale: 1, ease: 'none', scrollTrigger: scrub('.dfc-depart', 'top bottom', 'bottom top', .8)});
-       gs.fromTo('.dfc-dp-copy', {yPercent: 14}, {yPercent: -12, ease: 'none', scrollTrigger: scrub('.dfc-depart', 'top bottom', 'bottom top', .7)});
-       // INTRO + SPINE are driven by tick(); chapters: curtain expansion, giant numeral, spinning sun
-       chapters.forEach((el, i) => {
-         const head = $('.dfc-chapter-heading', el);
-         if (i) gs.fromTo(el, {clipPath: 'inset(11vh 6vw 0vw 6vw round 54px 54px 0px 0px)'}, {clipPath: 'inset(0vh 0vw 0vw 0vw round 0px 0px 0px 0px)', ease: 'none',
-           scrollTrigger: scrub(el, 'top bottom', 'top 26%', true)});
-         const tl = gs.timeline({scrollTrigger: scrub(head, 'top bottom', 'bottom top', .6), defaults: {ease: 'none', duration: 1}});
-         tl.fromTo($('.dfc-chapter-num', el), {yPercent: 18, xPercent: 6}, {yPercent: -26, xPercent: -6}, 0);
-         $$('.dfc-layer', el).forEach(l => tl.fromTo(l, {xPercent: 0}, {xPercent: -(+l.dataset.speed) * 26}, 0));
-         $$('.dfc-bld-row', el).forEach(r => tl.fromTo(r, {xPercent: 2.5}, {xPercent: -2.5}, 0));
-         tl.fromTo($('.dfc-chapter-sun .dfc-sun', el), {rotation: -40, scale: .86}, {rotation: 80, scale: 1.08}, 0);
-       });
-       // EVENTS: liquid-fill years, parallax photos
-       events.forEach((el, i) => {
-         const year = $('.dfc-year', el), photo = $('.dfc-photo', el);
-         if (photo && !el.classList.contains('dfc-feature')) gs.fromTo(photo, {y: 22}, {y: -22, ease: 'none', scrollTrigger: scrub(el, 'top bottom', 'bottom top', .6)});
-         if (photo && el.classList.contains('dfc-feature')) gs.fromTo(photo, {scale: .84}, {scale: 1, ease: 'none', scrollTrigger: scrub(photo, 'top 98%', 'top 38%', .6)});
-       });
-       // EVENT STAGES: each illustrated scene has its own choreography (sun/moon arcs, rides, builds, day-to-night)
-       $$('.dfc-stage').forEach(stage => {
-         const calm = stage.dataset.tone === 'calm', trig = stage.closest('.dfc-photo') || stage;
-         const tl = gs.timeline({scrollTrigger: scrub(trig, 'top bottom', 'bottom top', .6), defaults: {ease: 'none'}});
-         let n = 0;
-         const seg = (el, from, to, a0 = 0, a1 = 1) => { tl.fromTo(el, from, Object.assign({duration: a1 - a0}, to), a0); n++; };
-         $$('.dfc-it', stage).forEach(it => {
-           const fx = it.dataset.fx;
-           if (fx === 'arc') seg(it, {yPercent: 80}, {yPercent: -50});
-           else if (fx === 'ride') seg(it, {xPercent: -55}, {xPercent: 45}, .04, .75);
-           else if (fx === 'march') seg(it, {xPercent: -12}, {xPercent: 7}, .04, .75);
-           else if (fx === 'flame-out') seg(it, {scale: 1, opacity: 1}, {scale: .05, opacity: 0}, .3, .62);
-           else if (fx === 'ghost') seg(it, {opacity: .28}, {opacity: 1}, .12, .5);
-           else if (fx === 'dig') seg(it, {clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)'}, .18, .52);
-           else if (!calm && !it.parentElement.classList.contains('dfc-grp') && !['drift', 'blink', 'smoke', 'flow', 'leaf', 'note', 'eject', 'spin'].includes(fx)) {
-             const d = (parseInt(it.style.zIndex, 10) / 10) - 2.5;
-             if (d) seg(it, {yPercent: d * 7}, {yPercent: -d * 7});
-           }
-         });
-         $$('.dfc-hl-far', stage).forEach(l => seg(l, {xPercent: 0}, {xPercent: -3}));
-         $$('.dfc-hl-mid', stage).forEach(l => seg(l, {xPercent: 0}, {xPercent: -8}));
-         if (stage.dataset.shift === 'night') seg($('.dfc-sky', stage), {'--shift': 0}, {'--shift': .72}, .15, .72);
-         if (stage.dataset.shift === 'dawn') seg($('.dfc-sky', stage), {'--shift': .72}, {'--shift': 0}, .15, .72);
-         if (!n) tl.scrollTrigger.kill();
-       });
-       // CODA: the sun rises
-       gs.fromTo('.dfc-coda-sun', {yPercent: 38, rotation: -40}, {yPercent: -4, rotation: 50, ease: 'none', scrollTrigger: scrub('.dfc-coda', 'top bottom', 'center center', .8)});
-       return () => root.classList.remove('dfc-fx', 'dfc-gsapbelt');
+   mm.add('(min-width: 901px)', () => {
+     root.classList.add('dfc-gsapbelt');
+     const scrub = (trigger, start, end, amount = .7) => ({trigger, start, end, scrub: amount});
+     // HERO: slow zoom and lift as the page begins (the content itself is visible from first paint)
+     gs.timeline({scrollTrigger: scrub(hero, 'top top', 'bottom top', .8), defaults: {ease: 'none'}})
+       .to($('.dfc-hero-image img'), {scale: 1.1, yPercent: 6}, 0)
+       .to('.dfc-hero-sun .dfc-sun', {yPercent: -12, scale: 1.12}, 0)
+       .to('.dfc-hero-copy', {yPercent: -9, opacity: 0}, 0)
+       .to('.dfc-hero-top', {yPercent: -80, opacity: 0}, 0)
+       .to($$('.dfc-float'), {yPercent: i => [-90, -170, -60, -120][i % 4]}, 0);
+     // DEPARTURE FRAME: the night scene drifts slower than the page
+     gs.fromTo('.dfc-dp-bg img', {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: scrub('.dfc-depart', 'top bottom', 'bottom top', .8)});
+     // CHAPTER SCENERY: three hill layers and the landmark drift at different speeds, the sun turns
+     chapters.forEach(el => {
+       const head = $('.dfc-chapter-heading', el);
+       const tl = gs.timeline({scrollTrigger: scrub(head, 'top bottom', 'bottom top', .6), defaults: {ease: 'none', duration: 1}});
+       $$('.dfc-layer', el).forEach(l => tl.fromTo(l, {xPercent: 0}, {xPercent: -(+l.dataset.speed) * 26}, 0));
+       $$('.dfc-bld-row', el).forEach(r => tl.fromTo(r, {xPercent: 2.5}, {xPercent: -2.5}, 0));
+       tl.fromTo($('.dfc-chapter-sun .dfc-sun', el), {rotation: -40}, {rotation: 80}, 0);
      });
-   }
+     // STORY MOMENTS ONLY: sun/moon arcs, the march, the fire going out, dusk turning to night or dawn
+     $$('.dfc-stage').forEach(stage => {
+       const trig = stage.closest('.dfc-photo') || stage;
+       const tl = gs.timeline({scrollTrigger: scrub(trig, 'top bottom', 'bottom top', .6), defaults: {ease: 'none'}});
+       let n = 0;
+       const seg = (el, from, to, a0 = 0, a1 = 1) => { tl.fromTo(el, from, Object.assign({duration: a1 - a0}, to), a0); n++; };
+       $$('.dfc-it', stage).forEach(it => {
+         const fx = it.dataset.fx;
+         if (fx === 'arc') seg(it, {yPercent: 80}, {yPercent: -50});
+         else if (fx === 'march') seg(it, {xPercent: -12}, {xPercent: 7}, .04, .75);
+         else if (fx === 'flame-out') seg(it, {scale: 1, opacity: 1}, {scale: .05, opacity: 0}, .3, .62);
+       });
+       if (stage.dataset.shift === 'night') seg($('.dfc-sky', stage), {'--shift': 0}, {'--shift': .72}, .15, .72);
+       if (stage.dataset.shift === 'dawn') seg($('.dfc-sky', stage), {'--shift': .72}, {'--shift': 0}, .15, .72);
+       if (!n) tl.scrollTrigger.kill();
+     });
+     // CODA: the sun rises
+     gs.fromTo('.dfc-coda-sun', {yPercent: 30}, {yPercent: -4, ease: 'none', scrollTrigger: scrub('.dfc-coda', 'top bottom', 'center center', .8)});
+     return () => root.classList.remove('dfc-gsapbelt');
+   });
    root.dataset.motionEngine = 'gsap';
  };
 
- let liveIO = null, nearIO = null, chapterIO = null, imgIO = null;
+ let liveIO = null;
  const stopLive = () => { liveIO?.disconnect(); liveIO = null; $$('.dfc-live').forEach(x => x.classList.remove('dfc-live')); };
  const setupLive = () => {
    stopLive();
@@ -317,21 +176,14 @@
    liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dfc-live', e.isIntersecting)), {rootMargin: '60px 0px'});
    stages.forEach(x => liveIO.observe(x));
  };
- const stopReveal = () => {
-   pending = [];
-   $$('.dfc-pre').forEach(el => { clearTimeout(el._dfcT); el.classList.remove('dfc-pre', 'dfc-in'); el.style.removeProperty('--sd'); });
- };
  const setupMotion = () => {
-   stopScrub(); stopReveal(); stopCursor(); stopLive();
+   stopScrub(); stopLive();
    root.classList.toggle('dfc-reduced', reduced());
    motion.setAttribute('aria-pressed', String(reduced()));
    motion.textContent = media.matches ? 'Reduced motion (system)' : 'Reduce motion';
    motion.disabled = media.matches;
-   if (reduced() || archive) {
-     hero.classList.remove('dfc-hero-pre', 'dfc-hero-go'); introDone = true;
-     root.dataset.motionEngine = 'static'; refresh(); return;
-   }
-   heroIntro(); setupReveal(); setupLive(); setupCursor();
+   if (reduced() || archive) { root.dataset.motionEngine = 'static'; refresh(); return; }
+   setupLive();
    if (gs && st) setupScrub(); else root.dataset.motionEngine = 'native';
    refresh(); requestTick();
  };
@@ -383,7 +235,7 @@
      const a = document.createElement('a'); a.href = `#${r.el.id}`;
      const y = document.createElement('span'); y.className = 'dfc-result-year'; y.textContent = r.year;
      const title = document.createElement('span'); title.textContent = r.title;
-     const meta = document.createElement('small'); meta.textContent = `${r.date} · ${r.category.replace(/W\.E\.B\. Du Bois/, "W.E.B.\u00a0Du\u00a0Bois")}`; title.append(meta);
+     const meta = document.createElement('small'); meta.textContent = `${r.date} · ${r.category}`; title.append(meta);
      const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true');
      a.append(y, title, arrow); fragment.append(a);
    });
@@ -500,22 +352,11 @@
      if (fallback) fallback.hidden = false;
      refresh();
    };
-   on(img, 'error', failed); on(img, 'load', refresh);
+   on(img, 'error', failed);
    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) failed();
  });
  if ('ResizeObserver' in window) { resizeObserver = new ResizeObserver(refresh); resizeObserver.observe(journey); }
  root.classList.add('dfc-ready');
- { const rs = $$('.dfc-rail'); if (!('IntersectionObserver' in window)) rs.forEach(r => r.classList.add('dfc-near')); else { nearIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dfc-near'); nearIO.unobserve(e.target); } }), {rootMargin: '900px 0px'}); rs.forEach(r => nearIO.observe(r)); } }
- { // chapter backgrounds (parallax SVGs) and the images inside scenes: fetch ahead of the reader, never far away
-   const chs = $$('.dfc-chapter');
-   if (!('IntersectionObserver' in window)) chs.forEach(c => c.classList.add('dfc-near'));
-   else { chapterIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dfc-near'); chapterIO.unobserve(e.target); } }), {rootMargin: '1600px 0px'}); chs.forEach(c => chapterIO.observe(c)); }
-   // lazy images: start them 1.5 screens ahead in every browser (Chrome's own threshold is similar, Safari/Firefox are shorter)
-   if ('IntersectionObserver' in window) {
-     imgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; imgIO.unobserve(e.target); } }), {rootMargin: '1500px 0px'});
-     $$('.dfc-stage img[loading=lazy],.dfc-photo-frame img[loading=lazy]').forEach(i => imgIO.observe(i));
-   }
- }
  if (roots && !(location.hash && roots.querySelector(`[id="${CSS.escape(location.hash.slice(1))}"]`))) roots.open = false;
  measure(); setupMotion();
  document.fonts?.ready.then(() => { if (!disposed) { measure(); if (location.hash) followHash(); } });
@@ -535,12 +376,9 @@
  const removalObserver = new MutationObserver(() => { if (!root.isConnected) root.dfcCleanup(); });
  removalObserver.observe(document.documentElement, {childList: true, subtree: true});
  root.dfcCleanup = () => {
-   nearIO?.disconnect(); chapterIO?.disconnect(); imgIO?.disconnect();
    if (disposed) return;
-   disposed = true; stopTour(); controller.abort(); stopScrub(); stopReveal(); stopCursor(); stopLive(); resizeObserver?.disconnect(); removalObserver.disconnect();
+   disposed = true; stopTour(); controller.abort(); stopScrub(); stopLive(); resizeObserver?.disconnect(); removalObserver.disconnect();
    cancelAnimationFrame(frame); clearTimeout(refreshTimer); closeDialog();
-   hero.classList.remove('dfc-hero-pre', 'dfc-hero-go');
-   unsplit();
    events.forEach(el => { el.querySelector('.dfc-expand')?.remove(); el.querySelector('.dfc-narrative').hidden = false; const p = el.querySelector('.dfc-photo'); if (p) p.hidden = false; el.classList.remove('dfc-current'); });
    root.classList.remove('dfc-ready', 'dfc-archive', 'dfc-reduced');
  };

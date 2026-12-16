@@ -135,10 +135,10 @@ try{
   const layouts=await page.evaluate(()=>[...new Set([...document.querySelectorAll('.dfc-stage')].map(s=>s.dataset.layout))]);
   check('Layout variety: at least 7 distinct scene layouts',layouts.length>=7);
   check('Calm treatment on 8 solemn events (death, fire, violence)',await page.locator('.dfc-stage[data-tone=calm]').count()===8);
-  const perf=await page.evaluate(()=>({st:ScrollTrigger.getAll().length,chars:document.querySelectorAll('.dfc-c').length,navBlur:getComputedStyle(document.querySelector('.dfc-nav')).backdropFilter,cWill:getComputedStyle(document.querySelector('.dfc-c')).willChange,plateSrcset:[...document.querySelectorAll('.dfc-stage[data-layout=plate] img[src$=".webp"]')].every(i=>/640w/.test(i.srcset)),heroSrcset:/format=/.test(document.querySelector('.dfc-hero-image img').srcset),railBg:[...document.querySelectorAll('.dfc-rail')].map(r=>[r.classList.contains('dfc-near'),getComputedStyle(r.querySelector('.dfc-rail-scene')).backgroundImage!=='none'])}));
+  const perf=await page.evaluate(()=>({st:ScrollTrigger.getAll().length,navBlur:getComputedStyle(document.querySelector('.dfc-nav')).backdropFilter,items:document.querySelectorAll('.dfc-it').length,pre:document.querySelectorAll('.dfc-pre').length,grain:document.querySelectorAll('.dfc-grain,.dfc-cursor').length,plateSrcset:[...document.querySelectorAll('.dfc-stage[data-layout=plate] img[src$=".webp"]')].every(i=>/640w/.test(i.srcset)),heroSrcset:/format=/.test(document.querySelector('.dfc-hero-image img').srcset),railBg:[...document.querySelectorAll('.dfc-rail')].map(r=>getComputedStyle(r.querySelector('.dfc-rail-scene')).backgroundImage!=='none')}));
   report.performance=perf;
-  check('Performance: ScrollTrigger count reduced (<=80, was 239), no nav backdrop blur, no will-change on split characters',perf.st<=80&&perf.navBlur==='none'&&perf.cWill==='auto');
-  check('Performance: responsive WebP/srcset on plates and hero; rail panoramas load only when near',perf.plateSrcset&&perf.heroSrcset&&perf.railBg.every(([near,has])=>near===has));
+  check('Performance: ScrollTrigger count <=80, no nav backdrop blur, <=130 stage items (was 221), no reveal classes, grain or custom cursor',perf.st<=80&&perf.navBlur==='none'&&perf.items<=130&&perf.pre===0&&perf.grain===0);
+  check('Performance: responsive WebP/srcset on plates and hero; rail panoramas are visible without deferred loading',perf.plateSrcset&&perf.heroSrcset&&perf.railBg.every(Boolean));
   check('Old split intro / four-chapter list is gone',await page.locator('.dfc-intro,.dfc-toc,.dfc-legend,.dfc-ribbons').count()===0);
   check('Departure frame with 4 chapter stops replaces it',await page.locator('.dfc-depart .dfc-stops a').count()===4&&await page.locator('.dfc-depart h2').count()===1);
   check('Train kept: 1 in the departure frame + 3 chapter rail transitions',await page.locator('.dfc-train').count()===4&&await page.locator('.dfc-rail').count()===3);
@@ -206,7 +206,7 @@ try{
  for(const width of [390,1440,1024,768,1440]){await page.setViewportSize({width,height:900});await wait(200);}
  check('Resize does not duplicate triggers',await page.evaluate(()=>ScrollTrigger.getAll().length)===triggers);
  // Audit the full journey, the modal, archive, and dark chapter.
- await wait(3800); // let reveal transitions finish: axe must not sample half-transparent frames
+ await wait(800); // content is visible immediately; short settle for the odometer
  for(const mode of ['journey','finder','archive']){
   if(mode==='finder')await page.locator('.dfc-explore').click();
   if(mode==='archive'){await page.locator('.dfc-close').click();await page.locator('.dfc-view').click();}
