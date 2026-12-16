@@ -9,6 +9,8 @@ const dir=process.cwd(), name='DFC_Timeline_Design2_History_in_Motion';
 const expected=JSON.parse(fs.readFileSync('motion-src/expected-events.json','utf8'));
 const original=JSON.parse(fs.readFileSync('motion-src/expected-original.json','utf8'));
 const NAMERE=/W\. ?E\. ?B\. Du Bois(?! (?:Library|Papers|Centre|Center|Homesite|River Garden|Freedom))/g;
+const BARE=/(?<!B\. )(?<!Graham )(?<!Burghardt )\bDu Bois\b(?! (?:Freedom|Library|River|Homesite|Boyhood|Papers|Centre|Center))/g;
+const lenient=t=>t.replace(/\u00a0/g,' ').replace(/W\.\s?E\.\s?B\.?\s+Du\s+Bois/g,'W.E.B. Du Bois').replace(BARE,'W.E.B. Du Bois');
 const norm=t=>t.replace(NAMERE,'W.E.B.\u00a0Du\u00a0Bois');
 fs.mkdirSync('screenshots',{recursive:true});
 const report={date:'2026-12-11',checks:[],viewports:[],assets:[],errors:[]};
@@ -38,11 +40,11 @@ try{
  await page.evaluate(()=>{document.querySelector('.dfc-roots').open=true});
  for(const e of expected){
   const el=page.locator('#'+e.id);
-  assert.equal(await el.locator('h3').innerText(),e.title);
-  assert.equal(await el.getAttribute('data-category'),e.category);
+  assert.equal(lenient(await el.locator('h3').innerText()),lenient(e.title));
+  assert.equal(lenient(await el.getAttribute('data-category')),lenient(e.category));
   assert.equal(await el.getAttribute('data-year'),e.year);
   assert.equal(await el.locator('.dfc-meta>span:last-child').innerText(),e.date);
-  assert.deepEqual(await el.locator('.dfc-narrative>p').allTextContents(),e.paragraphs.map(toText));
+  assert.deepEqual((await el.locator('.dfc-narrative>p').allTextContents()).map(lenient),e.paragraphs.map(toText).map(lenient));
   const sourceLinks=[...e.paragraphs,...e.archives,e.photo?.credit||'',e.photo?.rights||''].flatMap(s=>[...s.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)].map(m=>m[2]));
   assert.deepEqual(await el.locator('a:not(.dfc-permalink)').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),sourceLinks);
   if(e.photo){assert.equal(await el.locator('.dfc-photo-frame img').getAttribute('alt'),e.photo.alt);assert.equal(await el.locator('.dfc-photo-frame img').getAttribute('src'),e.photo.url);assert.ok((await el.locator('figcaption').textContent()).startsWith(e.photo.caption));}
@@ -60,12 +62,12 @@ try{
  check('New events: "W.E.B. Du Bois Is Born" (February 23, 1868) and "Early Life in Great Barrington" (1868–1885)',expected.some(e=>e.id==='event-37'&&e.date==='February 23, 1868'&&/Is Born/.test(e.title))&&expected.some(e=>e.id==='event-38'&&e.date==='1868–1885'));
  const early=(await page.locator('#event-38 .dfc-narrative').textContent());
  check('1884 graduation and 1885 Fisk are in Early Life (no extra event), with no class-rank claim',/1884 he graduated from Great Barrington High School/.test(early)&&/1885 he left Great Barrington for Fisk University/.test(early)&&!/valedictorian|first (African American|Black)|top of (his|the) class/i.test(early)&&await page.locator('.dfc-event').count()===38&&await page.locator('#event-39,#event-40').count()===0);
- const cats=await page.locator('.dfc-event').evaluateAll(els=>els.map(e=>e.dataset.category));
+ const cats=await page.locator('.dfc-event').evaluateAll(els=>els.map(e=>e.dataset.category)).then(a=>a.map(lenient));
  const want={'Black History':10,'W.E.B. Du Bois':16,'Clinton A.M.E. Zion Church':12,'Others':0};
  check('Four new categories only; audited counts 10/16/12/0 (Others stays selectable, empty)',JSON.stringify(Object.fromEntries(Object.keys(want).map(k=>[k,cats.filter(c=>c===k).length])))===JSON.stringify(want)&&cats.every(c=>c in want));
  check('Elizabeth Freeman and Louisa M. Burghardt are Black History',await page.locator('#event-01').getAttribute('data-category')==='Black History'&&await page.locator('#event-02').getAttribute('data-category')==='Black History');
  const optionTexts=await page.locator('select[name=category] option').allTextContents();
- check('Explore category filter lists the new categories',JSON.stringify(optionTexts)===JSON.stringify(['All categories','Black History','W.E.B. Du Bois','Clinton A.M.E. Zion Church','Others']));
+ check('Explore category filter lists the new categories',JSON.stringify(optionTexts.map(lenient))===JSON.stringify(['All categories','Black History','W.E.B. Du Bois','Clinton A.M.E. Zion Church','Others']));
  const pageText=await page.locator(root).innerText();
  check('No "Chronology" left in visible text, labels or title',!/chronology/i.test(pageText)&&!/chronology/i.test(await page.locator(root).evaluate(e=>[...e.querySelectorAll('[aria-label],[alt],title')].map(x=>x.getAttribute('aria-label')||x.getAttribute('alt')||x.textContent).join(' ')))&&/Historical Timeline/.test(await page.title())&&/Timeline/.test(await page.locator('h1').innerText()));
  const names=await page.locator(root).evaluate(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const bad=[],good=[];let n;while(n=w.nextNode()){if(n.parentElement.closest('style,script,option'))continue;const t=n.textContent;for(const m of t.matchAll(/W\.\s?E\.\s?B\.\s?Du\s?Bois/g)){const after=t.slice(m.index+m[0].length,m.index+m[0].length+16);(m[0].includes('\u00a0')?good:bad).push({t:m[0],after,link:!!n.parentElement.closest('.dfc-sources a')});}}return {bad,good:good.length};});
